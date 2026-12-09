@@ -351,8 +351,8 @@ public sealed partial class MainWindow : Window
             if (update is not null)
             {
                 UpdateText.Text = $"v{update.Version}";
-                ToolTipService.SetToolTip(UpdateButton, update.Url);
-                UpdateButton.Tag = update.Url;
+                ToolTipService.SetToolTip(UpdateButton, UpdateChecker.DownloadUrl);
+                UpdateButton.Tag = UpdateChecker.DownloadUrl;
                 UpdateButton.Visibility = Visibility.Visible;
 
                 if (!string.Equals(AppSettings.Current.NotifiedUpdateVersion, update.Version, StringComparison.OrdinalIgnoreCase))
@@ -364,7 +364,7 @@ public sealed partial class MainWindow : Window
                     UpdateBar.Title = L.Format("update.title", _updateVersionLabel);
                     UpdateBar.Message = L["update.message"];
                     UpdateBarActionText.Text = L["update.action"];
-                    UpdateBar.Tag = update.Url;
+                    UpdateBar.Tag = UpdateChecker.DownloadUrl;
                     UpdateBar.IsOpen = true;
                 }
             }

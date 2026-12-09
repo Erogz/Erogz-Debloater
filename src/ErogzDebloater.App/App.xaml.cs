@@ -1,13 +1,23 @@
+using System.Threading;
 using Microsoft.UI.Xaml;
 
 namespace ErogzDebloater.App;
 
 public partial class App : Application
 {
+    private static Mutex? _singleInstance;
     private Window? _window;
 
     public App()
     {
+        _singleInstance = new Mutex(initiallyOwned: true, @"Local\ErogzDebloater.SingleInstance", out var createdNew);
+        if (!createdNew)
+        {
+            // A second window would compete for the same journal and settings.
+            _singleInstance.Dispose();
+            Environment.Exit(0);
+        }
+
         InitializeComponent();
         UnhandledException += OnUnhandledException;
     }
