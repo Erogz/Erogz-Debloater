@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ErogzDebloater.App/ErogzDebloater.App.csproj" />
+    <Project Path="src/ErogzDebloater.Cli/ErogzDebloater.Cli.csproj" />
+    <Project Path="src/ErogzDebloater.Core/ErogzDebloater.Core.csproj" />
+    <Project Path="src/ErogzDebloater.Core.Tests/ErogzDebloater.Core.Tests.csproj" />
+  </Folder>
+</Solution>

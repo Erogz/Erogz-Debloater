@@ -1,0 +1,437 @@
+{
+  "tweaks": [
+    {
+      "id": "apps.copilot",
+      "name": "Remove the Copilot app",
+      "description": "Removes the Copilot app bundled with Windows.",
+      "finding": "Removes the Copilot app; you can reinstall it from the Store if you change your mind.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.Copilot, Microsoft.Windows.Ai.Copilot.Provider"
+        }
+      ]
+    },
+    {
+      "id": "apps.teams-consumer",
+      "name": "Remove Microsoft Teams (personal)",
+      "description": "Removes the personal Teams app that ships with Windows.",
+      "finding": "Removes the personal Teams app; work or school Teams is untouched.",
+      "note": "Work or school Teams is not affected.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "MicrosoftTeams, MSTeams"
+        }
+      ]
+    },
+    {
+      "id": "apps.xbox-apps",
+      "name": "Remove Xbox apps",
+      "description": "Removes Xbox, Game Bar and Xbox Console Companion apps.",
+      "finding": "Removes the Xbox apps; only needed if you use Game Pass.",
+      "note": "Game Pass and Xbox games may stop working.",
+      "category": "Apps",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.XboxApp, Microsoft.XboxGamingOverlay, Microsoft.GamingApp, Microsoft.XboxIdentityProvider"
+        }
+      ]
+    },
+    {
+      "id": "apps.bing-apps",
+      "name": "Remove Bing apps",
+      "description": "Removes News, Weather, Finance, Sports and Search apps.",
+      "finding": "Removes news, weather, finance and sports apps that fetch Microsoft content in the background.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.BingNews, Microsoft.BingWeather, Microsoft.BingFinance, Microsoft.BingSports, Microsoft.BingSearch"
+        }
+      ]
+    },
+    {
+      "id": "apps.msn-weather",
+      "name": "Remove MSN Weather and News",
+      "description": "Removes the newer MSN Weather and News packages.",
+      "finding": "Removes the newer MSN weather and news apps; they repeat the Bing apps.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.MSN.Weather, Microsoft.MSN.News"
+        }
+      ]
+    },
+    {
+      "id": "apps.clipchamp",
+      "name": "Remove Clipchamp",
+      "description": "Removes the bundled video editor.",
+      "finding": "Removes the video editor most people replace with something else.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Clipchamp.Clipchamp"
+        }
+      ]
+    },
+    {
+      "id": "apps.get-help",
+      "name": "Remove Get Help",
+      "description": "Removes the Microsoft support app.",
+      "finding": "Removes a shortcut that only opens support links.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.GetHelp"
+        }
+      ]
+    },
+    {
+      "id": "apps.tips",
+      "name": "Remove Tips",
+      "description": "Removes the Windows tips app.",
+      "finding": "Removes an app that only shows Microsoft tips.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.Getstarted"
+        }
+      ]
+    },
+    {
+      "id": "apps.solitaire",
+      "name": "Remove Solitaire Collection",
+      "description": "Removes the bundled Solitaire game.",
+      "finding": "Removes a card game that shows ads.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.MicrosoftSolitaireCollection"
+        }
+      ]
+    },
+    {
+      "id": "apps.office-hub",
+      "name": "Remove Office Hub",
+      "description": "Removes the Office promotion hub.",
+      "finding": "Removes a launcher that only advertises Microsoft 365.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.MicrosoftOfficeHub"
+        }
+      ]
+    },
+    {
+      "id": "apps.mail-calendar",
+      "name": "Remove Mail and Calendar",
+      "description": "Removes the Windows Mail and Calendar apps.",
+      "finding": "Removes Mail and Calendar; only do this if you use another mail app.",
+      "note": "Only do this if you already use another mail client.",
+      "category": "Apps",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "microsoft.windowscommunicationsapps"
+        }
+      ]
+    },
+    {
+      "id": "apps.phone-link",
+      "name": "Remove Phone Link",
+      "description": "Removes the app that links your phone to the PC.",
+      "finding": "Removes the app that links your phone; only useful if you pair one.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.YourPhone"
+        }
+      ]
+    },
+    {
+      "id": "apps.maps",
+      "name": "Remove Maps",
+      "description": "Removes the Windows Maps app.",
+      "finding": "Removes the desktop maps app, which is rarely used on a PC.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.WindowsMaps"
+        }
+      ]
+    },
+    {
+      "id": "apps.3d-viewer",
+      "name": "Remove 3D Viewer",
+      "description": "Removes the 3D model viewer.",
+      "finding": "Removes an old 3D viewer Microsoft no longer updates.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.Microsoft3DViewer"
+        }
+      ]
+    },
+    {
+      "id": "apps.paint3d",
+      "name": "Remove Paint 3D",
+      "description": "Removes the deprecated Paint 3D app.",
+      "finding": "Removes Paint 3D, which Microsoft retired; classic Paint stays.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.MSPaint"
+        }
+      ]
+    },
+    {
+      "id": "apps.mixed-reality",
+      "name": "Remove Mixed Reality Portal",
+      "description": "Removes the mixed reality portal.",
+      "finding": "Removes the headset portal most PCs never use.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.MixedReality.Portal"
+        }
+      ]
+    },
+    {
+      "id": "apps.feedback-hub",
+      "name": "Remove Feedback Hub",
+      "description": "Removes the Windows Feedback Hub app.",
+      "finding": "Removes an app whose only job is sending feedback.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.WindowsFeedbackHub"
+        }
+      ]
+    },
+    {
+      "id": "apps.todos",
+      "name": "Remove Microsoft To Do",
+      "description": "Removes the Microsoft To Do app.",
+      "finding": "Removes an optional to-do app with its own account sync.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.Todos"
+        }
+      ]
+    },
+    {
+      "id": "apps.power-automate",
+      "name": "Remove Power Automate",
+      "description": "Removes Power Automate Desktop.",
+      "finding": "Removes an automation tool that only some users need.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.PowerAutomateDesktop"
+        }
+      ]
+    },
+    {
+      "id": "apps.skype",
+      "name": "Remove Skype",
+      "description": "Removes the Skype app bundled with Windows.",
+      "finding": "Removes Skype, which ships with Windows but is mostly replaced by Teams.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.SkypeApp"
+        }
+      ]
+    },
+    {
+      "id": "apps.cortana",
+      "name": "Remove Cortana",
+      "description": "Removes the deprecated Cortana app.",
+      "finding": "Removes Cortana, which Microsoft has retired.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.549981C3F5F10"
+        }
+      ]
+    },
+    {
+      "id": "apps.people",
+      "name": "Remove the People app",
+      "description": "Removes the Windows People app.",
+      "finding": "Removes a contacts app you can replace with your phone or mail app.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.People"
+        }
+      ]
+    },
+    {
+      "id": "apps.dev-home",
+      "name": "Remove Dev Home",
+      "description": "Removes the Dev Home dashboard.",
+      "finding": "Removes a dashboard meant for developers; most people never open it.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.Windows.DevHome"
+        }
+      ]
+    },
+    {
+      "id": "apps.third-party-stubs",
+      "name": "Remove third-party promo apps",
+      "description": "Removes preinstalled Spotify, Netflix, TikTok and similar promo apps.",
+      "finding": "Removes promo apps like Spotify and TikTok that come preinstalled.",
+      "category": "Apps",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "SpotifyAB.SpotifyMusic, Facebook.Facebook, 4DF9E0F8.Netflix, BytedancePte.Ltd.TikTok, Disney.37853FC22B2CE"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ErogzDebloater.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:ErogzDebloater.App.ViewModels"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d">
+<Grid x:Name="RootGrid" Background="Transparent" RowDefinitions="48,*,Auto">
+
+        <Grid.Resources>
+        <DataTemplate x:Key="TweakCardTemplate" x:DataType="vm:TweakItem">
+            <Grid Margin="0,0,0,8">
+                <Button Style="{StaticResource CardButton}" Click="OnCardClick" KeyDown="OnCardKeyDown">
+                    <Border Style="{StaticResource TweakCard}" BorderBrush="{x:Bind CardBorderBrush, Mode=OneWay}">
+                        <StackPanel Spacing="8">
+
+                            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                                <StackPanel Spacing="6">
+                                    <StackPanel Orientation="Horizontal" Spacing="8">
+                                        <TextBlock Text="{x:Bind Name}" Style="{StaticResource CardTitle}" />
+                                        <Border Style="{StaticResource Badge}" Background="{x:Bind RecommendedBackgroundBrush}"
+                                                Visibility="{x:Bind RecommendedVisibility}">
+                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                                <FontIcon Glyph="&#xE73E;" FontSize="9" Foreground="{x:Bind RecommendedBrush}" />
+                                                <TextBlock Text="{x:Bind RecommendedLabel}" Style="{StaticResource BadgeText}"
+                                                           CharacterSpacing="50" Foreground="{x:Bind RecommendedBrush}" />
+                                            </StackPanel>
+                                        </Border>
+                                        <Border Style="{StaticResource Badge}" Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                                Visibility="{x:Bind PreferenceVisibility}">
+                                            <TextBlock Text="{x:Bind PreferenceLabel}" Style="{StaticResource BadgeText}"
+                                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                        </Border>
+                                        <Border Style="{StaticResource Badge}" Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                                Visibility="{x:Bind ExperimentalVisibility}">
+                                            <TextBlock Text="{x:Bind ExperimentalLabel}" Style="{StaticResource BadgeText}"
+                                                       Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                        </Border>
+                                        <Border Style="{StaticResource Badge}" Background="{x:Bind RiskBackgroundBrush}"
+                                                Visibility="{x:Bind ShowRisk}">
+                                            <TextBlock Text="{x:Bind RiskLabel}" Style="{StaticResource BadgeText}"
+                                                       Foreground="{x:Bind RiskBrush}" />
+                                        </Border>
+                                        <Border Style="{StaticResource Badge}" Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                                Visibility="{x:Bind RestartVisibility}">
+                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                                <FontIcon Glyph="&#xE72C;" FontSize="9"
+                                                          Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                                <TextBlock Text="{x:Bind RestartLabel}" Style="{StaticResource BadgeText}"
+                                                           Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <TextBlock Text="{x:Bind Description}" Style="{StaticResource CardBody}" />
+
+                                    <StackPanel Orientation="Horizontal" Spacing="7" Margin="0,3,0,0">
+                                        <Ellipse Width="6" Height="6" VerticalAlignment="Center" Fill="{x:Bind StateBrush, Mode=OneWay}" />
+                                        <TextBlock Text="{x:Bind StateText, Mode=OneWay}" FontSize="11"
+                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                            </Grid>
+
+                            <Border Visibility="{x:Bind DetailsVisibility, Mode=OneWay}" Padding="14,12"
+                                    CornerRadius="8" Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                <Border.Transitions>
+                                    <TransitionCollection>
+                                        <EntranceThemeTransition FromVerticalOffset="8" IsStaggeringEnabled="False" />
+                                    </TransitionCollection>
+                                </Border.Transitions>
+                                <StackPanel Spacing="10">
+                                    <StackPanel Spacing="3">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE946;" FontSize="12"
+                                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                            <TextBlock Text="{x:Bind WhyHeader}" Style="{StaticResource SectionLabel}" />
+                                        </StackPanel>
+                                        <TextBlock Text="{x:Bind Finding}" Style="{StaticResource CardBody}"
+                                                   Foreground="{ThemeResource TextFillColorPrimaryBrush}" />
+                                    </StackPanel>
+
+                                    <TextBlock Text="{x:Bind Note}" Visibility="{x:Bind NoteVisibility}"
+                                               Foreground="{ThemeResource SystemFillColorCautionBrush}"
+                                               Style="{StaticResource CardBody}" />
+
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"
+                                          Visibility="{x:Bind RiskExplainVisibility}">
+                                        <FontIcon Glyph="&#xE7BA;" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"
+                                                  Foreground="{ThemeResource SystemFillColorCautionBrush}" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind RiskExplain}" Style="{StaticResource CardBody}" />
+                                    </Grid>
+
+                                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"
+                                          Visibility="{x:Bind WhyNotVisibility}">
+                                        <FontIcon Glyph="&#xE946;" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"
+                                                  Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                        <TextBlock Grid.Column="1" Text="{x:Bind WhyNotText}" Style="{StaticResource CardBody}" />
+                                    </Grid>
+
+                                    <StackPanel Orientation="Horizontal" Spacing="8" Visibility="{x:Bind ChangePreviewVisibility}">
+                                        <FontIcon Glyph="&#xE8AB;" FontSize="12"
+                                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                        <TextBlock Text="{x:Bind ChangePreview}" Style="{StaticResource MonoText}" />
+                                    </StackPanel>
+
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <FontIcon Glyph="&#xE9D9;" FontSize="12"
+                                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                        <TextBlock Text="{x:Bind ResearchHeader}" Style="{StaticResource SectionLabel}" />
+                                    </StackPanel>
+
+                                    <StackPanel Spacing="6">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE8A5;" FontSize="12"
+                                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                            <TextBlock Text="{x:Bind EvidenceLine}" Style="{StaticResource CardBody}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE73E;" FontSize="12"
+                                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                            <TextBlock Text="{x:Bind VerdictLine}" Style="{StaticResource CardBody}" />
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <FontIcon Glyph="&#xE8FD;" FontSize="12"
+                                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                            <TextBlock Text="{x:Bind ScopeText}" Style="{StaticResource CardBody}" />
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <Button Visibility="{x:Bind RevertVisibility, Mode=OneWay}"
+                                            Click="OnRevertTweakClick" Style="{StaticResource BarButton}"
+                                            HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <FontIcon Glyph="&#xE7A7;" FontSize="13" />
+                                            <TextBlock Text="{x:Bind RevertLabel}" />
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <StackPanel HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,14,20,0"
+                            Orientation="Horizontal" Spacing="8">
+                    <CheckBox MinWidth="0" IsTabStop="False" VerticalAlignment="Center"
+                              AutomationProperties.Name="{x:Bind Name, Mode=OneWay}"
+                              IsEnabled="{x:Bind CanSelect, Mode=OneWay}"
+                              IsChecked="{x:Bind IsSelected, Mode=TwoWay}" />
+                    <FontIcon Glyph="{x:Bind ExpandGlyph, Mode=OneWay}" FontSize="11"
+                              VerticalAlignment="Center"
+                              Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        </Grid.Resources>
+
+
+        <!-- Title bar: text only, the caption buttons stay on the right. -->
+        <Grid x:Name="TitleBarArea" Padding="18,0,150,0">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                <Image x:Name="LogoImage" Width="22" Height="22" />
+                <TextBlock x:Name="AppTitleText" Text="Erogz Debloater" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                <TextBlock x:Name="TaglineText" FontSize="12" VerticalAlignment="Center"
+                           Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <NavigationView
+            x:Name="Nav"
+            Grid.Row="1"
+            Background="Transparent"
+            IsSettingsVisible="False"
+            IsBackButtonVisible="Collapsed"
+            IsPaneToggleButtonVisible="False"
+            IsTitleBarAutoPaddingEnabled="False"
+            PaneDisplayMode="Left"
+            OpenPaneLength="252"
+            SelectionChanged="OnNavSelectionChanged">
+
+            <NavigationView.PaneFooter>
+                <StackPanel Padding="8,8,8,12" Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="SettingsButton" Width="40" Height="36" Padding="0" Click="OnOpenSettings">
+                            <FontIcon Glyph="&#xE713;" FontSize="15" />
+                        </Button>
+                        <Button x:Name="ThemeButton" Width="40" Height="36" Padding="0" Click="OnToggleTheme">
+                            <FontIcon x:Name="ThemeIcon" Glyph="&#xE708;" FontSize="15" />
+                        </Button>
+                        <TextBlock x:Name="VersionText" VerticalAlignment="Center" Margin="4,0,0,0"
+                                   FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                    <TextBlock x:Name="JournalHint" FontSize="11" TextWrapping="Wrap" Margin="4,0,4,0"
+                               Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                </StackPanel>
+            </NavigationView.PaneFooter>
+
+            <Grid x:Name="TweaksPage" Padding="28,6,28,0" RowDefinitions="Auto,Auto,Auto,*">
+
+                <!-- Page header -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+                    <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+                        <Border Width="44" Height="44" CornerRadius="12" VerticalAlignment="Center"
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                            <FontIcon Glyph="{Binding CategoryGlyph}" FontSize="19"
+                                      Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        </Border>
+                        <StackPanel Spacing="1" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding PageTitle}" Style="{StaticResource PageTitle}" />
+                            <TextBlock Text="{Binding PageSubtitle}" Style="{StaticResource PageCaption}" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <AutoSuggestBox x:Name="SearchBox" Grid.Column="1" Width="300" VerticalAlignment="Center"
+                                    QueryIcon="Find"
+                                    Text="{Binding SearchText, Mode=TwoWay}" />
+                </Grid>
+
+                <!-- Admin warning (only if elevation was lost) -->
+                <InfoBar x:Name="AdminBar" Grid.Row="1" Margin="0,12,0,0" IsOpen="True" IsClosable="False"
+                         Severity="Warning" Visibility="{Binding AdminBannerVisibility}">
+                    <InfoBar.ActionButton>
+                        <Button x:Name="ElevateButton" Click="OnElevateClick">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE72E;" FontSize="13" />
+                                <TextBlock x:Name="ElevateText" />
+                            </StackPanel>
+                        </Button>
+                    </InfoBar.ActionButton>
+                </InfoBar>
+
+                <!-- Selection toolbar -->
+                <Grid Grid.Row="2" Margin="0,14,0,10" ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding VisibleCountText}" Style="{StaticResource SectionLabel}" />
+                        <TextBlock x:Name="BadgeLegend" FontSize="11" TextWrapping="Wrap" MaxWidth="560"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                        <Button x:Name="SelectRecommendedButton" Click="OnSelectRecommended" Style="{StaticResource BarButton}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE735;" FontSize="13" />
+                                <TextBlock x:Name="SelectRecommendedText" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="SelectAllButton" Click="OnSelectAll" Style="{StaticResource BarButton}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE73A;" FontSize="13" />
+                                <TextBlock x:Name="SelectAllText" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="ClearButton" Click="OnClearSelection" Style="{StaticResource BarButton}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE894;" FontSize="13" />
+                                <TextBlock x:Name="ClearText" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Tweak sections -->
+                <ScrollViewer Grid.Row="3" Padding="0,0,16,20"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto"
+                              VerticalScrollMode="Enabled"
+                              IsVerticalRailEnabled="True"
+                              IsHorizontalRailEnabled="False">
+                    <StackPanel Spacing="4">
+
+                        <StackPanel Visibility="{Binding PendingVisibility}" Spacing="6">
+                            <Button Style="{StaticResource SectionHeaderButton}" Click="OnTogglePending">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                                    <FontIcon Glyph="{Binding PendingChevron}" FontSize="10"
+                                              Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    <FontIcon Grid.Column="1" Glyph="&#xE8FD;" FontSize="13"
+                                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding PendingGroupTitle}"
+                                               Style="{StaticResource SectionLabel}" />
+                                    <Border Grid.Column="3" Style="{StaticResource Badge}"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                        <TextBlock Text="{Binding PendingCountText}" Style="{StaticResource BadgeText}"
+                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </Border>
+                                </Grid>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding PendingTweaks}"
+                                          Visibility="{Binding PendingItemsVisibility}"
+                                          ItemTemplate="{StaticResource TweakCardTemplate}">
+                                <ItemsControl.ItemContainerTransitions>
+                                    <TransitionCollection>
+                                        <RepositionThemeTransition />
+                                        <AddDeleteThemeTransition />
+                                    </TransitionCollection>
+                                </ItemsControl.ItemContainerTransitions>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding PreferenceVisibility}" Spacing="6" Margin="0,14,0,0">
+                            <Button Style="{StaticResource SectionHeaderButton}" Click="OnTogglePreference">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                                    <FontIcon Glyph="{Binding PrefChevron}" FontSize="10"
+                                              Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    <FontIcon Grid.Column="1" Glyph="&#xE790;" FontSize="13"
+                                              Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding PreferenceGroupTitle}"
+                                               Style="{StaticResource SectionLabel}" />
+                                    <Border Grid.Column="3" Style="{StaticResource Badge}"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                        <TextBlock Text="{Binding PreferenceCountText}" Style="{StaticResource BadgeText}"
+                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </Border>
+                                </Grid>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding PreferenceTweaks}"
+                                          Visibility="{Binding PrefItemsVisibility}"
+                                          ItemTemplate="{StaticResource TweakCardTemplate}" />
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding ExperimentalVisibility}" Spacing="6" Margin="0,14,0,0">
+                            <Button Style="{StaticResource SectionHeaderButton}" Click="OnToggleExperimental">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                                    <FontIcon Glyph="{Binding ExpChevron}" FontSize="10"
+                                              Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    <FontIcon Grid.Column="1" Glyph="&#xE9D9;" FontSize="13"
+                                              Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding ExperimentalGroupTitle}"
+                                               Style="{StaticResource SectionLabel}" />
+                                    <Border Grid.Column="3" Style="{StaticResource Badge}"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                        <TextBlock Text="{Binding ExperimentalCountText}" Style="{StaticResource BadgeText}"
+                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </Border>
+                                </Grid>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding ExperimentalTweaks}"
+                                          Visibility="{Binding ExpItemsVisibility}"
+                                          ItemTemplate="{StaticResource TweakCardTemplate}" />
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding AppliedVisibility}" Spacing="6" Margin="0,14,0,0">
+                            <Button Style="{StaticResource SectionHeaderButton}" Click="OnToggleApplied">
+                                <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8">
+                                    <FontIcon Glyph="{Binding AppliedChevron}" FontSize="10"
+                                              Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    <FontIcon Grid.Column="1" Glyph="&#xE73E;" FontSize="13"
+                                              Foreground="{ThemeResource SystemFillColorSuccessBrush}" />
+                                    <TextBlock Grid.Column="2" Text="{Binding AppliedGroupTitle}"
+                                               Style="{StaticResource SectionLabel}" />
+                                    <Border Grid.Column="3" Style="{StaticResource Badge}"
+                                            Background="{ThemeResource SubtleFillColorSecondaryBrush}">
+                                        <TextBlock Text="{Binding AppliedCountText}" Style="{StaticResource BadgeText}"
+                                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                                    </Border>
+                                </Grid>
+                            </Button>
+                            <ItemsControl ItemsSource="{Binding AppliedTweaks}"
+                                          Visibility="{Binding AppliedItemsVisibility}"
+                                          ItemTemplate="{StaticResource TweakCardTemplate}">
+                                <ItemsControl.ItemContainerTransitions>
+                                    <TransitionCollection>
+                                        <RepositionThemeTransition />
+                                        <AddDeleteThemeTransition />
+                                    </TransitionCollection>
+                                </ItemsControl.ItemContainerTransitions>
+                            </ItemsControl>
+                        </StackPanel>
+
+                        <StackPanel Visibility="{Binding EmptyVisibility}" Spacing="8" Margin="2,48,0,0"
+                                    HorizontalAlignment="Center">
+                            <FontIcon Glyph="&#xE721;" FontSize="28"
+                                      Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                            <TextBlock Text="{Binding EmptyTitle}" HorizontalAlignment="Center"
+                                       Style="{StaticResource CardTitle}" />
+                            <TextBlock Text="{Binding EmptyBody}" HorizontalAlignment="Center"
+                                       Style="{StaticResource CardBody}" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </NavigationView>
+
+        <!-- Command bar -->
+        <Border x:Name="CommandBar" Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Grid Padding="28,12" RowDefinitions="Auto,Auto">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                    <StackPanel Spacing="2" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding SelectionSummary}" FontSize="13" FontWeight="SemiBold" />
+                        <TextBlock Text="{Binding StatusText}" FontSize="12"
+                                   Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                    </StackPanel>
+                    <StackPanel x:Name="ActionPanel" Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Button x:Name="RevertButton" Click="OnRevertClick" Style="{StaticResource BarButton}" IsEnabled="{Binding CanUndo}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE7A7;" FontSize="13" />
+                                <TextBlock x:Name="RevertText" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="OnPlanClick" Style="{StaticResource BarButton}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE8FD;" FontSize="13" />
+                                <TextBlock Text="{Binding PlanButtonText}" />
+                            </StackPanel>
+                        </Button>
+                        <Button Click="OnApplyClick" Style="{StaticResource AccentButtonStyle}" IsEnabled="{Binding CanApply}">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE73E;" FontSize="13" />
+                                <TextBlock Text="{Binding ApplyButtonText}" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+                <ProgressBar Grid.Row="1" Margin="0,10,0,0" IsIndeterminate="True" Visibility="{Binding BusyVisibility}" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

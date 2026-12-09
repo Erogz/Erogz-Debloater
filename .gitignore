@@ -1,0 +1,83 @@
+# Agent instructions (kept local, not committed)
+AGENTS.md
+
+# Personal research notes (not published)
+docs/RESEARCH.md
+
+# --- .NET / Visual Studio build output ---
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+artifacts/
+publish/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+*.nupkg
+*.snupkg
+
+# --- WinUI 3 / MSIX packaging ---
+AppPackages/
+BundleArtifacts/
+Generated Files/
+*.appx
+*.appxbundle
+*.appxupload
+*.msix
+*.msixbundle
+*.msixupload
+*.pfx
+Package.StoreAssociation.xml
+_pkginfo.txt
+
+# --- App logs and local data ---
+logs/
+*.log
+*.etl
+undo-journal/
+backups/
+dist/
+
+# --- Secrets / local config ---
+*.local.json
+appsettings.local.json
+secrets/
+.env
+.env.*
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# --- Python tooling (branding, locale checks) ---
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# --- Local agent / editor scratch ---
+.opencode/
+*.bak
+*.tmp

@@ -1,0 +1,259 @@
+{
+  "tweaks": [
+    {
+      "id": "explorer.file-extensions",
+      "name": "Show file extensions",
+      "description": "Shows known file type extensions in File Explorer.",
+      "finding": "Windows hides file endings by default; showing them makes a virus named .pdf.exe obvious.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "HideFileExt",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "explorer.hidden-files",
+      "name": "Show hidden files",
+      "description": "Makes hidden files and folders visible in File Explorer.",
+      "finding": "Also shows system files; handy when troubleshooting, noisy the rest of the time.",
+      "category": "Explorer",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": true,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Hidden",
+          "kind": "DWord",
+          "value": "1",
+          "default": "2"
+        }
+      ]
+    },
+    {
+      "id": "explorer.classic-context-menu",
+      "name": "Restore the classic context menu",
+      "description": "Uses the full Windows 10 right-click menu instead of the compact one.",
+      "finding": "The new menu hides most options behind 'Show more options'; this brings the full menu back.",
+      "category": "Explorer",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": true,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+          "name": "",
+          "kind": "String",
+          "value": "",
+          "default": "delete"
+        }
+      ]
+    },
+    {
+      "id": "explorer.taskbar-align-left",
+      "name": "Align the taskbar to the left",
+      "description": "Moves taskbar icons from the center to the classic left alignment.",
+      "finding": "Icon position is a matter of taste: left is the old Windows look, centre is the Windows 11 default.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": true,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarAl",
+          "kind": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "explorer.widgets-button",
+      "name": "Hide the Widgets button",
+      "description": "Removes the Widgets button from the taskbar.",
+      "finding": "Widgets shows news and weather from the web; this removes its button.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarDa",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "explorer.chat-button",
+      "name": "Hide the Chat button",
+      "description": "Removes the Teams chat button from the taskbar.",
+      "finding": "The Chat button opens Teams; this removes it.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "TaskbarMn",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "explorer.start-recommendations",
+      "name": "Turn off Start recommendations",
+      "description": "Stops the Recommended section from filling with suggestions.",
+      "finding": "Recommended fills with suggestions from Microsoft; this turns them off.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_IrisRecommendations",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "explorer.track-recent-files",
+      "name": "Turn off recent file tracking",
+      "description": "Stops Windows from tracking recently opened files.",
+      "finding": "Windows keeps a list of files you opened; this stops the list.",
+      "category": "Explorer",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": true,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "Start_TrackDocs",
+          "kind": "DWord",
+          "value": "0",
+          "default": "1"
+        }
+      ]
+    },
+    {
+      "id": "explorer.sync-ads",
+      "name": "Hide File Explorer sync ads",
+      "description": "Turns off the OneDrive sync provider promotions in Explorer.",
+      "finding": "Explorer shows OneDrive ads; this hides them.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowSyncProviderNotifications",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "explorer.widgets-feed",
+      "name": "Turn off the Widgets news feed",
+      "description": "Disables the news and interests feed behind Widgets.",
+      "finding": "The Widgets board pulls news from the web; this disables the feed.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "name": "AllowNewsAndInterests",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "explorer.copilot-key",
+      "name": "Make the Copilot key do nothing",
+      "description": "Stops the Copilot key on newer keyboards from opening Copilot.",
+      "finding": "Some keyboards have a Copilot key; this makes it do nothing.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "name": "ShowCopilotKey",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

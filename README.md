@@ -1,0 +1,184 @@
+<p align="center">
+  <img src="docs/banner.png" alt="Erogz Debloater: Windows 11, cleaned up." width="100%">
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/platform-Windows%2011-0078D4?style=flat-square" alt="Windows 11">
+  <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square" alt=".NET 11">
+  <img src="https://img.shields.io/badge/WinUI%203-2.7-0067C0?style=flat-square" alt="WinUI 3">
+  <img src="https://img.shields.io/badge/tweaks-79-2EA043?style=flat-square" alt="79 tweaks">
+  <img src="https://img.shields.io/badge/languages-5-2EA043?style=flat-square" alt="5 languages">
+  <img src="https://img.shields.io/badge/undo-journal-8B5CF6?style=flat-square" alt="Undo journal">
+</p>
+
+<p align="center">
+  <b>Reversible Windows 11 debloat with a dry-run plan, a restore point and an undo journal.</b><br>
+  <sub>Not a script you paste into PowerShell. A tool that shows you what will change, backs it up, and can take it all back.</sub>
+</p>
+
+---
+
+## What it does
+
+| | |
+|---|---|
+| **Plan first** | Every action shows its current value and its target (`TaskbarAl: 1 → 0`) before anything is touched. |
+| **Back up** | A restore point is requested, and the registry keys you are about to change are exported. |
+| **Journal** | Each change writes a line with its before/after state. A crash still leaves usable undo data. |
+| **Undo** | One click replays the journal in reverse. Removed apps are re-registered from their original folder. |
+| **No silent security changes** | UAC, SmartScreen and Defender tweaks live in Advanced, warn explicitly, and are never preselected. |
+
+<p align="center">
+  <img src="docs/screenshot.png" alt="Erogz Debloater: search, sections, recommended badges, risk labels" width="100%">
+  <br>
+  <sub>The list is split into what is worth applying, personal choices, experimental tweaks, and what is already set.</sub>
+</p>
+
+<p align="center"><img src="docs/feature-plan.png" alt="Dry-run plan: current value to target" width="100%"></p>
+
+## Sections, not one long list
+
+- **Changes to apply**: evidence-backed, safe by default.
+- **Personal choices**: taskbar alignment, hidden files, context menu. Marked *personal choice*, never recommended.
+- **Experimental**: tweaks with no solid public measurement (menu delay, GPU scheduling). Hidden from the default flow.
+- **Already applied**: detected at startup, not selectable.
+
+Each card explains **why** in plain language, what it costs, and: if it is not recommended: **why it is not**.
+
+<p align="center"><img src="docs/feature-sections.png" alt="Sections: apply, personal choices, experimental" width="100%"></p>
+
+## Research, not folklore
+
+Every tweak carries an evidence level: **documented**, **mechanism**, **community** or **unverified**. A tweak only gets the green *Recommended* badge when the evidence supports it and the risk is low. Unproven "optimizations" (TCP tweaks, service stripping) are not in the catalog.
+
+Preference is not evidence: moving the taskbar icons left does not make Windows faster, so it is offered without a recommendation.
+
+<p align="center"><img src="docs/feature-undo.png" alt="Undo journal and per-tweak revert" width="100%"></p>
+
+<p align="center"><img src="docs/feature-safety.png" alt="Restore point and registry backups" width="100%"></p>
+
+## The catalog
+
+Tweaks are data, not code: `tweaks/*.json`.
+
+```json
+{
+  "id": "explorer.taskbar-align-left",
+  "name": "Align the taskbar to the left",
+  "description": "Moves taskbar icons from the center to the classic left alignment.",
+  "finding": "Icon position is a matter of taste: left is the old Windows look, centre is the Windows 11 default.",
+  "category": "Explorer",
+  "risk": "Safe",
+  "evidence": "Mechanism",
+  "recommended": false,
+  "preference": true,
+  "actions": [ … ]
+}
+```
+
+Action types: `registry`, `service`, `task`, `appx`, `command`. Commands are limited to whitelisted Windows tools (`reg.exe`, `sc.exe`, `schtasks.exe`, `powercfg.exe`, …). The catalog is validated on load; an invalid entry stops the app instead of half-applying.
+
+## Languages
+
+<p>
+  <kbd>English</kbd> <kbd>Türkçe</kbd> <kbd>Français</kbd> <kbd>Español</kbd> <kbd>Deutsch</kbd>
+</p>
+
+The first launch follows your Windows display language; unsupported languages fall back to English. A language chosen in Settings is remembered.
+
+<p align="center"><img src="docs/feature-languages.png" alt="Five languages" width="100%"></p>
+
+## Settings
+
+<p align="center">
+  <img src="docs/screenshot-settings.png" alt="Settings: language, theme, restore point and registry backup defaults" width="100%">
+</p>
+
+## Build
+
+```pwsh
+dotnet build
+dotnet test
+dotnet run --project src/ErogzDebloater.App
+```
+
+Self-contained build (no .NET or Windows App SDK needed on the target):
+
+```pwsh
+dotnet publish src/ErogzDebloater.App -c Release -o dist -p:PublishReadyToRun=true
+dist\ErogzDebloater.exe
+```
+
+The app requests administrator rights at launch: registry, services, scheduled tasks and Appx packages need it.
+
+<p align="center"><img src="docs/feature-cli.png" alt="Command line interface" width="100%"></p>
+
+## CLI
+
+```pwsh
+erogz list
+erogz plan --category Privacy
+erogz status --safe
+erogz apply --safe --yes          # elevated terminal
+erogz revert --latest
+```
+
+## Repository
+
+```
+src/ErogzDebloater.Core/        engine: model, detection, apply/revert, journal, backup
+src/ErogzDebloater.App/         WinUI 3 app (Mica, Fluent 2)
+src/ErogzDebloater.Cli/         terminal interface
+src/ErogzDebloater.Core.Tests/  xUnit tests
+tweaks/                         79 tweak definitions
+locales/                        en · tr · fr · es · de
+docs/                           banners and screenshots
+tools/                          branding, banners and locale checks (Python)
+```
+
+## Portable release
+
+There is no installer. Download `ErogzDebloater-<version>-win-x64.zip`, unpack it
+anywhere, and run `ErogzDebloater.exe`. Nothing is written to Program Files, no
+service is registered, and deleting the folder removes the app. Settings and
+journals stay in `%LOCALAPPDATA%\ErogzDebloater`.
+
+Every release ships a SHA-256 next to the zip. Compare it before you run an
+unsigned binary.
+
+### Run it from a terminal
+
+The same zip contains `erogz.exe`, the command line interface. Add the folder to
+your PATH once, then from any terminal:
+
+```pwsh
+erogz list
+erogz plan --safe
+erogz --version
+```
+
+This is the safe version of the "paste one command" trick: the archive comes
+from the release page, you can check its hash, and nothing downloads and runs a
+remote script.
+
+Maintainers build the package with:
+
+```pwsh
+pwsh tools/package.ps1
+```
+
+## License, security, privacy
+
+- License: [MIT](LICENSE).
+- Vulnerability reports: [SECURITY.md](SECURITY.md).
+- What is stored on your PC: [PRIVACY.md](PRIVACY.md).
+
+## Contributing
+
+Add the tweak to `tweaks/`, translate `name`, `desc` and `finding` in the four non-English locales, run `dotnet test` and `python tools/check_locales.py`, and explain the evidence in the pull request. A tweak without a working revert path is not accepted.
+
+---
+
+<p align="center">
+  <sub><b>Erogz Debloater</b> · reversible by design · <a href="docs/banner.png">light banner</a></sub>
+</p>

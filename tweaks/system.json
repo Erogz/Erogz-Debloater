@@ -1,0 +1,255 @@
+{
+  "tweaks": [
+    {
+      "id": "system.hibernation",
+      "name": "Turn off hibernation",
+      "description": "Deletes hiberfil.sys and disables hibernation.",
+      "finding": "Windows keeps a large hidden file to hibernate; deleting it frees space but also turns off Fast Startup.",
+      "note": "Frees several GB of disk space but also disables Fast Startup. Enable only if you need the space.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "powercfg.exe",
+          "arguments": "/h off",
+          "revertCommand": "powercfg.exe",
+          "revertArguments": "/h on"
+        }
+      ]
+    },
+    {
+      "id": "system.visual-effects",
+      "name": "Set visual effects for best performance",
+      "description": "Reduces animations and shadows to make the interface snappier.",
+      "finding": "Fewer animations make Windows feel quicker, but it also looks plainer.",
+      "note": "Changes how Windows looks. Measurable gain only on low-end or integrated graphics.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Community",
+      "recommended": false,
+      "preference": true,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+          "name": "VisualFXSetting",
+          "kind": "DWord",
+          "value": "2",
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "id": "system.startup-delay",
+      "name": "Remove the startup app delay",
+      "description": "Removes the artificial delay before startup apps launch at sign-in.",
+      "finding": "Windows waits a moment before starting your startup apps; this removes the wait.",
+      "category": "System",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": true,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+          "name": "StartupDelayInMSec",
+          "kind": "DWord",
+          "value": "0",
+          "default": "delete"
+        }
+      ]
+    },
+    {
+      "id": "system.menu-delay",
+      "name": "Remove the menu open delay",
+      "description": "Removes the 400 ms delay before menus appear.",
+      "finding": "Menus wait a moment before opening; this makes them open at once.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": true,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "Control Panel\\Desktop",
+          "name": "MenuShowDelay",
+          "kind": "String",
+          "value": "0",
+          "default": "400"
+        }
+      ]
+    },
+    {
+      "id": "system.xbox-services",
+      "name": "Disable Xbox services",
+      "description": "Disables the Xbox Live background services.",
+      "finding": "Xbox background services only matter for Xbox games; stopping them frees a little work.",
+      "note": "Xbox apps and Game Pass games may stop working.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "service",
+          "service": "XblAuthManager",
+          "startType": "Disabled"
+        },
+        {
+          "type": "service",
+          "service": "XblGameSave",
+          "startType": "Disabled"
+        },
+        {
+          "type": "service",
+          "service": "XboxNetApiSvc",
+          "startType": "Disabled"
+        },
+        {
+          "type": "service",
+          "service": "XboxGipSvc",
+          "startType": "Disabled"
+        }
+      ]
+    },
+    {
+      "id": "system.search-indexer",
+      "name": "Disable the Windows Search indexer",
+      "description": "Stops the indexing service; lowers background disk usage.",
+      "finding": "Windows builds a search index in the background; turning it off saves disk work but search gets worse.",
+      "note": "Start menu and file search become slow or unreliable. Keep enabled on most systems.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "service",
+          "service": "WSearch",
+          "startType": "Disabled"
+        }
+      ]
+    },
+    {
+      "id": "system.sysmain",
+      "name": "Disable SysMain (Superfetch)",
+      "description": "Stops the prefetch service.",
+      "finding": "Windows preloads apps you use often; Microsoft keeps this on and it helps SSDs too.",
+      "note": "Microsoft ships it enabled and it helps on SSDs too. Disable only if you see constant disk or CPU spikes.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Doc",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "service",
+          "service": "SysMain",
+          "startType": "Disabled"
+        }
+      ]
+    },
+    {
+      "id": "system.wmi-diagtrack-logger",
+      "name": "Stop the hidden telemetry log",
+      "description": "Disables the AutoLogger used by DiagTrack.",
+      "finding": "A hidden logger feeds telemetry; this stops that feed.",
+      "category": "System",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\WMI\\AutoLogger\\AutoLogger-Diagtrack-Listener",
+          "name": "Start",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "system.background-apps",
+      "name": "Block background apps",
+      "description": "Stops Store apps from running in the background system-wide.",
+      "finding": "Store apps can work in the background; blocking them saves memory but stops notifications.",
+      "note": "Notifications and background sync (mail, calendar) stop working. Keep enabled unless you need the RAM.",
+      "category": "System",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppPrivacy",
+          "name": "LetAppsRunInBackground",
+          "kind": "DWord",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "system.remote-desktop-off",
+      "name": "Turn off Remote Desktop",
+      "description": "Rejects incoming Remote Desktop connections.",
+      "finding": "Remote Desktop lets another PC connect to yours; this refuses those connections.",
+      "category": "System",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Terminal Server",
+          "name": "fDenyTSConnections",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "system.autoplay",
+      "name": "Turn off AutoPlay",
+      "description": "Disables autorun and AutoPlay for attached drives.",
+      "finding": "AutoPlay can run things from a USB stick; this turns that off.",
+      "category": "System",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+          "name": "NoDriveTypeAutoRun",
+          "kind": "DWord",
+          "value": "255"
+        }
+      ]
+    }
+  ]
+}

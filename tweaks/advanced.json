@@ -1,0 +1,102 @@
+{
+  "tweaks": [
+    {
+      "id": "advanced.driver-updates",
+      "name": "Block driver updates from Windows Update",
+      "description": "Stops quality updates from delivering driver packages.",
+      "finding": "Stops Windows from updating drivers; you then have to update them yourself.",
+      "note": "You must then update drivers from the vendor. Can leave hardware on an old driver.",
+      "category": "Advanced",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "advanced.smartscreen",
+      "name": "Turn OFF SmartScreen",
+      "description": "Disables SmartScreen protection for downloaded files and apps.",
+      "finding": "SmartScreen warns about known bad downloads; turning it off removes that warning.",
+      "note": "SECURITY RISK: you get no warning before running known malware. Off by default; never recommended.",
+      "category": "Advanced",
+      "risk": "Risky",
+      "evidence": "None",
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "EnableSmartScreen",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AppHost",
+          "name": "EnableWebContentEvaluation",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "advanced.uac",
+      "name": "Turn OFF User Account Control (UAC)",
+      "description": "Removes administrator consent prompts entirely.",
+      "finding": "UAC asks before a program gets admin rights; turning it off lets any program do it silently.",
+      "note": "SECURITY RISK: any app can silently run with administrator rights. Requires a reboot.",
+      "category": "Advanced",
+      "risk": "Risky",
+      "evidence": "None",
+      "preference": false,
+      "experimental": false,
+      "restart": "reboot",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+          "name": "EnableLUA",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "advanced.defender",
+      "name": "Turn OFF Windows Defender real-time protection",
+      "description": "Stops Defender from scanning for malware.",
+      "finding": "Defender scans for viruses in real time; turning it off removes that protection.",
+      "note": "SECURITY RISK: keep it off only if you run enterprise-grade protection. Tamper Protection makes Windows ignore this key.",
+      "category": "Advanced",
+      "risk": "Risky",
+      "evidence": "None",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
+          "name": "DisableAntiSpyware",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

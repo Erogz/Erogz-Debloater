@@ -1,0 +1,121 @@
+{
+  "tweaks": [
+    {
+      "id": "gaming.game-dvr",
+      "name": "Turn off Game DVR",
+      "description": "Stops background game recording and removes the overlay overhead.",
+      "finding": "Game DVR records your gameplay in the background; this stops the recording.",
+      "note": "Cuts constant background capture work; the gain is real on systems that record in the background.",
+      "category": "Gaming",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_Enabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+          "name": "AppCaptureEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+          "name": "AllowGameDVR",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "gaming.gpu-scheduling",
+      "name": "Enable hardware-accelerated GPU scheduling",
+      "description": "Lets the GPU schedule its own work (HAGS).",
+      "finding": "Microsoft says the change is invisible and no speed-up is expected.",
+      "note": "Microsoft states the transition is transparent and does not expect performance changes. Requires a reboot; can break some older drivers.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "evidence": "Doc",
+      "recommended": false,
+      "preference": false,
+      "experimental": true,
+      "restart": "reboot",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "name": "HwSchMode",
+          "kind": "DWord",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "gaming.power-throttling",
+      "name": "Disable Power Throttling",
+      "description": "Stops the CPU from throttling background work.",
+      "finding": "Stops Windows from slowing background apps; it costs battery and heat with no proven FPS gain.",
+      "note": "Costs battery life and adds heat. No reliable FPS gain on modern CPUs.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": true,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Power",
+          "name": "PowerThrottlingOff",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "gaming.fullscreen-optimizations",
+      "name": "Disable fullscreen optimizations",
+      "description": "Forces legacy exclusive fullscreen behaviour for games.",
+      "finding": "Forces the old full-screen mode; results depend on the game and can break alt-tab.",
+      "note": "Evidence of benefit is mixed and title dependent; it can break alt-tab and overlays.",
+      "category": "Gaming",
+      "risk": "Caution",
+      "evidence": "Community",
+      "recommended": false,
+      "preference": false,
+      "experimental": true,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_FSEBehaviorMode",
+          "kind": "DWord",
+          "value": "2"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "System\\GameConfigStore",
+          "name": "GameDVR_HonorUserFSEBehaviorMode",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    }
+  ]
+}

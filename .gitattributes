@@ -1,0 +1,16 @@
+# Keep source text consistent across editors, protect binary assets.
+* text=auto
+
+*.cs        text diff=csharp
+*.xaml      text
+*.csproj    text
+*.json      text
+*.md        text
+*.py        text
+*.slnx      text
+
+*.png       binary
+*.ico       binary
+*.pri       binary
+*.exe       binary
+*.dll       binary

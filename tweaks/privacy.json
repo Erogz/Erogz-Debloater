@@ -1,0 +1,554 @@
+{
+  "tweaks": [
+    {
+      "id": "privacy.telemetry-policy",
+      "name": "Turn off diagnostic telemetry",
+      "description": "Stops Windows from sending optional diagnostic data to Microsoft.",
+      "finding": "Windows sends usage and device details to Microsoft by default; this setting keeps them on your PC.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Doc",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "name": "AllowTelemetry",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.diagtrack-service",
+      "name": "Disable DiagTrack (Connected User Experiences)",
+      "description": "Disables the service that collects Windows telemetry in the background.",
+      "finding": "The telemetry service uploads that data in the background; stopping it ends the upload.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "service",
+          "service": "DiagTrack",
+          "startType": "Disabled"
+        }
+      ]
+    },
+    {
+      "id": "privacy.dmwappush-service",
+      "name": "Disable a leftover telemetry service",
+      "description": "Disables the WAP push message service used by telemetry.",
+      "finding": "A background service used for telemetry messages; turning it off removes the listener.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "service",
+          "service": "dmwappushservice",
+          "startType": "Disabled"
+        }
+      ]
+    },
+    {
+      "id": "privacy.advertising-id",
+      "name": "Turn off the advertising ID",
+      "description": "Prevents apps from using your advertising ID for targeted ads.",
+      "finding": "Apps get a personal ad code from Windows; turning it off stops the code being shared.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.activity-history",
+      "name": "Turn off activity history",
+      "description": "Stops Windows from publishing and uploading your activity feed.",
+      "finding": "Windows keeps and uploads a list of what you do; this keeps it on your PC and empty.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "EnableActivityFeed",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "PublishUserActivities",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "name": "UploadUserActivities",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.tailored-experiences",
+      "name": "Turn off tailored experiences",
+      "description": "Stops diagnostic data from personalising tips and recommendations.",
+      "finding": "Windows uses your usage data to pick tips for you; this turns that off.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "name": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.feedback-frequency",
+      "name": "Turn off feedback prompts",
+      "description": "Stops Windows from asking for feedback on a schedule.",
+      "finding": "Windows asks for feedback on a schedule; this stops the asking.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\SiUF\\Rules",
+          "name": "NumberOfSIUFInPeriod",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\SiUF\\Rules",
+          "name": "PeriodInNanoSeconds",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.error-reporting",
+      "name": "Turn off Windows Error Reporting",
+      "description": "Stops crash reports from being sent to Microsoft.",
+      "finding": "Crash reports can include parts of your files and memory; this stops sending them.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\Windows Error Reporting",
+          "name": "Disabled",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "privacy.location",
+      "name": "Deny location access system-wide",
+      "description": "Rejects location permission for all apps.",
+      "finding": "Blocks location for every app in one go, weather and maps included.",
+      "note": "Maps, weather and other location-aware apps may stop working.",
+      "category": "Privacy",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+          "name": "Value",
+          "kind": "String",
+          "value": "Deny"
+        }
+      ]
+    },
+    {
+      "id": "privacy.copilot",
+      "name": "Turn off Copilot",
+      "description": "Disables the Windows Copilot button and side panel.",
+      "finding": "Copilot sends what you type to Microsoft; this removes the button and panel.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+          "name": "TurnOffWindowsCopilot",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "privacy.recall",
+      "name": "Turn off Recall",
+      "description": "Blocks Recall from saving screenshot history of your screen.",
+      "finding": "Recall saves pictures of your screen all day; this turns that saving off.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+          "name": "DisableAIDataAnalysis",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "privacy.consumer-features",
+      "name": "Turn off consumer features",
+      "description": "Disables suggestion, promotion and silent app install features.",
+      "finding": "Windows can install promoted apps on its own; this stops that.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "privacy.content-suggestions",
+      "name": "Turn off Start menu suggestions and silent installs",
+      "description": "Removes suggested content, tips and background app installation from Start.",
+      "finding": "Start shows suggested apps and tips from Microsoft; this keeps Start to your own stuff.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "restart": "explorer",
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SystemPaneSuggestionsEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SoftLandingEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SilentInstalledAppsEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338388Enabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-338389Enabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "SubscribedContent-310093Enabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.delivery-optimization",
+      "name": "Restrict Delivery Optimization to HTTP",
+      "description": "Stops updates from being shared with other PCs on your network.",
+      "finding": "Updates are shared with other PCs by default; this stops the sharing.",
+      "category": "Privacy",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+          "name": "DODownloadMode",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.remote-assistance",
+      "name": "Turn off Remote Assistance invitations",
+      "description": "Prevents others from connecting with Windows Remote Assistance.",
+      "finding": "Remote Assistance lets someone else control your PC; this closes that door.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\Remote Assistance",
+          "name": "fAllowToGetHelp",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.telemetry-tasks",
+      "name": "Disable telemetry scheduled tasks",
+      "description": "Disables compatibility data collection and CEIP tasks.",
+      "finding": "Scheduled tasks collect app and usage data; this stops those runs.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "task",
+          "task": "\\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser"
+        },
+        {
+          "type": "task",
+          "task": "\\Microsoft\\Windows\\Application Experience\\ProgramDataUpdater"
+        },
+        {
+          "type": "task",
+          "task": "\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator"
+        }
+      ]
+    },
+    {
+      "id": "privacy.typing-insights",
+      "name": "Turn off typing insights",
+      "description": "Stops typing habits from being sent to Microsoft.",
+      "finding": "Your typing samples go to Microsoft; this stops them.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Input\\TIPC",
+          "name": "Enabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "edge.telemetry",
+      "name": "Turn off Edge telemetry",
+      "description": "Stops Edge from sending usage and site info to Microsoft.",
+      "finding": "Edge sends usage and browsing details to Microsoft; this keeps them on your PC.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "MetricsReportingEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "SendSiteInfoToImproveServices",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "edge.ads",
+      "name": "Turn off Edge shopping helpers",
+      "description": "Removes Edge shopping and site recommendations.",
+      "finding": "Edge shows shopping helpers and site suggestions; this turns those off.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "EdgeShoppingAssistantEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "ShowRecommendationsEnabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "edge.first-run",
+      "name": "Skip the Edge first-run screen",
+      "description": "Opens Edge without the setup and import tour.",
+      "finding": "Edge shows a setup and import screen on first launch; this skips it.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HideFirstRunExperience",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "edge.sidebar",
+      "name": "Turn off the Edge side panel",
+      "description": "Removes Edge's side panel and its web apps.",
+      "finding": "Edge's side panel loads extra web apps; this removes the panel.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "name": "HubsSidebarEnabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

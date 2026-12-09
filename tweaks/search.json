@@ -1,0 +1,116 @@
+{
+  "tweaks": [
+    {
+      "id": "search.web-results",
+      "name": "Turn off web results in search",
+      "description": "Stops Start and file search from showing Bing web results.",
+      "finding": "Search sends what you type to Bing; this keeps it on your PC.",
+      "category": "Search",
+      "risk": "Safe",
+      "evidence": "Doc",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "DisableWebSearch",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "ConnectedSearchUseWeb",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "search.bing-and-cortana",
+      "name": "Turn off Bing search and Cortana consent",
+      "description": "Disables Bing integration and Cortana consent in the search box.",
+      "finding": "The search box sends keystrokes for suggestions; this stops that.",
+      "category": "Search",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "BingSearchEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "name": "CortanaConsent",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "search.highlights",
+      "name": "Turn off search highlights",
+      "description": "Removes dynamic content and highlights from the search box.",
+      "finding": "The search box shows rotating web content; this turns it off.",
+      "category": "Search",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "name": "IsDynamicSearchBoxEnabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "search.suggestions",
+      "name": "Turn off search suggestions",
+      "description": "Stops search suggestions from being requested from Microsoft.",
+      "finding": "Suggestions are requests to Microsoft while you type; this turns them off.",
+      "category": "Search",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "EnableDynamicContentInWSB",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search",
+          "name": "AllowSearchToUseLocation",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}
