@@ -11,49 +11,59 @@
 <meta property="og:url" content="https://erogz.github.io/Erogz-Debloater/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://erogz.github.io/Erogz-Debloater/">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#14161b">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
+
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.73.5 1 5.24 1 11.51c0 4.86 3.14 8.98 7.5 10.44.55.1.75-.24.75-.53v-1.86c-3.05.67-3.7-1.47-3.7-1.47-.5-1.28-1.22-1.62-1.22-1.62-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5.01-1.22-5.01-5.44 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.29 3.02 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.7.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1.01.75 2.04v3.03c0 .29.2.64.76.53A11 11 0 0 0 23 11.51C23 5.24 18.27.5 12 .5z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12H9"/><path d="M8 5L4 9l4 4"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 6.5-7 8.5C8 18.5 5 16 5 12V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7.5a3.5 3.5 0 0 1 7 0V10"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M6.5 6.5h.01"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v18H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M5 17.5h14"/></symbol>
+  <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M4 5h16v11H10l-6 4z"/></symbol>
 </svg>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="top-in">
+<header class="bar">
+  <div class="wrap bar-in">
     <a class="brand" href="./">
-      <img src="assets/logo.png" width="24" height="24" alt="">
-      <b>Erogz Debloater</b>
-      
+      <img src="assets/logo.png" width="22" height="22" alt="">
+      <span>Erogz Debloater</span>
     </a>
-    <nav aria-label="Primary">
-      <a class="nav-link" href="https://github.com/Erogz/Erogz-Debloater">
-        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
-        <span class="nav-text">GitHub</span>
-      </a>
-      <a class="btn btn-top btn-small" href="https://github.com/Erogz/Erogz-Debloater/releases/latest/download/ErogzDebloater-win-x64.zip">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 12.5v.5A1.5 1.5 0 0 0 4.5 14.5h7A1.5 1.5 0 0 0 13 13v-.5"/></svg>
-        Download
-      </a>
+    <nav aria-label="Sections">
+      <a href="#how"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg>How it works</a>
+      <a href="#journal"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Plan and journal</a>
+      <a href="#trust"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Safety</a>
+      <a href="#faq"><svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg>FAQ</a>
+      <a href="https://github.com/Erogz/Erogz-Debloater"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span class="nav-text">GitHub</span></a>
+      <a class="nav-dl" href="https://github.com/Erogz/Erogz-Debloater/releases/latest/download/ErogzDebloater-win-x64.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <section class="hero">
+  <section class="hero wrap">
     <div class="hero-copy">
       <h1>A debloater you can <em>undo</em>.</h1>
       <p class="lede">Windows 11, cleaned up. Every change is shown before it runs, backed up, and written to a journal that can put it back.</p>
-      <div class="cta">
+      <div class="hero-act">
         <a class="btn btn-primary" href="https://github.com/Erogz/Erogz-Debloater/releases/latest/download/ErogzDebloater-win-x64.zip">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m0 0 3.5-3.5M8 10 4.5 6.5M2 12.5v1A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5v-1"/></svg>
+          <span class="btn-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
           Download for Windows 11
         </a>
-        <span class="cta-note">Portable zip, 144 MB. No installer.</span>
+        <p class="fine">Portable zip, 144 MB. No installer. Windows 11 x64.</p>
       </div>
       <ul class="facts">
         <li>79 tweaks</li>
@@ -64,14 +74,17 @@
 
     <figure class="hero-shot">
       <div class="mock" aria-hidden="true">
-        <div class="mock-title">
-          <span class="mock-brand">
-            <img src="assets/logo.png" width="18" height="18" alt="">
-            <b>Erogz Debloater</b>
-            <em>Windows 11 post-install setup</em>
+        <div class="mock-bar">
+          <img src="assets/logo.png" width="16" height="16" alt="">
+          <span class="mock-name">Erogz Debloater</span>
+          <span class="mock-sub">Windows 11 post-install setup</span>
+          <span class="mock-caption">
+            <span><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></span>
+            <span><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" rx="1"/></svg></span>
+            <span><svg viewBox="0 0 12 12"><path d="M3 3l6 6M9 3l-6 6"/></svg></span>
           </span>
-          <span class="mock-caption"><i></i><i></i><i></i></span>
         </div>
+
         <div class="mock-body">
           <aside class="mock-nav">
             <span class="on"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h7M2 8h7M2 12h7"/><path d="M11 3.5h3v3h-3zM11 9.5h3v3h-3z"/></svg>All</span>
@@ -84,18 +97,18 @@
             <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5l6 10.5H2z"/><path d="M8 6.5v3M8 11.2h.01"/></svg>Advanced</span>
             <span class="mock-nav-foot"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.3"/><rect x="7" y="1.7" width="2" height="1.9" rx="0.4"/><rect x="7" y="12.4" width="2" height="1.9" rx="0.4"/><rect x="1.7" y="7" width="1.9" height="2" rx="0.4"/><rect x="12.4" y="7" width="1.9" height="2" rx="0.4"/></svg><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5"/><path d="M8 3a5 5 0 0 1 0 10Z" fill="currentColor" stroke="none"/></svg><em>v1.2.1</em></span>
           </aside>
+
           <div class="mock-main">
             <div class="mock-head">
               <div><b>All</b><small>Every tweak in the catalog</small></div>
-              <span class="mock-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3.5 3.5"/></svg>Search tweaks by name or id</span>
+              <span class="mock-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4"/><path d="M10 10l3.5 3.5"/></svg>Search tweaks</span>
             </div>
             <div class="mock-toolbar">
-              <span class="mono">79 tweaks</span>
-              <span class="mock-btn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L2.2 6.5l4-.6z"/></svg>Select recommended</span>
-              <span class="mock-btn">Select all</span>
+              <span class="mock-count">79 tweaks</span>
+              <span class="mock-btn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2l1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4L2.2 6.5l4-.6z"/></svg>Recommended</span>
               <span class="mock-btn">Clear</span>
             </div>
-            <p class="mock-legend">Recommended = proven and safe · Caution = changes behaviour · Risky = weakens security</p>
+            <p class="mock-legend">Recommended is proven and safe · Caution changes behaviour · Risky weakens security</p>
             <p class="mock-section"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg>Changes to apply<span>16</span></p>
 
             <div class="mock-card">
@@ -136,8 +149,9 @@
             </div>
           </div>
         </div>
+
         <div class="mock-foot">
-          <div><b>Nothing selected</b><small>58/79 already applied</small></div>
+          <div><b>Nothing selected</b><small>58 of 79 already applied</small></div>
           <div class="mock-actions">
             <span class="mock-btn">Undo last run</span>
             <span class="mock-btn">Show plan</span>
@@ -145,115 +159,187 @@
           </div>
         </div>
       </div>
-      <figcaption>The real window, rebuilt here in HTML. Sections, badges and states are the shipped ones.</figcaption>
+      <figcaption>The real window, rebuilt in HTML. Sections, badges and states are the shipped ones.</figcaption>
     </figure>
   </section>
 
-  <section class="proof" aria-label="Verification">
-    <div class="vt">
-      <strong>0 / 93</strong>
-      <div>
-        <p>vendors flagged the release asset</p>
-        <a href="https://www.virustotal.com/gui/url/9fbb35766b8b625b77c1f575f6825498595731b046bbe9cff93627fecc54d55f">Open the VirusTotal report</a>
-      </div>
-      <img src="assets/vt-logo.png" alt="VirusTotal" width="36" height="32">
+  <section class="section wrap" id="how">
+    <div class="sec-head">
+      <h2>Nothing happens silently.</h2>
+      <p>The same four steps run on every change, from a single registry value to a package removal.</p>
     </div>
-    <p class="fine">The binary is unsigned, so SmartScreen may still warn. Compare the SHA-256 on the release page.</p>
+    <ol class="steps">
+      <li>
+        <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"/></svg><span class="n">01</span></span>
+        <h3>Preview</h3>
+        <p>Current value and target sit side by side, before anything is written.</p>
+      </li>
+      <li>
+        <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-save"/></svg><span class="n">02</span></span>
+        <h3>Back up</h3>
+        <p>A restore point is requested and the affected registry keys are exported.</p>
+      </li>
+      <li>
+        <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="n">03</span></span>
+        <h3>Apply</h3>
+        <p>One action at a time, with the result written to the journal as it finishes.</p>
+      </li>
+      <li>
+        <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-undo"/></svg><span class="n">04</span></span>
+        <h3>Undo</h3>
+        <p>Revert one tweak or the whole run. The journal keeps the before state.</p>
+      </li>
+    </ol>
   </section>
 
-  <section class="how">
-    <h2><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-5 7-5 7 5 7 5-2.6 5-7 5-7-5-7-5Z"/><circle cx="8" cy="8" r="2.1"/></svg>Nothing happens silently</h2>
-    <p class="section-lede">The same three steps run on every change, from a single registry value to a package removal.</p>
-    <dl>
+  <section class="section wrap" id="journal">
+    <div class="sec-head">
+      <h2>Two records, one for each direction.</h2>
+      <p>The plan is what will happen. The journal is what did. Both are plain data you can read.</p>
+    </div>
+    <div class="panels">
+      <article class="panel" role="img" aria-label="Plan preview: TaskbarAl changes from 1 to 0, DiagTrack from Automatic to Disabled.">
+        <header><span><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Plan</span><span class="badge rec">2 changes</span></header>
+        <div class="row"><code>TaskbarAl</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
+        <div class="row"><code>DiagTrack</code><span class="from">Automatic</span><span class="arrow">→</span><span class="to">Disabled</span></div>
+        <footer>Shown before anything is touched.</footer>
+      </article>
+
+      <article class="panel" role="img" aria-label="Journal line: privacy.copilot, before 1, after 0, status applied.">
+        <header><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Journal</span><span class="badge ok">applied</span></header>
+        <div class="line"><span class="time">15:30:12</span><code>privacy.copilot</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
+        <div class="line"><span class="time">15:30:12</span><code>search.web-results</code><span class="from">0</span><span class="arrow">→</span><span class="to">1</span></div>
+        <div class="line"><span class="time">15:30:13</span><code>apps.clipchamp</code><span class="from">present</span><span class="arrow">→</span><span class="to">removed</span></div>
+        <footer>Flushed line by line. A crash still leaves usable undo data.</footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap" id="trust">
+    <div class="trust-grid">
       <div>
-        <dt><span>01</span>Every action is previewed</dt>
-        <dd>Current value and target, side by side, before anything is written.</dd>
+        <div class="sec-head">
+          <h2>Scanned, unsigned, and honest about it.</h2>
+          <p>The release asset has been through VirusTotal. The binary is not code signed, so SmartScreen may still ask once. Both facts are written down instead of hidden.</p>
+        </div>
+        <ul class="facts-list">
+          <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg><span>VirusTotal reports no detections for the release asset across 93 engines.</span></li>
+          <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"/></svg><span>One GitHub request a day checks for a new version. Nothing else leaves the machine.</span></li>
+          <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-window"/></svg><span>Every applied change lands in <code>%LOCALAPPDATA%\ErogzDebloater\journals</code>.</span></li>
+        </ul>
+        <a class="text-link" href="https://www.virustotal.com/gui/url/9fbb35766b8b625b77c1f575f6825498595731b046bbe9cff93627fecc54d55f">Read the VirusTotal report<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div>
-        <dt><span>02</span>Before the first change</dt>
-        <dd>A restore point is requested and the affected registry keys are exported.</dd>
+
+      <div class="scan">
+        <div class="scan-head"><span>Release check</span><img src="assets/vt-logo.png" alt="VirusTotal" width="26" height="24"></div>
+        <p class="scan-score"><b>0</b><span>of 93 engines flagged it</span></p>
+        <ul>
+          <li><span>Asset</span><span class="mono">ErogzDebloater-win-x64.zip</span></li>
+          <li><span>Version</span><span class="mono">1.2.1</span></li>
+          <li><span>Code signature</span><span>None</span></li>
+          <li><span>SmartScreen</span><span>May warn once</span></li>
+          <li><span>Download size</span><span>144 MB</span></li>
+        </ul>
       </div>
-      <div>
-        <dt><span>03</span>After every change</dt>
-        <dd>One journal line with the before and after state. Revert one tweak or a whole run.</dd>
-      </div>
-    </dl>
+    </div>
   </section>
 
-  <section class="panels">
-    <article class="panel" role="img" aria-label="Plan preview: TaskbarAl changes from 1 to 0, DiagTrack from Automatic to Disabled.">
-      <header><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg>Plan</span><span class="badge rec">2 changes</span></header>
-      <div class="row">
-        <code>TaskbarAl</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span>
-      </div>
-      <div class="row">
-        <code>DiagTrack</code><span class="from">Automatic</span><span class="arrow">→</span><span class="to">Disabled</span>
-      </div>
-      <footer>Shown before anything is touched.</footer>
-    </article>
-
-    <article class="panel" role="img" aria-label="Journal line: privacy.copilot, before 1, after 0, status applied.">
-      <header><span><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h6.5a2 2 0 0 1 2 2v9H5.5a2 2 0 0 1-2-2v-9Z"/><path d="M3.5 11.5h8.5"/></svg>Journal</span><span class="badge ok">applied</span></header>
-      <div class="line"><span class="time">15:30:12</span><code>privacy.copilot</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
-      <div class="line"><span class="time">15:30:12</span><code>search.web-results</code><span class="from">0</span><span class="arrow">→</span><span class="to">1</span></div>
-      <div class="line"><span class="time">15:30:13</span><code>apps.clipchamp</code><span class="from">present</span><span class="arrow">→</span><span class="to">removed</span></div>
-      <footer>Flushed line by line. A crash still leaves usable undo data.</footer>
-    </article>
+  <section class="section wrap" id="faq">
+    <div class="sec-head">
+      <h2>Questions that decide an install.</h2>
+      <p>Kept short. The full detail lives in the repository.</p>
+    </div>
+    <div class="faq">
+      <article class="faq-item">
+        <span class="mono faq-n">01</span>
+        <div>
+          <h3>Can I undo a change?</h3>
+          <p>Yes. Every tweak has a revert path, and each applied change is written to the journal with its before and after value. Undo one tweak or the whole last run from Settings. Before the first change, the app also asks Windows for a restore point and exports the registry keys it will touch.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">02</span>
+        <div>
+          <h3>What happens to tweaks that weaken security?</h3>
+          <p>They stay in the Advanced category, off by default, never part of Select recommended, and each one carries a warning. Windows Update, Defender, SmartScreen and UAC are not weakened by any recommended tweak.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">03</span>
+        <div>
+          <h3>Does it send anything anywhere?</h3>
+          <p>No telemetry and no account. The app makes one request a day to the public GitHub API to see whether a newer release exists, then caches the answer for 24 hours. It stays silent when the request fails.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">04</span>
+        <div>
+          <h3>Which Windows versions work?</h3>
+          <p>Windows 11 x64. The app asks for administrator rights at launch, because package removal, services and machine registry keys need them. There is no installer and nothing is written to Program Files.</p>
+        </div>
+      </article>
+      <article class="faq-item">
+        <span class="mono faq-n">05</span>
+        <div>
+          <h3>Where do settings and journals live?</h3>
+          <p>In <code>%LOCALAPPDATA%\ErogzDebloater</code>, next to each other. Replacing the app folder with a newer build keeps both. Delete the folder and the app starts clean.</p>
+        </div>
+      </article>
+    </div>
   </section>
 
-  <section class="honest">
-    <h2><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/><circle cx="6" cy="4" r="1.6"/><circle cx="10.5" cy="8" r="1.6"/><circle cx="5" cy="12" r="1.6"/></svg>Personal choices stay personal</h2>
-    <p>Moving taskbar icons left does not make Windows faster. Tweaks like that are marked as a personal choice, never recommended, and never preselected. Only changes with a real reason get the green badge.</p>
-    <p>Tweaks with weak public evidence live in an experimental section. Security trade-offs live in Advanced, off by default.</p>
-  </section>
-
-  <section class="download" id="download">
-    <div class="dl-grid">
-      <div class="dl-copy">
-        <h2>Get it</h2>
-        <p class="section-lede">Portable zip. No installer, no services, no Program Files.</p>
-        <ol class="dl-steps">
-          <li><b>Unzip</b><span>Any folder you can write to.</span></li>
-          <li><b>Run</b><span><code>ErogzDebloater.exe</code>, accept the elevation prompt.</span></li>
-          <li><b>Keep the undo</b><span>Every run lands in Settings, with one click back.</span></li>
-        </ol>
-      </div>
-      <div class="dl-card">
-        <p class="dl-eyebrow">Latest release</p>
-        <a class="btn btn-primary dl-main" href="https://github.com/Erogz/Erogz-Debloater/releases/latest/download/ErogzDebloater-win-x64.zip">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0 3-3M8 10 5 7M3 12.5v.5A1.5 1.5 0 0 0 4.5 14.5h7A1.5 1.5 0 0 0 13 13v-.5"/></svg>
-          Download 1.2.1 for Windows
-        </a>
-        <p class="dl-sub">Windows 11 x64 · 144 MB · MIT</p>
-        <div class="dl-links">
-          <a class="quiet" href="https://github.com/Erogz/Erogz-Debloater/releases">All releases</a>
-          <a class="quiet" href="https://github.com/Erogz/Erogz-Debloater">Source</a>
+  <section class="install wrap" id="download">
+    <div class="install-grid">
+      <div class="install-copy">
+        <img class="install-logo" src="assets/logo.png" alt="" width="44" height="44">
+        <h2>Unzip it and run it.</h2>
+        <p class="sub">One folder, one exe. The first launch asks for administrator rights and offers a restore point before anything changes.</p>
+        <div class="install-act">
+          <a class="btn btn-primary" href="https://github.com/Erogz/Erogz-Debloater/releases/latest/download/ErogzDebloater-win-x64.zip">
+            <span class="btn-icon"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+            Download 1.2.1 for Windows
+          </a>
+          <p class="fine">Portable zip, 144 MB. The binary is unsigned, so SmartScreen may ask once.</p>
+        </div>
+        <div class="install-links">
+          <a class="text-link" href="https://github.com/Erogz/Erogz-Debloater/releases">All releases<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="text-link" href="https://github.com/Erogz/Erogz-Debloater">Source<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
+
+      <dl class="req">
+        <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-window"/></svg>Platform</dt><dd>Windows 11 x64</dd>
+        <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg>Admin</dt><dd>Required at launch</dd>
+        <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-save"/></svg>Install</dt><dd>None, unzip anywhere</dd>
+        <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-list"/></svg>Data</dt><dd>%LOCALAPPDATA%\ErogzDebloater</dd>
+        <dt><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"/></svg>License</dt><dd>MIT, open source</dd>
+      </dl>
     </div>
-    <div class="dl-foot">
+
+    <div class="install-foot">
       <div class="hash">
         <span class="hash-label">SHA-256</span>
         <code id="sha" title="C6CC439347CD6D786577EE70898F2D3A919BEDC59C72042F46ACB753460B25BF">C6CC439347CD6D786577EE70898F2D3A919BEDC59C72042F46ACB753460B25BF</code>
         <button class="copy" type="button" data-copy-hash>Copy</button>
       </div>
-      <p class="fine">The binary is unsigned, so SmartScreen may ask once. Compare the hash before you run it.</p>
+      <p class="fine">Compare the hash before you run it. Older builds and their hashes are on the release page.</p>
     </div>
   </section>
 
 </main>
 
-<footer class="foot">
-    <p>
-    <span>Erogz Debloater.</span>
-    <a href="https://github.com/Erogz/Erogz-Debloater/blob/main/LICENSE">MIT</a>
+<footer class="foot wrap">
+  <div class="foot-in">
+    <img src="assets/logo.png" alt="" width="18" height="18">
+    <span>Erogz Debloater</span>
     <span class="sep" aria-hidden="true">·</span>
-    <a href="https://github.com/Erogz/Erogz-Debloater/blob/main/PRIVACY.md">no telemetry</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="https://github.com/Erogz/Erogz-Debloater/blob/main/SECURITY.md">security policy</a>
-    <span class="sep" aria-hidden="true">·</span>
-    <a href="https://github.com/Erogz/Erogz-Debloater"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-  </p>
+    <a href="https://github.com/Erogz/Erogz-Debloater/blob/main/README.md"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"/></svg>README</a>
+    <a href="https://github.com/Erogz/Erogz-Debloater/blob/main/PRIVACY.md"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg>Privacy</a>
+    <a href="https://github.com/Erogz/Erogz-Debloater/blob/main/SECURITY.md"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"/></svg>Security</a>
+    <a href="https://github.com/Erogz/Erogz-Debloater"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    <span class="spacer"></span>
+    <span class="mono">C# · WinUI 3 · MIT</span>
+  </div>
   <p class="fine">Windows is a trademark of Microsoft. This project is not affiliated with Microsoft.</p>
 </footer>
 
