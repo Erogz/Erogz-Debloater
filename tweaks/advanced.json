@@ -75,28 +75,6 @@
           "value": "0"
         }
       ]
-    },
-    {
-      "id": "advanced.defender",
-      "name": "Turn OFF Windows Defender real-time protection",
-      "description": "Stops Defender from scanning for malware.",
-      "finding": "Defender scans for viruses in real time; turning it off removes that protection.",
-      "note": "SECURITY RISK: keep it off only if you run enterprise-grade protection. Tamper Protection makes Windows ignore this key.",
-      "category": "Advanced",
-      "risk": "Risky",
-      "evidence": "None",
-      "preference": false,
-      "experimental": false,
-      "actions": [
-        {
-          "type": "registry",
-          "hive": "HKLM",
-          "path": "SOFTWARE\\Policies\\Microsoft\\Windows Defender",
-          "name": "DisableAntiSpyware",
-          "kind": "DWord",
-          "value": "1"
-        }
-      ]
     }
   ]
 }

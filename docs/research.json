@@ -17,11 +17,6 @@
       "verified": "2026-12-09",
       "measurement": ""
     },
-    "advanced.defender": {
-      "source": "docs/RESEARCH.md#advanced-security-trade-offs",
-      "verified": "2026-12-09",
-      "measurement": ""
-    },
     "apps.copilot": {
       "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
       "verified": "2026-12-09",
