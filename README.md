@@ -18,15 +18,28 @@
 
 ---
 
-## What it does
+## 🛡️ Scanned and clean
+
+<p align="center"><img src="docs/virustotal.png" alt="VirusTotal: 0 of 93 vendors flagged the release" width="100%"></p>
+
+The 1.1.0 release asset was scanned on VirusTotal: **0 detections out of 93**.
+Every engine that returned a verdict says clean.
+
+[Open the report](https://www.virustotal.com/gui/url/9fbb35766b8b625b77c1f575f6825498595731b046bbe9cff93627fecc54d55f)
+
+The report is a URL scan of the release asset. The binary is unsigned, so
+SmartScreen may still show a warning. Check the SHA-256 from the release page if
+you want to compare the file you downloaded.
+
+## ✨ What it does
 
 | | |
 |---|---|
-| **Plan first** | Every action shows its current value and its target (`TaskbarAl: 1 → 0`) before anything is touched. |
-| **Back up** | A restore point is requested, and the registry keys you are about to change are exported. |
-| **Journal** | Each change writes a line with its before/after state. A crash still leaves usable undo data. |
-| **Undo** | One click replays the journal in reverse. Removed apps are re-registered from their original folder. |
-| **No silent security changes** | UAC, SmartScreen and Defender tweaks live in Advanced, warn explicitly, and are never preselected. |
+| 👀 **Plan first** | Every action shows its current value and its target (`TaskbarAl: 1 → 0`) before anything is touched. |
+| 💾 **Back up** | A restore point is requested, and the registry keys you are about to change are exported. |
+| 📓 **Journal** | Each change writes a line with its before/after state. A crash still leaves usable undo data. |
+| ↩️ **Undo** | One click replays the journal in reverse. Removed apps are re-registered from their original folder. |
+| 🔒 **No silent security changes** | UAC, SmartScreen and Defender tweaks live in Advanced, warn explicitly, and are never preselected. |
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Erogz Debloater: search, sections, recommended badges, risk labels" width="100%">
@@ -36,18 +49,18 @@
 
 <p align="center"><img src="docs/feature-plan.png" alt="Dry-run plan: current value to target" width="100%"></p>
 
-## Sections, not one long list
+## 🗂️ Sections, not one long list
 
-- **Changes to apply**: evidence-backed, safe by default.
-- **Personal choices**: taskbar alignment, hidden files, context menu. Marked *personal choice*, never recommended.
-- **Experimental**: tweaks with no solid public measurement (menu delay, GPU scheduling). Hidden from the default flow.
-- **Already applied**: detected at startup, not selectable.
+- ✅ **Changes to apply**: evidence-backed, safe by default.
+- 🎛️ **Personal choices**: taskbar alignment, hidden files, context menu. Marked *personal choice*, never recommended.
+- 🧪 **Experimental**: tweaks with no solid public measurement (menu delay, GPU scheduling). Hidden from the default flow.
+- 🟢 **Already applied**: detected at startup, not selectable.
 
 Each card explains **why** in plain language, what it costs, and: if it is not recommended: **why it is not**.
 
 <p align="center"><img src="docs/feature-sections.png" alt="Sections: apply, personal choices, experimental" width="100%"></p>
 
-## Research, not folklore
+## 🔬 Research, not folklore
 
 Every tweak carries an evidence level: **documented**, **mechanism**, **community** or **unverified**. A tweak only gets the green *Recommended* badge when the evidence supports it and the risk is low. Unproven "optimizations" (TCP tweaks, service stripping) are not in the catalog.
 
@@ -57,7 +70,7 @@ Preference is not evidence: moving the taskbar icons left does not make Windows 
 
 <p align="center"><img src="docs/feature-safety.png" alt="Restore point and registry backups" width="100%"></p>
 
-## The catalog
+## 📦 The catalog
 
 Tweaks are data, not code: `tweaks/*.json`.
 
@@ -78,7 +91,7 @@ Tweaks are data, not code: `tweaks/*.json`.
 
 Action types: `registry`, `service`, `task`, `appx`, `command`. Commands are limited to whitelisted Windows tools (`reg.exe`, `sc.exe`, `schtasks.exe`, `powercfg.exe`, …). The catalog is validated on load; an invalid entry stops the app instead of half-applying.
 
-## Languages
+## 🌍 Languages
 
 <p>
   <kbd>English</kbd> <kbd>Türkçe</kbd> <kbd>Français</kbd> <kbd>Español</kbd> <kbd>Deutsch</kbd>
@@ -88,13 +101,13 @@ The first launch follows your Windows display language; unsupported languages fa
 
 <p align="center"><img src="docs/feature-languages.png" alt="Five languages" width="100%"></p>
 
-## Settings
+## ⚙️ Settings
 
 <p align="center">
   <img src="docs/screenshot-settings.png" alt="Settings: language, theme, restore point and registry backup defaults" width="100%">
 </p>
 
-## Build
+## 🔨 Build
 
 ```pwsh
 dotnet build
@@ -113,7 +126,7 @@ The app requests administrator rights at launch: registry, services, scheduled t
 
 <p align="center"><img src="docs/feature-cli.png" alt="Command line interface" width="100%"></p>
 
-## CLI
+## ⌨️ CLI
 
 ```pwsh
 erogz list
@@ -123,7 +136,7 @@ erogz apply --safe --yes          # elevated terminal
 erogz revert --latest
 ```
 
-## Repository
+## 📁 Repository
 
 ```
 src/ErogzDebloater.Core/        engine: model, detection, apply/revert, journal, backup
@@ -135,7 +148,7 @@ locales/                        en · tr · fr · es · de
 docs/                           banners and screenshots
 ```
 
-## Portable release
+## 🎒 Portable release
 
 There is no installer. Download `ErogzDebloater-<version>-win-x64.zip`, unpack it
 anywhere, and run `ErogzDebloater.exe`. Nothing is written to Program Files, no
@@ -163,15 +176,15 @@ remote script.
 Maintainers produce the zip from the same publish output, then publish it with
 its SHA-256.
 
-## License, security, privacy
+## 📄 License, security, privacy
 
-- License: [MIT](LICENSE).
-- Vulnerability reports: [SECURITY.md](SECURITY.md).
-- What is stored on your PC: [PRIVACY.md](PRIVACY.md).
+- 📜 License: [MIT](LICENSE).
+- 🔐 Vulnerability reports: [SECURITY.md](SECURITY.md).
+- 🕵️ What is stored on your PC: [PRIVACY.md](PRIVACY.md).
 
-## Contributing
+## 🤝 Contributing
 
-Add the tweak to `tweaks/`, translate `name`, `desc` and `finding` in the four non-English locales, run `dotnet test`, and explain the evidence in the pull request. CI also checks that the four non-English locales are complete. A tweak without a working revert path is not accepted.
+Add the tweak to `tweaks/`, translate `name`, `desc` and `finding` in the four non-English locales, run `dotnet test`, and explain the evidence in the pull request. Keep the four non-English locales complete. A tweak without a working revert path is not accepted.
 
 ---
 

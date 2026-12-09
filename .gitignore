@@ -82,3 +82,5 @@ __pycache__/
 *.bak
 *.tmp
 tools/
+# Third party logo source, only used to generate docs/virustotal.png
+docs/vt-logo.png
