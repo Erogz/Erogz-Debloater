@@ -34,6 +34,8 @@
     <Content Include="..\..\locales\*.json" Link="locales\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\app.ico" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="Assets\Apps\*.png" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\docs\research.json" Link="research.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- WinUI 3 unpackaged: dotnet publish drops the app resource index, XAML then fails to load. -->

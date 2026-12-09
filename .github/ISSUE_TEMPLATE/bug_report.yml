@@ -1,0 +1,93 @@
+name: Bug report
+description: Something broke, gave a wrong result, or a run did not revert.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Do not paste personal data, a full journal file, or a screenshot with your user name.
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      placeholder: Windows 11 24H2, build 26100.1234
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Shown in the bottom left corner of the window.
+      placeholder: "1.2.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language
+      options:
+        - English
+        - Turkish
+        - French
+        - Spanish
+        - German
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The result you saw, including the text of any warning or error.
+      placeholder: The run finished, but the tweak still shows as not applied.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: The tweak should show as applied and the value should stay after a reboot.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app.
+        2. Select the tweak.
+        3. Click Apply and confirm.
+        4. Reboot and open the app again.
+    validations:
+      required: true
+
+  - type: input
+    id: journal
+    attributes:
+      label: Journal file name (optional)
+      description: The file name only, for example apply-20261209-165351.jsonl. Do not attach the file.
+      placeholder: apply-20261209-165351.jsonl
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I am on the latest release.
+          required: true
+        - label: I searched the existing issues.
+          required: true
+        - label: This is not a security report.
+          required: true
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here if they help. Crop out your user name and any personal path.

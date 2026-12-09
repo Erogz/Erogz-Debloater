@@ -288,6 +288,14 @@
           "name": "DisableCloudOptimizedContent",
           "kind": "DWord",
           "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableSoftLanding",
+          "kind": "DWord",
+          "value": "1"
         }
       ]
     },
@@ -325,6 +333,30 @@
           "hive": "HKCU",
           "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
           "name": "SilentInstalledAppsEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "OemPreInstalledAppsEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "PreInstalledAppsEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "name": "PreInstalledAppsEverEnabled",
           "kind": "DWord",
           "value": "0"
         },
@@ -547,6 +579,73 @@
           "name": "HubsSidebarEnabled",
           "kind": "DWord",
           "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.lock-screen-widgets",
+      "name": "Turn off lock screen widgets",
+      "description": "Removes the weather, news and tips widgets from the lock screen.",
+      "finding": "Windows puts promoted widgets on the lock screen; this leaves only the clock and your picture.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Doc",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Dsh",
+          "name": "DisableWidgetsOnLockScreen",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "privacy.scoobe",
+      "name": "Turn off finish setup prompts",
+      "description": "Stops the Let's finish setting up your device screen after updates.",
+      "finding": "Windows shows a setup screen after updates; this keeps it from interrupting you.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+          "name": "ScoobeSystemSettingEnabled",
+          "kind": "DWord",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "privacy.click-to-do",
+      "name": "Turn off Click to Do",
+      "description": "Disables the AI action suggestions on Copilot+ PCs.",
+      "finding": "Click to Do reads the screen to suggest actions; turning it off keeps that analysis out of your day.",
+      "note": "Only affects Copilot+ PCs with Windows 11 24H2 or newer. Other machines ignore it.",
+      "category": "Privacy",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\Shell\\ClickToDo",
+          "name": "DisableClickToDo",
+          "kind": "DWord",
+          "value": "1"
         }
       ]
     }

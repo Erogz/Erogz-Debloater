@@ -17,6 +17,7 @@ public sealed partial class MainWindow : Window
     private readonly SettingsView _settingsView;
     private bool _switchingNav;
     private string _currentTag = "All";
+    private string? _updateVersionLabel;
 
     public MainWindow()
     {
@@ -28,6 +29,7 @@ public sealed partial class MainWindow : Window
         Title = Localizer.Instance["app.title"];
         ExtendsContentIntoTitleBar = true;
         SetTitleBar(TitleBarArea);
+        RootGrid.ActualThemeChanged += (_, _) => ApplyTitleBarTheme();
         TrySetBackdrop();
         TrySetIcon();
 
@@ -46,6 +48,14 @@ public sealed partial class MainWindow : Window
             args.Handled = true;
         };
         SearchBox.KeyboardAccelerators.Add(find);
+
+        var command = new KeyboardAccelerator { Key = Windows.System.VirtualKey.K, Modifiers = Windows.System.VirtualKeyModifiers.Control };
+        command.Invoked += (_, args) =>
+        {
+            SearchBox.Focus(FocusState.Programmatic);
+            args.Handled = true;
+        };
+        SearchBox.KeyboardAccelerators.Add(command);
 
         RootGrid.Loaded += OnRootLoaded;
 
@@ -162,6 +172,55 @@ public sealed partial class MainWindow : Window
         Nav.Content = TweaksPage;
         ActionPanel.Visibility = Visibility.Visible;
         ViewModel.SetCategory(tag);
+        SyncDriftBar();
+    }
+
+    private void SyncDriftBar()
+    {
+        DriftBar.Title = ViewModel.DriftTitle;
+        DriftBar.Message = ViewModel.DriftMessage;
+        DriftBarActionText.Text = ViewModel.DriftActionText;
+        DriftBar.IsOpen = ViewModel.DriftBarVisibility == Visibility.Visible;
+    }
+
+    private async void OnRescanClick(object sender, RoutedEventArgs e)
+    {
+        await ViewModel.RefreshStatesAsync();
+        JournalHint.Text = ViewModel.LatestJournalText;
+        SyncDriftBar();
+    }
+
+    private void OnFilterChanged(object sender, SelectionChangedEventArgs e)
+    {
+        if (ViewModel is null ||
+            sender is not ComboBox { SelectedItem: ComboBoxItem { Tag: string tag } })
+        {
+            return;
+        }
+
+        ViewModel.SetFilter(tag);
+    }
+
+    private void OnDriftBarAction(object sender, RoutedEventArgs e)
+    {
+        if (ViewModel.IsDriftFiltered)
+        {
+            ViewModel.ClearDriftFilter();
+        }
+        else
+        {
+            BuildNavigation("All");
+            FilterCombo.SelectedIndex = 0;
+            ViewModel.ShowDrift();
+        }
+
+        SyncDriftBar();
+    }
+
+    private void OnDriftBarClosed(InfoBar sender, object args)
+    {
+        ViewModel.DismissDrift();
+        SyncDriftBar();
     }
 
     private void OnOpenSettings(object sender, RoutedEventArgs e) => ShowSettings();
@@ -179,12 +238,19 @@ public sealed partial class MainWindow : Window
         AppTitleText.Text = L["app.title"];
         TaglineText.Text = L["app.tagline"];
         SearchBox.PlaceholderText = L["search.placeholder"];
+        ToolTipService.SetToolTip(SearchBox, "Ctrl+K");
+        ToolTipService.SetToolTip(RescanButton, L["toolbar.rescan"]);
+        AutomationProperties.SetName(RescanButton, L["toolbar.rescan"]);
         ToolTipService.SetToolTip(SettingsButton, L["nav.settings"]);
         AutomationProperties.SetName(SettingsButton, L["nav.settings"]);
         AutomationProperties.SetName(ThemeButton, L["theme.toggle"]);
         SelectRecommendedText.Text = L["toolbar.recommended"];
         SelectAllText.Text = L["toolbar.all"];
         ClearText.Text = L["toolbar.clear"];
+        FilterAll.Content = L["filter.all"];
+        FilterPending.Content = L["filter.pending"];
+        FilterRecommended.Content = L["filter.recommended"];
+        FilterRisky.Content = L["filter.risky"];
         RevertText.Text = L["action.revert"];
         AdminBar.Title = L["admin.title"];
         AdminBar.Message = L["admin.message"];
@@ -193,6 +259,15 @@ public sealed partial class MainWindow : Window
         ToolTipService.SetToolTip(RevertButton,
             ViewModel.CanUndo ? L["action.revert"] : L["undo.empty"]);
         JournalHint.Text = ViewModel.LatestJournalText;
+
+        SyncDriftBar();
+
+        if (UpdateBar.IsOpen && _updateVersionLabel is not null)
+        {
+            UpdateBar.Title = L.Format("update.title", _updateVersionLabel);
+            UpdateBar.Message = L["update.message"];
+            UpdateBarActionText.Text = L["update.action"];
+        }
 
         UpdateThemeUi();
         _settingsView.ApplyLocalization();
@@ -209,7 +284,36 @@ public sealed partial class MainWindow : Window
             _ => ElementTheme.Default,
         };
 
+        ApplyTitleBarTheme();
         UpdateThemeUi();
+    }
+
+    /// <summary>
+    /// The caption buttons are drawn by Windows, so they do not follow the XAML
+    /// theme. Match them to the window content or they turn white on white.
+    /// </summary>
+    private void ApplyTitleBarTheme()
+    {
+        var dark = RootGrid.ActualTheme == ElementTheme.Dark;
+        var bar = AppWindow.TitleBar;
+        var transparent = Windows.UI.Color.FromArgb(0, 0, 0, 0);
+
+        bar.ButtonBackgroundColor = transparent;
+        bar.ButtonInactiveBackgroundColor = transparent;
+        bar.ButtonForegroundColor = dark
+            ? Windows.UI.Color.FromArgb(255, 255, 255, 255)
+            : Windows.UI.Color.FromArgb(255, 26, 26, 26);
+        bar.ButtonInactiveForegroundColor = dark
+            ? Windows.UI.Color.FromArgb(255, 160, 160, 160)
+            : Windows.UI.Color.FromArgb(255, 122, 122, 122);
+        bar.ButtonHoverBackgroundColor = dark
+            ? Windows.UI.Color.FromArgb(255, 45, 45, 45)
+            : Windows.UI.Color.FromArgb(255, 229, 229, 229);
+        bar.ButtonHoverForegroundColor = bar.ButtonForegroundColor;
+        bar.ButtonPressedBackgroundColor = dark
+            ? Windows.UI.Color.FromArgb(255, 58, 58, 58)
+            : Windows.UI.Color.FromArgb(255, 218, 218, 218);
+        bar.ButtonPressedForegroundColor = bar.ButtonForegroundColor;
     }
 
     /// <summary>Icon-only theme button: shows the theme you would switch to.</summary>
@@ -239,6 +343,7 @@ public sealed partial class MainWindow : Window
         }
 
         await ViewModel.RefreshStatesAsync();
+        SyncDriftBar();
 
         try
         {
@@ -249,6 +354,19 @@ public sealed partial class MainWindow : Window
                 ToolTipService.SetToolTip(UpdateButton, update.Url);
                 UpdateButton.Tag = update.Url;
                 UpdateButton.Visibility = Visibility.Visible;
+
+                if (!string.Equals(AppSettings.Current.NotifiedUpdateVersion, update.Version, StringComparison.OrdinalIgnoreCase))
+                {
+                    AppSettings.Current.NotifiedUpdateVersion = update.Version;
+                    AppSettings.Current.Save();
+
+                    _updateVersionLabel = update.Version;
+                    UpdateBar.Title = L.Format("update.title", _updateVersionLabel);
+                    UpdateBar.Message = L["update.message"];
+                    UpdateBarActionText.Text = L["update.action"];
+                    UpdateBar.Tag = update.Url;
+                    UpdateBar.IsOpen = true;
+                }
             }
         }
         catch (Exception)
@@ -264,6 +382,18 @@ public sealed partial class MainWindow : Window
             Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
         }
     }
+
+    private void OnUpdateBarAction(object sender, RoutedEventArgs e)
+    {
+        if (UpdateBar.Tag is string url)
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
+
+        UpdateBar.IsOpen = false;
+    }
+
+    private void OnUpdateBarClosed(InfoBar sender, object args) => UpdateBar.IsOpen = false;
 
     private void OnNavSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
@@ -430,6 +560,24 @@ public sealed partial class MainWindow : Window
         await dialog.ShowAsync();
     }
 
+    private StackPanel BuildConfirmContent()
+    {
+        var panel = new StackPanel { Spacing = 10 };
+        panel.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Text = L["dialog.confirmBody"] });
+
+        if (AppSettings.Current.CreateRestorePoint)
+        {
+            panel.Children.Add(new TextBlock
+            {
+                TextWrapping = TextWrapping.Wrap,
+                Opacity = 0.8,
+                Text = L["dialog.restoreNote"],
+            });
+        }
+
+        return panel;
+    }
+
     private async void OnApplyClick(object sender, RoutedEventArgs e)
     {
         if (!ViewModel.CanApply)
@@ -442,14 +590,7 @@ public sealed partial class MainWindow : Window
         {
             XamlRoot = RootGrid.XamlRoot,
             Title = L.Format("dialog.confirmTitle", preview.TweakCount),
-            Content = new StackPanel
-            {
-                Spacing = 10,
-                Children =
-                {
-                    new TextBlock { TextWrapping = TextWrapping.Wrap, Text = L["dialog.confirmBody"] },
-                },
-            },
+            Content = BuildConfirmContent(),
             PrimaryButtonText = L["dialog.apply"],
             CloseButtonText = L["dialog.cancel"],
             DefaultButton = ContentDialogButton.Close,
@@ -462,6 +603,7 @@ public sealed partial class MainWindow : Window
 
         var outcome = await ViewModel.ApplySelectedAsync();
         JournalHint.Text = ViewModel.LatestJournalText;
+        SyncDriftBar();
 
         if (outcome is null)
         {
@@ -471,6 +613,9 @@ public sealed partial class MainWindow : Window
 
         var result = outcome.Result;
         var summary = L.Format("dialog.summary", result.AppliedActions, result.FailedActions) +
+                      Environment.NewLine +
+                      L.Format("impact.summary", outcome.TweakCount, outcome.PackageActions,
+                          outcome.Duration.TotalSeconds.ToString("0.#")) +
                       Environment.NewLine + Environment.NewLine +
                       L["dialog.journal"] + Environment.NewLine + result.JournalPath;
 
@@ -528,6 +673,7 @@ public sealed partial class MainWindow : Window
         }
 
         var summary = await ViewModel.RevertLatestAsync();
+        SyncDriftBar();
         await ShowDialogAsync(L["dialog.revertTitle"], summary);
     }
 

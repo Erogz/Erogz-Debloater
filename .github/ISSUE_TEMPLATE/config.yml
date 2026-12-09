@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Erogz/Erogz-Debloater/discussions
+    about: Ask a question or discuss a change before opening an issue.
+  - name: Security report
+    url: https://github.com/Erogz/Erogz-Debloater/security/advisories/new
+    about: Report privately. Do not open a public issue for a security problem.
+  - name: Accessibility statement
+    url: https://github.com/Erogz/Erogz-Debloater/blob/main/ACCESSIBILITY.md
+    about: Supported environments, known limitations, and how to report a barrier.

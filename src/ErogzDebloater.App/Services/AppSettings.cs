@@ -36,6 +36,9 @@ public sealed class AppSettings
 
     public string? LatestUrl { get; set; }
 
+    /// <summary>The version the update banner was already shown for, so it shows once.</summary>
+    public string? NotifiedUpdateVersion { get; set; }
+
     public void Save()
     {
         try

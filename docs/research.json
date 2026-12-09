@@ -1,0 +1,456 @@
+{
+  "reviewed": "2026-12-09",
+  "note": "Mechanism review, not a lab measurement. An empty measurement means no measured claim is made.",
+  "entries": {
+    "advanced.driver-updates": {
+      "source": "docs/RESEARCH.md#advanced-security-trade-offs",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "advanced.smartscreen": {
+      "source": "docs/RESEARCH.md#advanced-security-trade-offs",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "advanced.uac": {
+      "source": "docs/RESEARCH.md#advanced-security-trade-offs",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "advanced.defender": {
+      "source": "docs/RESEARCH.md#advanced-security-trade-offs",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.copilot": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.teams-consumer": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.xbox-apps": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.bing-apps": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.msn-weather": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.clipchamp": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.get-help": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.tips": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.solitaire": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.office-hub": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.mail-calendar": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.phone-link": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.maps": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.3d-viewer": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.paint3d": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.mixed-reality": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.feedback-hub": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.todos": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.power-automate": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.skype": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.cortana": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.people": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.dev-home": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "apps.third-party-stubs": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.file-extensions": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.hidden-files": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.classic-context-menu": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.taskbar-align-left": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.widgets-button": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.chat-button": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.start-recommendations": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.track-recent-files": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.sync-ads": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.widgets-feed": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.copilot-key": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "explorer.desktop-spotlight": {
+      "source": "docs/RESEARCH.md#explorer--taskbar",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.outlook-new": {
+      "source": "https://learn.microsoft.com/en-us/microsoft-365-apps/outlook/get-started/control-install",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.ai-hub": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.pc-manager": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.journal": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.family": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.speed-test": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "forced.quick-assist": {
+      "source": "https://learn.microsoft.com/en-us/powershell/module/appx/remove-appxpackage",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "gaming.game-dvr": {
+      "source": "docs/RESEARCH.md#gaming",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "gaming.gpu-scheduling": {
+      "source": "docs/RESEARCH.md#gaming",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "gaming.power-throttling": {
+      "source": "docs/RESEARCH.md#gaming",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "gaming.fullscreen-optimizations": {
+      "source": "docs/RESEARCH.md#gaming",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.telemetry-policy": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.diagtrack-service": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.dmwappush-service": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.advertising-id": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.activity-history": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.tailored-experiences": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.feedback-frequency": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.error-reporting": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.location": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.copilot": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.recall": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.consumer-features": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.content-suggestions": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.delivery-optimization": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.remote-assistance": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.telemetry-tasks": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.typing-insights": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "edge.telemetry": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "edge.ads": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "edge.first-run": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "edge.sidebar": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.lock-screen-widgets": {
+      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-newsandinterests",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.scoobe": {
+      "source": "https://www.elevenforum.com/t/enable-or-disable-lets-finish-setting-up-your-device-in-windows-11.5205",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "privacy.click-to-do": {
+      "source": "https://github.com/builtbybel/FluentTweaker/blob/main/docs/features.md",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "search.web-results": {
+      "source": "docs/RESEARCH.md#search",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "search.bing-and-cortana": {
+      "source": "docs/RESEARCH.md#search",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "search.highlights": {
+      "source": "docs/RESEARCH.md#search",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "search.suggestions": {
+      "source": "docs/RESEARCH.md#search",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.hibernation": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.visual-effects": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.startup-delay": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.menu-delay": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.xbox-services": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.search-indexer": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.sysmain": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.wmi-diagtrack-logger": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.background-apps": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.remote-desktop-off": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "system.autoplay": {
+      "source": "docs/RESEARCH.md#system",
+      "verified": "2026-12-09",
+      "measurement": ""
+    }
+  }
+}

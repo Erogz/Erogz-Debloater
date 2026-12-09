@@ -5,6 +5,7 @@ public enum TweakCategory
     Privacy,
     System,
     Apps,
+    Forced,
     Explorer,
     Search,
     Gaming,
@@ -61,6 +62,9 @@ public sealed class TweakDefinition
 
     /// <summary>Extra warning shown in the UI, e.g. what breaks.</summary>
     public string? Note { get; init; }
+
+    /// <summary>File name under Assets/Apps shown next to the name, when present.</summary>
+    public string? Icon { get; init; }
 
     public TweakCategory Category { get; init; }
     public TweakRisk Risk { get; init; }
@@ -145,5 +149,12 @@ public sealed record ApplyResult(
     bool NeedsReboot);
 
 public sealed record RevertResult(int RevertedActions, int FailedActions, IReadOnlyList<string> Warnings);
+
+public sealed record RestorePointInfo(int Sequence, DateTimeOffset Created, string Description)
+{
+    public string Label => $"{Created.LocalDateTime:yyyy-MM-dd HH:mm}  {Description}";
+}
+
+public sealed record RegistryBackupInfo(string Path, DateTimeOffset Created, string Label);
 
 public sealed record EngineProgress(string Message, int Done, int Total);

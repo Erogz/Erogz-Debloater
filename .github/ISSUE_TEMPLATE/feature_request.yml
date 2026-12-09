@@ -1,0 +1,72 @@
+name: Feature request
+description: Suggest a tweak, a screen, a CLI command, or a documentation change.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Open this for an idea that changes behaviour. For questions, use Discussions.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Catalog tweak
+        - App interface
+        - Command line
+        - Site or documentation
+        - Localization
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is annoying, missing or unsafe today. One or two sentences is enough.
+      placeholder: Windows puts a suggested app on the taskbar after every update.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should the app do, and where should it appear?
+      placeholder: Add a tweak under Privacy that turns the suggestion off and can be reverted.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (optional)
+      description: A Microsoft Learn page, a registry path, a package name, or a measurement. If you have no source, say so.
+      placeholder: https://learn.microsoft.com/...
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk
+      options:
+        - No behaviour change
+        - Changes behaviour
+        - Weakens a security boundary
+        - Not sure
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I searched the existing issues and discussions.
+          required: true
+        - label: I read CONTRIBUTING.md.
+          required: true
+        - label: I can test the change on a virtual machine or a spare PC.
+          required: false

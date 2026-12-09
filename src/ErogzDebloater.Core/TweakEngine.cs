@@ -419,6 +419,109 @@ public sealed class TweakEngine
             ct).ConfigureAwait(false);
     }
 
+    public string BackupsDirectory => Path.Combine(_journals.RootDirectory, "backups");
+
+    public Task<(bool Created, string Status)> CreateRestorePointAsync(CancellationToken ct = default) =>
+        _backup.TryCreateRestorePointAsync(ct);
+
+    /// <summary>Lists System Restore points. Empty when System Protection is off.</summary>
+    public async Task<IReadOnlyList<RestorePointInfo>> ListRestorePointsAsync(CancellationToken ct = default)
+    {
+        const string script = """
+            $ErrorActionPreference = 'SilentlyContinue'
+            $items = @(Get-ComputerRestorePoint | ForEach-Object {
+                [pscustomobject]@{
+                    Sequence = [int]$_.SequenceNumber
+                    Created = $_.CreationTime.ToString('o')
+                    Description = [string]$_.Description
+                }
+            })
+            if ($items.Count -eq 0) { '[]' } else { $items | ConvertTo-Json -Compress }
+            """;
+
+        try
+        {
+            var result = await _process.RunAsync(
+                WindowsTools.PowerShell,
+                ["-NoProfile", "-NonInteractive", "-Command", script],
+                ct).ConfigureAwait(false);
+
+            if (!result.Ok || string.IsNullOrWhiteSpace(result.Output))
+            {
+                return [];
+            }
+
+            using var document = JsonDocument.Parse(result.Output.Trim());
+            var root = document.RootElement;
+            var rows = root.ValueKind == JsonValueKind.Array
+                ? root.EnumerateArray().ToList()
+                : [root];
+
+            var points = new List<RestorePointInfo>();
+            foreach (var row in rows)
+            {
+                var sequence = row.TryGetProperty("Sequence", out var s) && s.TryGetInt32(out var n) ? n : 0;
+                var createdRaw = row.TryGetProperty("Created", out var c) ? c.GetString() : null;
+                var description = row.TryGetProperty("Description", out var d) ? d.GetString() ?? "" : "";
+                if (DateTimeOffset.TryParse(createdRaw, out var created))
+                {
+                    points.Add(new RestorePointInfo(sequence, created, description));
+                }
+            }
+
+            return points.OrderByDescending(p => p.Created).ToList();
+        }
+        catch (Exception)
+        {
+            return [];
+        }
+    }
+
+    public IReadOnlyList<RegistryBackupInfo> ListRegistryBackups()
+    {
+        try
+        {
+            if (!Directory.Exists(BackupsDirectory))
+            {
+                return [];
+            }
+
+            return Directory.GetFiles(BackupsDirectory, "*.reg", SearchOption.AllDirectories)
+                .Select(path => new FileInfo(path))
+                .OrderByDescending(file => file.LastWriteTime)
+                .Select(file =>
+                {
+                    var folder = Path.GetFileName(Path.GetDirectoryName(file.FullName) ?? "");
+                    var label = folder.Length >= 15 && DateTime.TryParseExact(
+                            folder[..15], "yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture,
+                            System.Globalization.DateTimeStyles.None, out var stamp)
+                        ? stamp.ToString("dd.MM.yyyy HH:mm")
+                        : folder;
+                    return new RegistryBackupInfo(file.FullName, file.LastWriteTime, $"{label} · {file.Name}");
+                })
+                .ToList();
+        }
+        catch (Exception)
+        {
+            return [];
+        }
+    }
+
+    public async Task<(bool Ok, string Message)> RestoreRegistryBackupAsync(string path, CancellationToken ct = default)
+    {
+        try
+        {
+            var result = await _process.RunAsync(WindowsTools.RegExe, ["import", path], ct).ConfigureAwait(false);
+            return result.Ok
+                ? (true, "Registry backup restored.")
+                : (false, result.Combined);
+        }
+        catch (Exception ex)
+        {
+            return (false, ex.Message);
+        }
+    }
+
     private async Task<string> SafeDescribeAsync(TweakAction action, CancellationToken ct)
     {
         try

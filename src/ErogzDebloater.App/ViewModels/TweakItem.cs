@@ -2,18 +2,15 @@ using ErogzDebloater.App.Services;
 using ErogzDebloater.Core;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.UI.Xaml.Media.Imaging;
 
 namespace ErogzDebloater.App.ViewModels;
 
 public sealed class TweakItem : Observable
 {
-    private static readonly SolidColorBrush SafeBrush = Brush(0x3F, 0xB9, 0x7A);
-    private static readonly SolidColorBrush CautionBrush = Brush(0xE8, 0x6A, 0x33);
-    private static readonly SolidColorBrush RiskyBrush = Brush(0xE5, 0x48, 0x4D);
     private static readonly SolidColorBrush AppliedBrush = Brush(0x3F, 0xB9, 0x7A);
     private static readonly SolidColorBrush IdleBrush = Brush(0x8A, 0x8F, 0x98);
-    private static readonly SolidColorBrush RecommendedColor = Brush(0x3F, 0xB9, 0x7A);
-    private static readonly SolidColorBrush AccentBorder = Brush(0x2F, 0x7B, 0xF6);
+    private static readonly SolidColorBrush AccentBorder = Brush(0x1F, 0x6F, 0xEB);
     private static readonly SolidColorBrush RestBorder = Brush(0x80, 0x80, 0x80, 0x3A);
 
     private bool _isSelected;
@@ -84,6 +81,64 @@ public sealed class TweakItem : Observable
     public string ExpandTooltip => _isExpanded ? L["detail.collapse"] : L["detail.expand"];
 
     public Brush CardBorderBrush => _isSelected ? AccentBorder : RestBorder;
+
+    private ImageSource? _icon;
+    private bool _iconResolved;
+
+    /// <summary>App logo from Assets/Apps, when the tweak ships one.</summary>
+    public ImageSource? IconSource
+    {
+        get
+        {
+            if (!_iconResolved)
+            {
+                _iconResolved = true;
+                if (!string.IsNullOrWhiteSpace(Definition.Icon))
+                {
+                    var path = Path.Combine(AppContext.BaseDirectory, "Assets", "Apps", Definition.Icon);
+                    if (File.Exists(path))
+                    {
+                        _icon = new BitmapImage(new Uri(path));
+                    }
+                }
+            }
+
+            return _icon;
+        }
+    }
+
+    public Visibility IconVisibility => IconSource is null ? Visibility.Collapsed : Visibility.Visible;
+
+    private ResearchEntry? Research => ResearchCatalog.Find(Id);
+
+    public Visibility VerifiedVisibility => Research is null ? Visibility.Collapsed : Visibility.Visible;
+
+    public string VerifiedText => Research is { } research
+        ? L.Format("research.verified", research.Verified.ToString("yyyy-MM-dd"))
+        : "";
+
+    public Uri? SourceUri => Research is { } research &&
+                             Uri.TryCreate(research.Source, UriKind.Absolute, out var uri) &&
+                             (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+        ? uri
+        : null;
+
+    public Visibility SourceLinkVisibility => SourceUri is null ? Visibility.Collapsed : Visibility.Visible;
+
+    public string SourceLabel => L["research.source"];
+
+    public string SourceNoteText => Research is { } research ? research.Source.Split('#')[0] : "";
+
+    public Visibility SourceNoteVisibility => SourceUri is null && Research is not null
+        ? Visibility.Visible
+        : Visibility.Collapsed;
+
+    public Visibility StaleVisibility => Research is { } research &&
+                                         (DateTime.Today - research.Verified.ToDateTime(TimeOnly.MinValue)).TotalDays > 365
+        ? Visibility.Visible
+        : Visibility.Collapsed;
+
+    public string StaleText => L["research.stale"];
 
     public TweakState State
     {
@@ -172,21 +227,9 @@ public sealed class TweakItem : Observable
         _ => L["risk.safe"],
     };
 
-    public SolidColorBrush RiskBrush => Definition.Risk switch
-    {
-        TweakRisk.Caution => CautionBrush,
-        TweakRisk.Risky => RiskyBrush,
-        _ => SafeBrush,
-    };
+    public Visibility CautionVisibility => Definition.Risk == TweakRisk.Caution ? Visibility.Visible : Visibility.Collapsed;
 
-    public SolidColorBrush RiskBackgroundBrush => Definition.Risk switch
-    {
-        TweakRisk.Caution => Brush(0xE8, 0x6A, 0x33, 0x33),
-        TweakRisk.Risky => Brush(0xE5, 0x48, 0x4D, 0x38),
-        _ => Brush(0x3F, 0xB9, 0x7A, 0x2B),
-    };
-
-    public Visibility ShowRisk => Definition.Risk == TweakRisk.Safe ? Visibility.Collapsed : Visibility.Visible;
+    public Visibility RiskyVisibility => Definition.Risk == TweakRisk.Risky ? Visibility.Visible : Visibility.Collapsed;
 
     public Visibility RecommendedVisibility => Definition.Recommended ? Visibility.Visible : Visibility.Collapsed;
 
@@ -209,10 +252,6 @@ public sealed class TweakItem : Observable
                 : Definition.Risk == TweakRisk.Risky ? "" : L["reason.conditional"];
 
     public Visibility WhyNotVisibility => string.IsNullOrEmpty(WhyNotText) ? Visibility.Collapsed : Visibility.Visible;
-
-    public SolidColorBrush RecommendedBrush => RecommendedColor;
-
-    public SolidColorBrush RecommendedBackgroundBrush => Brush(0x3F, 0xB9, 0x7A, 0x2E);
 
     public string EvidenceText => Definition.Evidence switch
     {

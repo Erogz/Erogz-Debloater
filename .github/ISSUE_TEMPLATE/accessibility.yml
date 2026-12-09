@@ -1,0 +1,110 @@
+name: Accessibility barrier
+description: Report a control, a dialog or a page that is hard to use with a keyboard or a screen reader.
+title: "[Accessibility]: "
+labels: ["accessibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Read ACCESSIBILITY.md first. It lists the supported environments and the known gaps.
+        Do not include personal data, a full journal file, or a screenshot with your user name.
+
+  - type: textarea
+    id: barrier
+    attributes:
+      label: The barrier
+      description: What could you not do, or what was hard to understand?
+      placeholder: The focus ring disappears when I tab from the search box to the first card.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Tweak list
+        - Tweak detail panel
+        - Selection toolbar
+        - Settings page
+        - Plan or apply dialog
+        - Update notice
+        - Drift notice
+        - Site
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: assistive-tech
+    attributes:
+      label: Assistive technology
+      options:
+        - Keyboard only
+        - Narrator
+        - NVDA
+        - JAWS
+        - Windows Magnifier
+        - High contrast theme
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version and build
+      placeholder: Windows 11 24H2, build 26100.1234
+    validations:
+      required: true
+
+  - type: input
+    id: app-version
+    attributes:
+      label: App version and display scaling
+      description: The version is in the bottom left corner. Add the scaling if it matters.
+      placeholder: "1.2.1, 150% scaling"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Interface language
+      options:
+        - English
+        - Turkish
+        - French
+        - Spanish
+        - German
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      placeholder: |
+        1. Open the app.
+        2. Press Tab until the first card.
+        3. Press Shift+Tab.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      placeholder: The focus ring should stay visible on the search box.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you submit
+      options:
+        - label: I read ACCESSIBILITY.md.
+          required: true
+        - label: This is not a security report.
+          required: true

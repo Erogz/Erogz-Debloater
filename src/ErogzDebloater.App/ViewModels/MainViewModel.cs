@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml;
 
 namespace ErogzDebloater.App.ViewModels;
 
-public sealed record ApplyOutcome(ApplyResult Result);
+public sealed record ApplyOutcome(ApplyResult Result, int TweakCount, int PackageActions, TimeSpan Duration);
 
 public sealed record PlanPreview(string Text, int TweakCount, int LineCount, bool HasRisky, IReadOnlyList<string> Notes);
 
@@ -30,6 +30,7 @@ public sealed class MainViewModel : Observable
         new("Privacy", "\uE72E"),
         new("System", "\uE770"),
         new("Apps", "\uE8F1"),
+        new("Forced", "\uE733"),
         new("Explorer", "\uE8B7"),
         new("Search", "\uE721"),
         new("Gaming", "\uE7FC"),
@@ -45,12 +46,19 @@ public sealed class MainViewModel : Observable
     private CategoryInfo _category = AllCategory;
     private string _searchText = "";
     private string _statusText = "";
+    private string _listFilter = "all";
+    private double _progressPercent;
+    private bool _progressIndeterminate = true;
     private bool _isBusy;
     private bool _isElevated;
     private bool _pendingExpanded = true;
     private bool _prefExpanded = true;
     private bool _expExpanded;
     private bool _appliedExpanded;
+
+    private readonly HashSet<string> _driftIds = new(StringComparer.OrdinalIgnoreCase);
+    private bool _showDriftOnly;
+    private bool _driftDismissed;
 
     public MainViewModel()
     {
@@ -178,6 +186,99 @@ public sealed class MainViewModel : Observable
 
     public string CategoryGlyph => _category.Glyph;
 
+    public int DriftCount => _driftIds.Count;
+
+    public bool IsDriftFiltered => _showDriftOnly;
+
+    public Visibility DriftBarVisibility =>
+        _driftIds.Count > 0 && !_driftDismissed ? Visibility.Visible : Visibility.Collapsed;
+
+    public string DriftTitle => _showDriftOnly ? L["drift.filteredTitle"] : L.Format("drift.title", _driftIds.Count);
+
+    public string DriftMessage => L["drift.message"];
+
+    public string DriftActionText => _showDriftOnly ? L["drift.showAll"] : L["drift.show"];
+
+    /// <summary>Finds tweaks we applied before that are no longer active. Windows puts apps back after updates.</summary>
+    public void RefreshDrift()
+    {
+        _driftIds.Clear();
+
+        try
+        {
+            var store = JournalStore.CreateDefault();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (var path in store.ListJournals())
+            {
+                IReadOnlyList<JournalEntry> entries;
+                try
+                {
+                    entries = store.Read(path);
+                }
+                catch (Exception)
+                {
+                    continue;
+                }
+
+                foreach (var entry in entries)
+                {
+                    if (!string.Equals(entry.Status, "applied", StringComparison.OrdinalIgnoreCase) ||
+                        string.IsNullOrEmpty(entry.TweakId) ||
+                        !seen.Add(entry.TweakId))
+                    {
+                        continue;
+                    }
+
+                    var item = _all.FirstOrDefault(i => i.Id.Equals(entry.TweakId, StringComparison.OrdinalIgnoreCase));
+                    if (item is not null && item.State == TweakState.NotApplied)
+                    {
+                        _driftIds.Add(entry.TweakId);
+                    }
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // Journals are a convenience; a missing or locked folder is not fatal.
+        }
+
+        RaiseDrift();
+    }
+
+    public void ShowDrift()
+    {
+        SetCategory("All");
+        _listFilter = "all";
+        _showDriftOnly = true;
+        _driftDismissed = false;
+        ApplyFilter();
+        RaiseDrift();
+    }
+
+    public void ClearDriftFilter()
+    {
+        _showDriftOnly = false;
+        ApplyFilter();
+        RaiseDrift();
+    }
+
+    public void DismissDrift()
+    {
+        _driftDismissed = true;
+        RaiseDrift();
+    }
+
+    private void RaiseDrift()
+    {
+        Raise(nameof(DriftCount));
+        Raise(nameof(DriftBarVisibility));
+        Raise(nameof(DriftTitle));
+        Raise(nameof(DriftMessage));
+        Raise(nameof(DriftActionText));
+        Raise(nameof(IsDriftFiltered));
+    }
+
     public string SearchText
     {
         get => _searchText;
@@ -203,11 +304,35 @@ public sealed class MainViewModel : Observable
         {
             if (Set(ref _isBusy, value))
             {
+                if (value)
+                {
+                    ProgressIndeterminate = true;
+                    ProgressPercent = 0;
+                }
+
                 Raise(nameof(BusyVisibility));
                 Raise(nameof(ApplyButtonText));
                 Raise(nameof(CanApply));
             }
         }
+    }
+
+    public double ProgressPercent
+    {
+        get => _progressPercent;
+        private set => Set(ref _progressPercent, value);
+    }
+
+    public bool ProgressIndeterminate
+    {
+        get => _progressIndeterminate;
+        private set => Set(ref _progressIndeterminate, value);
+    }
+
+    private void SetProgress(int done, int total)
+    {
+        ProgressIndeterminate = total <= 0;
+        ProgressPercent = total <= 0 ? 0 : Math.Clamp(done * 100.0 / total, 0, 100);
     }
 
     public bool IsElevated
@@ -377,12 +502,61 @@ public sealed class MainViewModel : Observable
         }
     }
 
+    /// <summary>One line summary of the newest run, used as the impact report in Settings.</summary>
+    public string LastRunReport
+    {
+        get
+        {
+            try
+            {
+                var store = JournalStore.CreateDefault();
+                var journal = store.LatestJournal();
+                if (journal is null)
+                {
+                    return L["journal.none"];
+                }
+
+                var entries = store.Read(journal);
+                var applied = entries.Where(e => e.Status == "applied").ToList();
+                if (applied.Count == 0)
+                {
+                    return L["journal.none"];
+                }
+
+                var tweaks = applied.Select(e => e.TweakId).Distinct(StringComparer.OrdinalIgnoreCase).Count();
+                var start = applied.Min(e => e.Timestamp);
+                var end = applied.Max(e => e.Timestamp);
+                var seconds = Math.Max(0, (end - start).TotalSeconds);
+
+                var name = Path.GetFileNameWithoutExtension(journal).Replace("apply-", "");
+                var label = name.Length >= 15 && DateTime.TryParseExact(
+                        name[..15], "yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture,
+                        System.Globalization.DateTimeStyles.None, out var stamp)
+                    ? $"{stamp:dd.MM.yyyy HH:mm}"
+                    : name;
+
+                return L.Format("settings.lastRunReport", label, tweaks, applied.Count, seconds.ToString("0.#"));
+            }
+            catch (Exception)
+            {
+                return L["journal.none"];
+            }
+        }
+    }
+
     public void SetCategory(string tag)
     {
         _category = CategoryList.FirstOrDefault(c => c.Tag == tag) ?? AllCategory;
+        _showDriftOnly = false;
         Raise(nameof(PageTitle));
         Raise(nameof(PageSubtitle));
         Raise(nameof(CategoryGlyph));
+        ApplyFilter();
+    }
+
+    public void SetFilter(string filter)
+    {
+        _listFilter = filter;
         ApplyFilter();
     }
 
@@ -457,6 +631,19 @@ public sealed class MainViewModel : Observable
         {
             items = items.Where(i => i.Definition.Category.ToString() == _category.Tag);
         }
+
+        if (_showDriftOnly)
+        {
+            items = items.Where(i => _driftIds.Contains(i.Id));
+        }
+
+        items = _listFilter switch
+        {
+            "pending" => items.Where(i => !i.IsApplied),
+            "recommended" => items.Where(i => i.Definition.Recommended),
+            "risky" => items.Where(i => i.Definition.Risk != TweakRisk.Safe),
+            _ => items,
+        };
 
         if (query.Length > 0)
         {
@@ -544,7 +731,10 @@ public sealed class MainViewModel : Observable
         try
         {
             var progress = new Progress<EngineProgress>(p =>
-                StatusText = L.Format("status.scanProgress", p.Done, p.Total));
+            {
+                StatusText = L.Format("status.scanProgress", p.Done, p.Total);
+                SetProgress(p.Done, p.Total);
+            });
             var states = await _engine.DetectAllAsync(_all.Select(i => i.Definition).ToList(), progress, ct);
             ApplyStates(states);
 
@@ -579,6 +769,7 @@ public sealed class MainViewModel : Observable
 
         RebuildView();
         SyncSelection();
+        RefreshDrift();
     }
 
     public async Task<PlanPreview> BuildPlanAsync(CancellationToken ct = default)
@@ -631,12 +822,16 @@ public sealed class MainViewModel : Observable
         }
 
         var tweaks = _selected.Select(i => i.Definition).ToList();
+        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
         IsBusy = true;
         StatusText = L["apply.running"];
         try
         {
             var progress = new Progress<EngineProgress>(p =>
-                StatusText = L.Format("apply.progress", p.Message, p.Done, p.Total));
+            {
+                StatusText = L.Format("apply.progress", p.Message, p.Done, p.Total);
+                SetProgress(p.Done, p.Total);
+            });
             var result = await _engine.ApplyAsync(
                 tweaks,
                 new ApplyOptions
@@ -654,7 +849,10 @@ public sealed class MainViewModel : Observable
             Raise(nameof(LastRunText));
 
             ApplyStates(await _engine.DetectAllAsync(_all.Select(i => i.Definition).ToList(), null, ct));
-            return new ApplyOutcome(result);
+            stopwatch.Stop();
+
+            var packages = tweaks.Sum(t => t.Actions.Count(a => a.Type.Equals("appx", StringComparison.OrdinalIgnoreCase)));
+            return new ApplyOutcome(result, tweaks.Count, packages, stopwatch.Elapsed);
         }
         catch (OperationCanceledException)
         {
@@ -690,7 +888,10 @@ public sealed class MainViewModel : Observable
         try
         {
             var progress = new Progress<EngineProgress>(p =>
-                StatusText = L.Format("apply.progress", p.Message, p.Done, p.Total));
+            {
+                StatusText = L.Format("apply.progress", p.Message, p.Done, p.Total);
+                SetProgress(p.Done, p.Total);
+            });
             var result = await _engine.RevertAsync(journal, progress, ct);
             ApplyStates(await _engine.DetectAllAsync(_all.Select(i => i.Definition).ToList(), null, ct));
 
@@ -716,15 +917,30 @@ public sealed class MainViewModel : Observable
         await _engine.RestartExplorerAsync(ct);
     }
 
+    public Task<IReadOnlyList<RestorePointInfo>> ListRestorePointsAsync(CancellationToken ct = default) =>
+        _engine is null ? Task.FromResult<IReadOnlyList<RestorePointInfo>>([]) : _engine.ListRestorePointsAsync(ct);
+
+    public Task<(bool Created, string Status)> CreateRestorePointAsync(CancellationToken ct = default) =>
+        _engine is null ? Task.FromResult((false, "Unavailable")) : _engine.CreateRestorePointAsync(ct);
+
+    public IReadOnlyList<RegistryBackupInfo> ListRegistryBackups() =>
+        _engine?.ListRegistryBackups() ?? [];
+
+    public Task<(bool Ok, string Message)> RestoreRegistryBackupAsync(string path, CancellationToken ct = default) =>
+        _engine is null ? Task.FromResult((false, "Unavailable")) : _engine.RestoreRegistryBackupAsync(path, ct);
+
+    public string BackupsDirectory => _engine?.BackupsDirectory ?? "";
+
     private static int CategoryIndex(TweakCategory category) => category switch
     {
         TweakCategory.Privacy => 0,
         TweakCategory.System => 1,
         TweakCategory.Apps => 2,
-        TweakCategory.Explorer => 3,
-        TweakCategory.Search => 4,
-        TweakCategory.Gaming => 5,
-        TweakCategory.Advanced => 6,
-        _ => 7,
+        TweakCategory.Forced => 3,
+        TweakCategory.Explorer => 4,
+        TweakCategory.Search => 5,
+        TweakCategory.Gaming => 6,
+        TweakCategory.Advanced => 7,
+        _ => 8,
     };
 }

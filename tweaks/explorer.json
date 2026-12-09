@@ -254,6 +254,28 @@
           "value": "0"
         }
       ]
+    },
+    {
+      "id": "explorer.desktop-spotlight",
+      "name": "Hide the Spotlight desktop icon",
+      "description": "Removes the Learn about this picture icon from the desktop.",
+      "finding": "The icon only opens a promotion page; hiding it leaves your desktop to your own shortcuts.",
+      "category": "Explorer",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKCU",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\HideDesktopIcons\\NewStartPanel",
+          "name": "{2cc5ca98-6485-489a-920e-b3e88a6ccce3}",
+          "kind": "DWord",
+          "value": "1"
+        }
+      ]
     }
   ]
 }

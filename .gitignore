@@ -4,6 +4,11 @@ AGENTS.md
 # Personal research notes (not published)
 docs/RESEARCH.md
 
+# Local measurement logs and VM runs (not published)
+docs/MEASUREMENTS.md
+docs/VM-MATRIX.md
+docs/measurements/
+
 # --- .NET / Visual Studio build output ---
 [Bb]in/
 [Oo]bj/

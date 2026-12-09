@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2011-0078D4?style=flat-square" alt="Windows 11">
   <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square" alt=".NET 11">
   <img src="https://img.shields.io/badge/WinUI%203-2.7-0067C0?style=flat-square" alt="WinUI 3">
-  <img src="https://img.shields.io/badge/tweaks-79-2EA043?style=flat-square" alt="79 tweaks">
+  <img src="https://img.shields.io/badge/tweaks-90-2EA043?style=flat-square" alt="90 tweaks">
   <img src="https://img.shields.io/badge/languages-5-2EA043?style=flat-square" alt="5 languages">
   <img src="https://img.shields.io/badge/undo-journal-8B5CF6?style=flat-square" alt="Undo journal">
 </p>
@@ -145,7 +145,7 @@ src/ErogzDebloater.Core/        engine: model, detection, apply/revert, journal,
 src/ErogzDebloater.App/         WinUI 3 app (Mica, Fluent 2)
 src/ErogzDebloater.Cli/         terminal interface
 src/ErogzDebloater.Core.Tests/  xUnit tests
-tweaks/                         79 tweak definitions
+tweaks/                         90 tweak definitions
 locales/                        en · tr · fr · es · de
 docs/                           banners and screenshots
 ```
@@ -186,7 +186,14 @@ its SHA-256.
 
 ## 🤝 Contributing
 
-Add the tweak to `tweaks/`, translate `name`, `desc` and `finding` in the four non-English locales, run `dotnet test`, and explain the evidence in the pull request. Keep the four non-English locales complete. A tweak without a working revert path is not accepted.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start. It covers the build, the catalog rules, the research entry and the revert requirement.
+
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Accessibility statement](ACCESSIBILITY.md)
+- [Security policy](SECURITY.md)
+- [Privacy](PRIVACY.md)
+
+A tweak without a tested revert path is not accepted.
 
 ---
 

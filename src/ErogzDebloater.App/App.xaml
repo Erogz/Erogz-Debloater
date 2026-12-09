@@ -22,9 +22,33 @@
             <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#1F6FEB" />
             <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#3D86F5" />
             <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#5B9BF8" />
-            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#7FB4FF" />
-            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#A9C6FF" />
-            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#C9DBFF" />
+
+            <!-- Accent text needs its own value per theme: the pale blue is for dark
+                 surfaces, the logo blue is legible on light ones. -->
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#1F6FEB" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#1557C0" />
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#0E3F8F" />
+                    <SolidColorBrush x:Key="BadgeSafeForegroundBrush" Color="#10643A" />
+                    <SolidColorBrush x:Key="BadgeSafeBackgroundBrush" Color="#DDF3E7" />
+                    <SolidColorBrush x:Key="BadgeCautionForegroundBrush" Color="#8A3B12" />
+                    <SolidColorBrush x:Key="BadgeCautionBackgroundBrush" Color="#FBE7DA" />
+                    <SolidColorBrush x:Key="BadgeRiskyForegroundBrush" Color="#8E1B21" />
+                    <SolidColorBrush x:Key="BadgeRiskyBackgroundBrush" Color="#FADFE0" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#7FB4FF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#A9C6FF" />
+                    <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#C9DBFF" />
+                    <SolidColorBrush x:Key="BadgeSafeForegroundBrush" Color="#66D296" />
+                    <SolidColorBrush x:Key="BadgeSafeBackgroundBrush" Color="#1E3A31" />
+                    <SolidColorBrush x:Key="BadgeCautionForegroundBrush" Color="#F0A06E" />
+                    <SolidColorBrush x:Key="BadgeCautionBackgroundBrush" Color="#3A2A1E" />
+                    <SolidColorBrush x:Key="BadgeRiskyForegroundBrush" Color="#F08A8E" />
+                    <SolidColorBrush x:Key="BadgeRiskyBackgroundBrush" Color="#3A2226" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

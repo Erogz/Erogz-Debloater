@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using ErogzDebloater.App.Services;
 using ErogzDebloater.App.ViewModels;
+using ErogzDebloater.Core;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -44,6 +45,7 @@ public sealed partial class SettingsView : UserControl
         _loading = false;
 
         ApplyLocalization();
+        Loaded += async (_, _) => await RefreshBackupsAsync();
     }
 
     public event EventHandler<string>? LanguageChanged;
@@ -70,11 +72,20 @@ public sealed partial class SettingsView : UserControl
         ExportRegistryToggle.OffContent = L["toggle.off"];
         ExportRegistryHint.Text = L["settings.exportRegistryHint"];
         OpenFolderText.Text = L["settings.openFolder"];
+        RestoreHeader.Text = L["settings.restorePoints"];
+        RestoreHint.Text = L["settings.restoreHint"];
+        CreateRestoreButton.Content = L["settings.createRestore"];
+        OpenSystemRestoreButton.Content = L["settings.openSystemRestore"];
+        RegBackupHeader.Text = L["settings.registryBackups"];
+        RegBackupHint.Text = L["settings.registryHint"];
+        RestoreBackupButton.Content = L["settings.restoreBackup"];
+        OpenBackupFolderButton.Content = L["settings.openBackups"];
         HistoryHeader.Text = L["settings.history"];
         HistoryHint.Text = L["settings.historyHint"];
         UndoRunButton.Content = L["settings.undoSelected"];
         VersionLabel.Text = $"{L["settings.version"]}: {Version}";
         TweakCountLabel.Text = $"{L["settings.tweaks"]}: {_tweakCount}";
+        LastRunReportLabel.Text = _vm.LastRunReport;
         SetThemeLabels();
     }
 
@@ -161,6 +172,111 @@ public sealed partial class SettingsView : UserControl
         HistoryList.SelectedIndex = HistoryList.Items.Count == 0
             ? -1
             : Math.Min(Math.Max(hadSelection, 0), HistoryList.Items.Count - 1);
+        LastRunReportLabel.Text = _vm.LastRunReport;
+        _ = RefreshBackupsAsync();
+    }
+
+    public async Task RefreshBackupsAsync(bool showEmpty = true)
+    {
+        try
+        {
+            var points = await _vm.ListRestorePointsAsync();
+            RestoreList.ItemsSource = points;
+            if (points.Count == 0 && showEmpty)
+            {
+                ShowStatus(RestoreStatus, Localizer.Instance["settings.noRestorePoints"]);
+            }
+        }
+        catch (Exception)
+        {
+            if (showEmpty)
+            {
+                ShowStatus(RestoreStatus, Localizer.Instance["settings.noRestorePoints"]);
+            }
+        }
+
+        RegBackupList.ItemsSource = _vm.ListRegistryBackups();
+        if (RegBackupList.Items.Count == 0 && showEmpty)
+        {
+            ShowStatus(RegBackupStatus, Localizer.Instance["settings.noBackups"]);
+        }
+    }
+
+    private static void ShowStatus(TextBlock target, string text)
+    {
+        target.Text = text;
+        target.Visibility = string.IsNullOrEmpty(text) ? Visibility.Collapsed : Visibility.Visible;
+    }
+
+    private async void OnCreateRestorePoint(object sender, RoutedEventArgs e)
+    {
+        var L = Localizer.Instance;
+        CreateRestoreButton.IsEnabled = false;
+        ShowStatus(RestoreStatus, L["apply.working"]);
+        try
+        {
+            var (created, _) = await _vm.CreateRestorePointAsync();
+            ShowStatus(RestoreStatus, created ? L["settings.restoreDone"] : L["settings.restoreFailed"]);
+        }
+        finally
+        {
+            CreateRestoreButton.IsEnabled = true;
+        }
+
+        await RefreshBackupsAsync(showEmpty: false);
+    }
+
+    private void OnOpenSystemRestore(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("rstrui.exe") { UseShellExecute = true });
+        }
+        catch (Exception)
+        {
+            // Opening the tool is a convenience.
+        }
+    }
+
+    private async void OnRestoreRegistryBackup(object sender, RoutedEventArgs e)
+    {
+        if (RegBackupList.SelectedItem is not RegistryBackupInfo backup)
+        {
+            return;
+        }
+
+        var L = Localizer.Instance;
+        var dialog = new ContentDialog
+        {
+            XamlRoot = XamlRoot,
+            Title = L["settings.restoreConfirmTitle"],
+            Content = new TextBlock { Text = L["settings.restoreConfirmBody"], TextWrapping = TextWrapping.Wrap },
+            PrimaryButtonText = L["settings.restoreBackup"],
+            CloseButtonText = L["dialog.cancel"],
+            DefaultButton = ContentDialogButton.Close,
+        };
+
+        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+        {
+            return;
+        }
+
+        var (ok, _) = await _vm.RestoreRegistryBackupAsync(backup.Path);
+        ShowStatus(RegBackupStatus, ok ? L["settings.restoreDone"] : L["settings.restoreFailed"]);
+    }
+
+    private void OnOpenBackupFolder(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            var folder = _vm.BackupsDirectory;
+            Directory.CreateDirectory(folder);
+            Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true });
+        }
+        catch (Exception)
+        {
+            // Opening the folder is a convenience.
+        }
     }
 
     private async void OnUndoRun(object sender, RoutedEventArgs e)

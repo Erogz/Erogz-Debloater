@@ -6,9 +6,40 @@ public sealed class BackupService(IProcessRunner process)
     /// <summary>System Protection is off on most Win11 machines; a failure here is reported, not fatal.</summary>
     public async Task<(bool Created, string Status)> TryCreateRestorePointAsync(CancellationToken ct)
     {
+        // System Protection is off on many machines, and Windows skips a second
+        // checkpoint within 24 hours. Enable protection and lift the frequency
+        // for this one call, then put the previous value back.
         var script = """
             $ErrorActionPreference = 'Stop'
-            Checkpoint-Computer -Description 'Erogz Debloater' -RestorePointType MODIFY_SETTINGS
+            $drive = "$env:SystemDrive\"
+            $key = 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SystemRestore'
+            $had = $false
+            $old = 0
+
+            try {
+                $current = Get-ItemProperty -Path $key -Name SystemRestorePointCreationFrequency -ErrorAction Stop
+                $old = [int]$current.SystemRestorePointCreationFrequency
+                $had = $true
+            } catch { }
+
+            try {
+                Enable-ComputerRestore -Drive $drive -ErrorAction Stop
+            } catch {
+                # Checkpoint-Computer below reports the real reason when this fails.
+            }
+
+            New-ItemProperty -Path $key -Name SystemRestorePointCreationFrequency -Value 0 -PropertyType DWord -Force | Out-Null
+            try {
+                Checkpoint-Computer -Description 'Erogz Debloater' -RestorePointType MODIFY_SETTINGS -ErrorAction Stop
+            } finally {
+                if ($had) {
+                    New-ItemProperty -Path $key -Name SystemRestorePointCreationFrequency -Value $old -PropertyType DWord -Force | Out-Null
+                } else {
+                    Remove-ItemProperty -Path $key -Name SystemRestorePointCreationFrequency -ErrorAction SilentlyContinue
+                }
+            }
+
+            'Restore point created.'
             """;
 
         ProcessResult result;

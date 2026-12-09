@@ -1,0 +1,136 @@
+{
+  "tweaks": [
+    {
+      "id": "forced.outlook-new",
+      "name": "Remove the new Outlook",
+      "description": "Removes the new Outlook app that Windows installs over Mail.",
+      "finding": "Windows installs it on its own and takes over mail links; removing it leaves your own mail app in charge.",
+      "icon": "outlook.png",
+      "category": "Forced",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.OutlookForWindows"
+        }
+      ]
+    },
+    {
+      "id": "forced.ai-hub",
+      "name": "Remove the AI Hub",
+      "description": "Removes the Copilot+ AI Hub app added in Windows 11 24H2.",
+      "finding": "It only advertises Copilot+ features; the system works the same without it.",
+      "category": "Forced",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.Windows.AIHub"
+        }
+      ]
+    },
+    {
+      "id": "forced.pc-manager",
+      "name": "Remove PC Manager",
+      "description": "Removes Microsoft PC Manager, which arrives through Windows updates.",
+      "finding": "PC Manager duplicates Settings and keeps a background service; Windows does not need it.",
+      "icon": "pc-manager.png",
+      "category": "Forced",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.PCManager, Microsoft.MicrosoftPCManager"
+        }
+      ]
+    },
+    {
+      "id": "forced.journal",
+      "name": "Remove Journal",
+      "description": "Removes the Microsoft Journal app that the Store adds on its own.",
+      "finding": "It is a note-taking app nobody asked for; removal is reversible from the Store.",
+      "icon": "journal.png",
+      "category": "Forced",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.MicrosoftJournal"
+        }
+      ]
+    },
+    {
+      "id": "forced.family",
+      "name": "Remove Family",
+      "description": "Removes the Microsoft Family app installed with Windows.",
+      "finding": "The app only manages parental controls; removing it changes no account setting.",
+      "icon": "family.png",
+      "category": "Forced",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "MicrosoftCorporationII.MicrosoftFamily"
+        }
+      ]
+    },
+    {
+      "id": "forced.speed-test",
+      "name": "Remove Network Speed Test",
+      "description": "Removes the network speed test app Windows adds by itself.",
+      "finding": "It measures the same connection any browser can measure; nothing else uses it.",
+      "category": "Forced",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": true,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "Microsoft.NetworkSpeedTest"
+        }
+      ]
+    },
+    {
+      "id": "forced.quick-assist",
+      "name": "Remove Quick Assist",
+      "description": "Removes the remote support tool bundled with Windows.",
+      "finding": "Quick Assist lets another person control this PC; remove it if you never use remote support.",
+      "icon": "quick-assist.png",
+      "category": "Forced",
+      "risk": "Caution",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "appx",
+          "package": "MicrosoftCorporationII.QuickAssist"
+        }
+      ],
+      "note": "You lose the built-in way to give or receive remote support. Remote Desktop and other tools still work."
+    }
+  ]
+}
