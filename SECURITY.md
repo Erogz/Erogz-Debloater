@@ -36,7 +36,8 @@ a security report if:
 - The effect of a tweak you chose to apply. Every tweak is documented, and the
   plan shows it before it runs.
 - Antivirus false positives on the unsigned build. Attach the SHA-256 of the
-  file instead of the file.
+  file instead of the file. [VERIFYING.md](VERIFYING.md) covers the check a user
+  can run.
 - Issues caused by running the app on a machine that is already broken.
 
 ## Response

@@ -159,8 +159,9 @@ anywhere, and run `ErogzDebloater.exe`. Nothing is written to Program Files, no
 service is registered, and deleting the folder removes the app. Settings and
 journals stay in `%LOCALAPPDATA%\ErogzDebloater`.
 
-Every release ships a SHA-256 next to the zip. Compare it before you run an
-unsigned binary.
+Every release ships `SHA256SUMS.txt` next to the zip. Compare the hash before
+you run an unsigned binary. [VERIFYING.md](VERIFYING.md) shows the check and
+says plainly what it proves.
 
 ### Run it from a terminal
 
@@ -177,14 +178,20 @@ This is the safe version of the "paste one command" trick: the archive comes
 from the release page, you can check its hash, and nothing downloads and runs a
 remote script.
 
-Maintainers produce the zip from the same publish output, then publish it with
-its SHA-256.
+Maintainers produce the zip from the same publish output, then attach it with
+`SHA256SUMS.txt` and the hash in the release notes.
+
+Every registry path, Appx package, service and scheduled task the app can touch
+is listed in [CATALOG.md](CATALOG.md). It is generated from the catalog, so the
+list cannot drift from what the app actually does.
 
 ## 📄 License, security, privacy
 
 - 📜 License: [MIT](LICENSE).
 - 🔐 Vulnerability reports: [SECURITY.md](SECURITY.md).
 - 🕵️ What is stored on your PC: [PRIVACY.md](PRIVACY.md).
+- 📄 Every path it writes: [CATALOG.md](CATALOG.md).
+- ✅ Verify a download: [VERIFYING.md](VERIFYING.md).
 
 ## 🤝 Contributing
 

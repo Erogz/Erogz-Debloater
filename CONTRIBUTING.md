@@ -65,6 +65,8 @@ docs/                           site, research data, screenshots
    service, a scheduled task or an Appx package.
 9. Run the app in dry-run first. Check the plan, apply, reboot where needed, and
    revert. All three must be boring.
+10. Leave `CATALOG.md` alone. It is generated from the catalog by the maintainer
+    before a release.
 
 ## Research and measurement
 
