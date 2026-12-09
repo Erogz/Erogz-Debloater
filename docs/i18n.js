@@ -222,17 +222,17 @@ const TEXT = {
   ],
 
   "Scanned, unsigned, and honest about it.": ["Tarandı, imzasız ve bunu saklamıyor.", "Analysé, non signé et honnête à ce sujet.", "Analizado, sin firmar y honesto al respecto.", "Geprüft, unsigniert und ehrlich darüber."],
-  "The 1.3.0 release asset has been through VirusTotal. The binary is not code signed, so SmartScreen may still ask once. Both facts are written down instead of hidden.": [
-    "1.3.0 sürüm dosyası VirusTotal'den geçti. İkili kod imzalı değil, bu yüzden SmartScreen bir kez sorabilir. İki gerçek de saklanmadan yazılı.",
-    "L'archive 1.3.0 est passée par VirusTotal. Le binaire n'est pas signé, SmartScreen peut donc demander une fois. Les deux faits sont écrits, pas cachés.",
-    "El archivo 1.3.0 pasó por VirusTotal. El binario no está firmado, así que SmartScreen puede preguntar una vez. Ambos hechos se escriben en vez de ocultarse.",
-    "Das 1.3.0-Archiv wurde von VirusTotal geprüft. Die Binärdatei ist nicht signiert, SmartScreen kann einmal fragen. Beide Fakten stehen da, statt versteckt zu werden."
+  "The 1.5.0 release asset has been through VirusTotal. The binary is not code signed, so SmartScreen may still ask once. Both facts are written down instead of hidden.": [
+    "1.5.0 sürüm dosyası VirusTotal'den geçti. İkili kod imzalı değil, bu yüzden SmartScreen bir kez sorabilir. İki gerçek de saklanmadan yazılı.",
+    "L'archive 1.5.0 est passée par VirusTotal. Le binaire n'est pas signé, SmartScreen peut donc demander une fois. Les deux faits sont écrits, pas cachés.",
+    "El archivo 1.5.0 pasó por VirusTotal. El binario no está firmado, así que SmartScreen puede preguntar una vez. Ambos hechos se escriben en vez de ocultarse.",
+    "Das 1.5.0-Archiv wurde von VirusTotal geprüft. Die Binärdatei ist nicht signiert, SmartScreen kann einmal fragen. Beide Fakten stehen da, statt versteckt zu werden."
   ],
-  "VirusTotal reports no detections for the 1.3.0 asset across 93 engines.": [
-    "VirusTotal, 1.3.0 dosyası için 93 motorun hiçbirinde tespit bildirmiyor.",
-    "VirusTotal ne signale aucune détection pour l'archive 1.3.0 sur 93 moteurs.",
-    "VirusTotal no detecta nada en el archivo 1.3.0 en 93 motores.",
-    "VirusTotal meldet für das 1.3.0-Archiv bei 93 Engines keine Treffer."
+  "VirusTotal reports no detections for the 1.5.0 asset.": [
+    "VirusTotal, 1.5.0 dosyası için tespit bildirmiyor.",
+    "VirusTotal ne signale aucune détection pour l'archive 1.5.0.",
+    "VirusTotal no detecta nada en el archivo 1.5.0.",
+    "VirusTotal meldet für das 1.5.0-Archiv keine Treffer."
   ],
   "One GitHub request a day checks for a new version. Nothing else leaves the machine.": [
     "Günde bir GitHub isteği yeni sürüm var mı diye bakar. Makineden başka bir şey çıkmaz.",
@@ -242,22 +242,22 @@ const TEXT = {
   ],
   "Read the VirusTotal report": ["VirusTotal raporunu oku", "Lire le rapport VirusTotal", "Leer el informe de VirusTotal", "VirusTotal-Bericht lesen"],
   "Last scanned release": ["Son taranan sürüm", "Dernière version analysée", "Última versión analizada", "Zuletzt geprüfte Version"],
-  "of 93 engines flagged the 1.3.0 asset": [
-    "1.3.0 dosyası için 93 motorun sonucu",
-    "de 93 moteurs ont signalé l'archive 1.3.0",
-    "de 93 motores marcaron el archivo 1.3.0",
-    "von 93 Engines haben das 1.3.0-Archiv markiert"
+  "detections reported for the 1.5.0 asset": [
+    "1.5.0 dosyası için bildirilen tespit",
+    "détections signalées pour l'archive 1.5.0",
+    "detecciones notificadas para el archivo 1.5.0",
+    "gemeldete Treffer für das 1.5.0-Archiv"
   ],
   "Scanned asset": ["Taranan dosya", "Archive analysée", "Archivo analizado", "Geprüftes Archiv"],
   "Version": ["Sürüm", "Version", "Versión", "Version"],
   "Code signature": ["Kod imzası", "Signature de code", "Firma de código", "Codesignatur"],
   "May warn once": ["Bir kez uyarabilir", "Peut avertir une fois", "Puede avisar una vez", "Kann einmal warnen"],
   "Current download": ["Mevcut indirme", "Téléchargement actuel", "Descarga actual", "Aktueller Download"],
-  "The 1.5.0 build is new and has not been scanned yet. The 1.3.0 asset above is the last one checked.": [
-    "1.5.0 derlemesi yeni ve henüz taranmadı. Yukarıdaki 1.3.0 dosyası en son kontrol edilen.",
-    "La version 1.5.0 est nouvelle et n'a pas encore été analysée. L'archive 1.3.0 ci-dessus est la dernière vérifiée.",
-    "La versión 1.5.0 es nueva y aún no se ha analizado. El archivo 1.3.0 de arriba es el último comprobado.",
-    "Der 1.5.0-Build ist neu und noch nicht geprüft. Das 1.3.0-Archiv oben ist das letzte geprüfte."
+  "Scanned on VirusTotal on 9 December 2026. The binary is still unsigned, so SmartScreen may ask once.": [
+    "9 Aralık 2026'da VirusTotal'de tarandı. İkili hâlâ imzasız, SmartScreen bir kez sorabilir.",
+    "Analysé sur VirusTotal le 9 décembre 2026. Le binaire n'est toujours pas signé, SmartScreen peut demander une fois.",
+    "Analizado en VirusTotal el 9 de diciembre de 2026. El binario sigue sin firmar, SmartScreen puede preguntar una vez.",
+    "Am 9. Dezember 2026 auf VirusTotal geprüft. Die Binärdatei ist weiterhin unsigniert, SmartScreen kann einmal fragen."
   ],
 
   "Questions that decide an install.": ["Kuruluma karar veren sorular.", "Les questions qui décident d'une installation.", "Preguntas que deciden una instalación.", "Fragen, die eine Installation entscheiden."],
