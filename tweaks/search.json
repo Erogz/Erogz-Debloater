@@ -27,21 +27,7 @@
           "name": "ConnectedSearchUseWeb",
           "kind": "DWord",
           "value": "0"
-        }
-      ]
-    },
-    {
-      "id": "search.bing-and-cortana",
-      "name": "Turn off Bing search and Cortana consent",
-      "description": "Disables Bing integration and Cortana consent in the search box.",
-      "finding": "The search box sends keystrokes for suggestions; this stops that.",
-      "category": "Search",
-      "risk": "Safe",
-      "evidence": "Mechanism",
-      "recommended": true,
-      "preference": false,
-      "experimental": false,
-      "actions": [
+        },
         {
           "type": "registry",
           "hive": "HKCU",

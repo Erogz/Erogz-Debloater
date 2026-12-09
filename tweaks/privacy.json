@@ -18,9 +18,10 @@
           "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
           "name": "AllowTelemetry",
           "kind": "DWord",
-          "value": "0"
+          "value": "1"
         }
-      ]
+      ],
+      "note": "Windows 11 Pro accepts Required (1). The 0 value is honored only on Enterprise and Education."
     },
     {
       "id": "privacy.diagtrack-service",
@@ -236,7 +237,8 @@
           "kind": "DWord",
           "value": "1"
         }
-      ]
+      ],
+      "note": "Microsoft is deprecating this policy. Removing the Copilot app is the lasting fix."
     },
     {
       "id": "privacy.recall",
@@ -258,46 +260,8 @@
           "kind": "DWord",
           "value": "1"
         }
-      ]
-    },
-    {
-      "id": "privacy.consumer-features",
-      "name": "Turn off consumer features",
-      "description": "Disables suggestion, promotion and silent app install features.",
-      "finding": "Windows can install promoted apps on its own; this stops that.",
-      "category": "Privacy",
-      "risk": "Safe",
-      "evidence": "Mechanism",
-      "recommended": true,
-      "preference": false,
-      "experimental": false,
-      "restart": "explorer",
-      "actions": [
-        {
-          "type": "registry",
-          "hive": "HKLM",
-          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
-          "name": "DisableWindowsConsumerFeatures",
-          "kind": "DWord",
-          "value": "1"
-        },
-        {
-          "type": "registry",
-          "hive": "HKLM",
-          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
-          "name": "DisableCloudOptimizedContent",
-          "kind": "DWord",
-          "value": "1"
-        },
-        {
-          "type": "registry",
-          "hive": "HKLM",
-          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
-          "name": "DisableSoftLanding",
-          "kind": "DWord",
-          "value": "1"
-        }
-      ]
+      ],
+      "note": "Only affects Copilot+ PCs."
     },
     {
       "id": "privacy.content-suggestions",
@@ -383,8 +347,33 @@
           "name": "SubscribedContent-310093Enabled",
           "kind": "DWord",
           "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableWindowsConsumerFeatures",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableCloudOptimizedContent",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+          "name": "DisableSoftLanding",
+          "kind": "DWord",
+          "value": "1"
         }
-      ]
+      ],
+      "note": "The CloudContent policies are honored on Enterprise and Education. The per-user values work on every edition."
     },
     {
       "id": "privacy.delivery-optimization",

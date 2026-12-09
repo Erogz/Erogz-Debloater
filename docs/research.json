@@ -307,11 +307,6 @@
       "verified": "2026-12-09",
       "measurement": ""
     },
-    "privacy.consumer-features": {
-      "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
-      "verified": "2026-12-09",
-      "measurement": ""
-    },
     "privacy.content-suggestions": {
       "source": "https://learn.microsoft.com/en-us/windows/client-management/mdm/policy-csp-privacy",
       "verified": "2026-12-09",
@@ -373,11 +368,6 @@
       "measurement": ""
     },
     "search.web-results": {
-      "source": "docs/RESEARCH.md#search",
-      "verified": "2026-12-09",
-      "measurement": ""
-    },
-    "search.bing-and-cortana": {
       "source": "docs/RESEARCH.md#search",
       "verified": "2026-12-09",
       "measurement": ""

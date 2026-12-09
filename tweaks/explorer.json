@@ -253,7 +253,8 @@
           "kind": "DWord",
           "value": "0"
         }
-      ]
+      ],
+      "note": "Only PCs with a Copilot key are affected."
     },
     {
       "id": "explorer.desktop-spotlight",
