@@ -81,3 +81,4 @@ __pycache__/
 .opencode/
 *.bak
 *.tmp
+tools/
