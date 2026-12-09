@@ -51,6 +51,17 @@ public sealed class TweakEngine
     {
         try
         {
+            if (tweak.Detect is not null)
+            {
+                var probe = await _inspector.DetectAsync(tweak.Detect, ct).ConfigureAwait(false);
+                return probe switch
+                {
+                    true => TweakState.Applied,
+                    false => TweakState.NotApplied,
+                    _ => TweakState.Unknown,
+                };
+            }
+
             var states = new List<bool?>();
             foreach (var action in tweak.Actions)
             {

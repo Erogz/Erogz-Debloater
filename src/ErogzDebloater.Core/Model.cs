@@ -83,6 +83,9 @@ public sealed class TweakDefinition
     /// <summary>"explorer" or "reboot" when the change needs a restart to show.</summary>
     public string? Restart { get; init; }
 
+    /// <summary>Optional read-only probe for command tweaks, where the applied state cannot be read directly.</summary>
+    public TweakAction? Detect { get; init; }
+
     public List<TweakAction> Actions { get; init; } = [];
 
     public bool NeedsExplorerRestart => string.Equals(Restart, "explorer", StringComparison.OrdinalIgnoreCase);

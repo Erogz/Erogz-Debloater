@@ -116,53 +116,63 @@ public sealed partial class TweakCatalog
 
         foreach (var action in tweak.Actions)
         {
-            switch (action.Type.ToLowerInvariant())
-            {
-                case "registry":
-                    Require(action.Hive, "hive", tweak.Id);
-                    Require(action.Path, "path", tweak.Id);
-                    if (action.Value is null)
-                    {
-                        throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' registry action is missing 'value'");
-                    }
+            ValidateAction(action, tweak, file);
+        }
 
-                    break;
+        if (tweak.Detect is not null)
+        {
+            ValidateAction(tweak.Detect, tweak, file);
+        }
+    }
 
-                case "service":
-                    Require(action.Service, "service", tweak.Id);
-                    Require(action.StartType, "startType", tweak.Id);
-                    if (!StartTypePattern().IsMatch(action.StartType!))
-                    {
-                        throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' has an invalid startType '{action.StartType}'");
-                    }
+    private static void ValidateAction(TweakAction action, TweakDefinition tweak, string file)
+    {
+        switch (action.Type.ToLowerInvariant())
+        {
+            case "registry":
+                Require(action.Hive, "hive", tweak.Id);
+                Require(action.Path, "path", tweak.Id);
+                if (action.Value is null)
+                {
+                    throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' registry action is missing 'value'");
+                }
 
-                    break;
+                break;
 
-                case "task":
-                    Require(action.Task, "task", tweak.Id);
-                    break;
+            case "service":
+                Require(action.Service, "service", tweak.Id);
+                Require(action.StartType, "startType", tweak.Id);
+                if (!StartTypePattern().IsMatch(action.StartType!))
+                {
+                    throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' has an invalid startType '{action.StartType}'");
+                }
 
-                case "appx":
-                    Require(action.Package, "package", tweak.Id);
-                    if (!PackagePattern().IsMatch(action.Package!))
-                    {
-                        throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' has an invalid package name '{action.Package}'");
-                    }
+                break;
 
-                    break;
+            case "task":
+                Require(action.Task, "task", tweak.Id);
+                break;
 
-                case "command":
-                    Require(action.Command, "command", tweak.Id);
-                    if (!WindowsTools.CommandWhitelist.Contains(action.Command!))
-                    {
-                        throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' runs a command that is not whitelisted '{action.Command}'");
-                    }
+            case "appx":
+                Require(action.Package, "package", tweak.Id);
+                if (!PackagePattern().IsMatch(action.Package!))
+                {
+                    throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' has an invalid package name '{action.Package}'");
+                }
 
-                    break;
+                break;
 
-                default:
-                    throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' has an unknown action type '{action.Type}'");
-            }
+            case "command":
+                Require(action.Command, "command", tweak.Id);
+                if (!WindowsTools.CommandWhitelist.Contains(action.Command!))
+                {
+                    throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' runs a command that is not whitelisted '{action.Command}'");
+                }
+
+                break;
+
+            default:
+                throw new TweakCatalogException($"{file}: tweak '{tweak.Id}' has an unknown action type '{action.Type}'");
         }
     }
 

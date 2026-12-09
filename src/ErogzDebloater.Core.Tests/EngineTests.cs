@@ -60,6 +60,15 @@ public sealed class CatalogTests
         Assert.Equal(catalog.Tweaks.Count, catalog.Tweaks.Select(t => t.Id).Distinct(StringComparer.Ordinal).Count());
         Assert.All(catalog.Tweaks, t => Assert.Equal(t.Id.ToLowerInvariant(), t.Id));
     }
+
+    [Fact]
+    public void CommandTweaksDeclareADetectProbe()
+    {
+        var catalog = TweakCatalog.LoadDefault();
+        Assert.All(
+            catalog.Tweaks.Where(t => t.Actions.Any(a => a.Type.Equals("command", StringComparison.OrdinalIgnoreCase))),
+            t => Assert.NotNull(t.Detect));
+    }
 }
 
 public sealed class EngineTests
@@ -125,5 +134,68 @@ public sealed class EngineTests
         Assert.Equal(TweakState.NotApplied, await engine.DetectAsync(tweak, default));
         await engine.ApplyAsync([tweak], new ApplyOptions { CreateRestorePoint = false }, null, default);
         Assert.Equal(TweakState.Applied, await engine.DetectAsync(tweak, default));
+    }
+
+    [Fact]
+    public async Task CommandTweakUsesItsDetectProbe()
+    {
+        var registry = new FakeRegistry();
+        var engine = TestEnvironment.CreateEngine(registry);
+        var tweak = engine.Tweaks.Single(t => t.Id == "system.hibernation");
+
+        Assert.Equal(TweakState.NotApplied, await engine.DetectAsync(tweak, default));
+
+        registry.Write("HKLM", @"SYSTEM\CurrentControlSet\Control\Power", "HibernateEnabled", "DWord", "0");
+        Assert.Equal(TweakState.Applied, await engine.DetectAsync(tweak, default));
+    }
+
+    [Fact]
+    public async Task EveryRegistryOnlyTweakRoundTrips()
+    {
+        var failures = new List<string>();
+        var catalog = TweakCatalog.LoadDefault();
+
+        foreach (var tweak in catalog.Tweaks.Where(t =>
+                     t.Actions.All(a => a.Type.Equals("registry", StringComparison.OrdinalIgnoreCase))))
+        {
+            var registry = new FakeRegistry();
+            var engine = TestEnvironment.CreateEngine(registry);
+            var item = engine.Tweaks.Single(t => t.Id == tweak.Id);
+
+            var before = await engine.DetectAsync(item, default);
+            if (before != TweakState.NotApplied)
+            {
+                failures.Add($"{tweak.Id}: initial state {before}");
+                continue;
+            }
+
+            var applied = await engine.ApplyAsync([item], new ApplyOptions { CreateRestorePoint = false }, null, default);
+            if (applied.FailedActions != 0 || applied.AppliedActions != item.Actions.Count)
+            {
+                failures.Add($"{tweak.Id}: apply {applied.AppliedActions}/{applied.FailedActions}");
+                continue;
+            }
+
+            var after = await engine.DetectAsync(item, default);
+            if (after != TweakState.Applied)
+            {
+                failures.Add($"{tweak.Id}: state after apply {after}");
+                continue;
+            }
+
+            var reverted = await engine.RevertAsync(applied.JournalPath!, null, default);
+            if (reverted.RevertedActions == 0)
+            {
+                failures.Add($"{tweak.Id}: revert did nothing");
+                continue;
+            }
+
+            if (await engine.DetectAsync(item, default) == TweakState.Applied)
+            {
+                failures.Add($"{tweak.Id}: still applied after revert");
+            }
+        }
+
+        Assert.Empty(failures);
     }
 }

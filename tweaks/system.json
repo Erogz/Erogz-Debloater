@@ -11,6 +11,14 @@
       "evidence": "Mechanism",
       "preference": false,
       "experimental": false,
+      "detect": {
+        "type": "registry",
+        "hive": "HKLM",
+        "path": "SYSTEM\\CurrentControlSet\\Control\\Power",
+        "name": "HibernateEnabled",
+        "kind": "DWord",
+        "value": "0"
+      },
       "actions": [
         {
           "type": "command",
