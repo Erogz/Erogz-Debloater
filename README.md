@@ -133,7 +133,6 @@ src/ErogzDebloater.Core.Tests/  xUnit tests
 tweaks/                         79 tweak definitions
 locales/                        en · tr · fr · es · de
 docs/                           banners and screenshots
-tools/                          branding, banners and locale checks (Python)
 ```
 
 ## Portable release
@@ -161,11 +160,8 @@ This is the safe version of the "paste one command" trick: the archive comes
 from the release page, you can check its hash, and nothing downloads and runs a
 remote script.
 
-Maintainers build the package with:
-
-```pwsh
-pwsh tools/package.ps1
-```
+Maintainers produce the zip from the same publish output, then publish it with
+its SHA-256.
 
 ## License, security, privacy
 
@@ -175,7 +171,7 @@ pwsh tools/package.ps1
 
 ## Contributing
 
-Add the tweak to `tweaks/`, translate `name`, `desc` and `finding` in the four non-English locales, run `dotnet test` and `python tools/check_locales.py`, and explain the evidence in the pull request. A tweak without a working revert path is not accepted.
+Add the tweak to `tweaks/`, translate `name`, `desc` and `finding` in the four non-English locales, run `dotnet test`, and explain the evidence in the pull request. CI also checks that the four non-English locales are complete. A tweak without a working revert path is not accepted.
 
 ---
 

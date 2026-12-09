@@ -193,6 +193,13 @@
                         </Button>
                         <TextBlock x:Name="VersionText" VerticalAlignment="Center" Margin="4,0,0,0"
                                    FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+                        <Button x:Name="UpdateButton" Click="OnUpdateClick" Visibility="Collapsed"
+                                Height="28" Padding="8,0" CornerRadius="6">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <FontIcon Glyph="&#xE896;" FontSize="11" />
+                                <TextBlock x:Name="UpdateText" FontSize="11" />
+                            </StackPanel>
+                        </Button>
                     </StackPanel>
                     <TextBlock x:Name="JournalHint" FontSize="11" TextWrapping="Wrap" Margin="4,0,4,0"
                                Foreground="{ThemeResource TextFillColorTertiaryBrush}" />

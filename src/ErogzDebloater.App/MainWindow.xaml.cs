@@ -239,6 +239,30 @@ public sealed partial class MainWindow : Window
         }
 
         await ViewModel.RefreshStatesAsync();
+
+        try
+        {
+            var update = await UpdateChecker.CheckAsync();
+            if (update is not null)
+            {
+                UpdateText.Text = $"v{update.Version}";
+                ToolTipService.SetToolTip(UpdateButton, update.Url);
+                UpdateButton.Tag = update.Url;
+                UpdateButton.Visibility = Visibility.Visible;
+            }
+        }
+        catch (Exception)
+        {
+            // Update checks never block or bother the user.
+        }
+    }
+
+    private void OnUpdateClick(object sender, RoutedEventArgs e)
+    {
+        if (UpdateButton.Tag is string url)
+        {
+            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+        }
     }
 
     private void OnNavSelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)

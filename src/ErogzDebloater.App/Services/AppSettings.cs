@@ -30,6 +30,12 @@ public sealed class AppSettings
 
     public bool ExportRegistry { get; set; } = true;
 
+    public DateTimeOffset LastUpdateCheck { get; set; }
+
+    public string? LatestVersion { get; set; }
+
+    public string? LatestUrl { get; set; }
+
     public void Save()
     {
         try
