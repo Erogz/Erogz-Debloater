@@ -13,7 +13,7 @@ public sealed class TweakItem : Observable
     private static readonly SolidColorBrush AppliedBrush = Brush(0x3F, 0xB9, 0x7A);
     private static readonly SolidColorBrush IdleBrush = Brush(0x8A, 0x8F, 0x98);
     private static readonly SolidColorBrush RecommendedColor = Brush(0x3F, 0xB9, 0x7A);
-    private static readonly SolidColorBrush AccentBorder = Brush(0x5B, 0x9B, 0xF8);
+    private static readonly SolidColorBrush AccentBorder = Brush(0x2F, 0x7B, 0xF6);
     private static readonly SolidColorBrush RestBorder = Brush(0x80, 0x80, 0x80, 0x3A);
 
     private bool _isSelected;

@@ -9,6 +9,22 @@
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
                 <ResourceDictionary Source="Styles/Theme.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <!-- Brand accent, taken from the logo. The system accent is ignored on purpose. -->
+            <Color x:Key="SystemAccentColor">#1F6FEB</Color>
+            <Color x:Key="SystemAccentColorLight1">#5591FF</Color>
+            <Color x:Key="SystemAccentColorLight2">#7FA9FF</Color>
+            <Color x:Key="SystemAccentColorLight3">#A9C6FF</Color>
+            <Color x:Key="SystemAccentColorDark1">#1E5FD0</Color>
+            <Color x:Key="SystemAccentColorDark2">#174BA6</Color>
+            <Color x:Key="SystemAccentColorDark3">#10387D</Color>
+
+            <SolidColorBrush x:Key="AccentFillColorDefaultBrush" Color="#1F6FEB" />
+            <SolidColorBrush x:Key="AccentFillColorSecondaryBrush" Color="#3D86F5" />
+            <SolidColorBrush x:Key="AccentFillColorTertiaryBrush" Color="#5B9BF8" />
+            <SolidColorBrush x:Key="AccentTextFillColorPrimaryBrush" Color="#7FB4FF" />
+            <SolidColorBrush x:Key="AccentTextFillColorSecondaryBrush" Color="#A9C6FF" />
+            <SolidColorBrush x:Key="AccentTextFillColorTertiaryBrush" Color="#C9DBFF" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

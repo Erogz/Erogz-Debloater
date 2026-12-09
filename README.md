@@ -18,6 +18,8 @@
 
 ---
 
+🌐 **Site:** https://erogz.github.io/Erogz-Debloater/
+
 ## 🛡️ Scanned and clean
 
 <p align="center"><img src="docs/virustotal.png" alt="VirusTotal: 0 of 93 vendors flagged the release" width="100%"></p>
@@ -150,7 +152,7 @@ docs/                           banners and screenshots
 
 ## 🎒 Portable release
 
-There is no installer. Download `ErogzDebloater-<version>-win-x64.zip`, unpack it
+There is no installer. Download `ErogzDebloater-win-x64.zip`, unpack it
 anywhere, and run `ErogzDebloater.exe`. Nothing is written to Program Files, no
 service is registered, and deleting the folder removes the app. Settings and
 journals stay in `%LOCALAPPDATA%\ErogzDebloater`.

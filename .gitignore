@@ -84,3 +84,6 @@ __pycache__/
 tools/
 # Third party logo source, only used to generate docs/virustotal.png
 docs/vt-logo.png
+
+# Local design screenshots from the review tool
+.impeccable/
