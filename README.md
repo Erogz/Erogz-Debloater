@@ -24,10 +24,10 @@
 
 <p align="center"><img src="docs/virustotal.png" alt="VirusTotal: 0 of 93 vendors flagged the release" width="100%"></p>
 
-The 1.1.0 release asset was scanned on VirusTotal: **0 detections out of 93**.
+The 1.3.0 release asset was scanned on VirusTotal: **0 detections out of 93**.
 Every engine that returned a verdict says clean.
 
-[Open the report](https://www.virustotal.com/gui/url/9fbb35766b8b625b77c1f575f6825498595731b046bbe9cff93627fecc54d55f)
+[Open the report](https://www.virustotal.com/gui/url/1c344e616eb4702ca3025bd41c8097f780a94eb5b123c47996b6120305455710)
 
 The report is a URL scan of the release asset. The binary is unsigned, so
 SmartScreen may still show a warning. Check the SHA-256 from the release page if
