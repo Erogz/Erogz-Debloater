@@ -139,6 +139,12 @@ public sealed partial class TweakCatalog
 
                 break;
 
+            case "registry-delete":
+                Require(action.Hive, "hive", tweak.Id);
+                Require(action.Path, "path", tweak.Id);
+                Require(action.Name, "name", tweak.Id);
+                break;
+
             case "service":
                 Require(action.Service, "service", tweak.Id);
                 Require(action.StartType, "startType", tweak.Id);

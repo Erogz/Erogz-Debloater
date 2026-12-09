@@ -249,8 +249,9 @@ public sealed partial class MainWindow : Window
         ClearText.Text = L["toolbar.clear"];
         FilterAll.Content = L["filter.all"];
         FilterPending.Content = L["filter.pending"];
-        FilterRecommended.Content = L["filter.recommended"];
-        FilterRisky.Content = L["filter.risky"];
+        FilterRecommended.Content = L["filter.essentials"];
+        FilterPreferences.Content = L["filter.preferences"];
+        FilterAdvanced.Content = L["filter.advanced"];
         RevertText.Text = L["action.revert"];
         AdminBar.Title = L["admin.title"];
         AdminBar.Message = L["admin.message"];
@@ -267,6 +268,18 @@ public sealed partial class MainWindow : Window
             UpdateBar.Title = L.Format("update.title", _updateVersionLabel);
             UpdateBar.Message = L["update.message"];
             UpdateBarActionText.Text = L["update.action"];
+        }
+
+        var updateSiteUrl = UpdateChecker.SiteUrlFor(Localizer.Instance.Language);
+        if (UpdateButton.Tag is not null)
+        {
+            UpdateButton.Tag = updateSiteUrl;
+            ToolTipService.SetToolTip(UpdateButton, updateSiteUrl);
+        }
+
+        if (UpdateBar.IsOpen)
+        {
+            UpdateBar.Tag = updateSiteUrl;
         }
 
         UpdateThemeUi();
@@ -350,9 +363,10 @@ public sealed partial class MainWindow : Window
             var update = await UpdateChecker.CheckAsync();
             if (update is not null)
             {
+                var siteUrl = UpdateChecker.SiteUrlFor(Localizer.Instance.Language);
                 UpdateText.Text = $"v{update.Version}";
-                ToolTipService.SetToolTip(UpdateButton, UpdateChecker.DownloadUrl);
-                UpdateButton.Tag = UpdateChecker.DownloadUrl;
+                ToolTipService.SetToolTip(UpdateButton, siteUrl);
+                UpdateButton.Tag = siteUrl;
                 UpdateButton.Visibility = Visibility.Visible;
 
                 if (!string.Equals(AppSettings.Current.NotifiedUpdateVersion, update.Version, StringComparison.OrdinalIgnoreCase))
@@ -364,7 +378,7 @@ public sealed partial class MainWindow : Window
                     UpdateBar.Title = L.Format("update.title", _updateVersionLabel);
                     UpdateBar.Message = L["update.message"];
                     UpdateBarActionText.Text = L["update.action"];
-                    UpdateBar.Tag = UpdateChecker.DownloadUrl;
+                    UpdateBar.Tag = siteUrl;
                     UpdateBar.IsOpen = true;
                 }
             }

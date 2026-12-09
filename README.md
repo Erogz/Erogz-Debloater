@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2011-0078D4?style=flat-square" alt="Windows 11">
   <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square" alt=".NET 11">
   <img src="https://img.shields.io/badge/WinUI%203-2.7-0067C0?style=flat-square" alt="WinUI 3">
-  <img src="https://img.shields.io/badge/tweaks-87-2EA043?style=flat-square" alt="87 tweaks">
+  <img src="https://img.shields.io/badge/tweaks-90-2EA043?style=flat-square" alt="90 tweaks">
   <img src="https://img.shields.io/badge/languages-5-2EA043?style=flat-square" alt="5 languages">
   <img src="https://img.shields.io/badge/undo-journal-8B5CF6?style=flat-square" alt="Undo journal">
 </p>
@@ -25,7 +25,7 @@
 <p align="center"><img src="docs/virustotal.png" alt="VirusTotal: 0 of 93 vendors flagged the release" width="100%"></p>
 
 The 1.3.0 release asset was scanned on VirusTotal: **0 detections out of 93**.
-The 1.4.0 build is new and has not been scanned yet.
+The 1.5.0 build is new and has not been scanned yet.
 Every engine that returned a verdict says clean.
 
 [Open the report](https://www.virustotal.com/gui/url/1c344e616eb4702ca3025bd41c8097f780a94eb5b123c47996b6120305455710)
@@ -42,7 +42,9 @@ you want to compare the file you downloaded.
 | 💾 **Back up** | A restore point is requested, and the registry keys you are about to change are exported. |
 | 📓 **Journal** | Each change writes a line with its before/after state. A crash still leaves usable undo data. |
 | ↩️ **Undo** | One click replays the journal in reverse. Removed apps are re-registered from their original folder. |
-| 🔒 **No silent security changes** | UAC, SmartScreen and Defender tweaks live in Advanced, warn explicitly, and are never preselected. |
+| 🔒 **No silent security changes** | UAC, SmartScreen, and the update-disable profile live in Advanced, warn explicitly, and are never preselected. |
+| 🔄 **Update profiles** | Balanced, Windows default, or disabled. Only one can be active, and each one has a revert path. |
+| 🎛️ **Intent filters** | Essentials, Preferences, and Advanced turn the catalog into a short list. |
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Erogz Debloater: search, sections, recommended badges, risk labels" width="100%">
@@ -92,7 +94,7 @@ Tweaks are data, not code: `tweaks/*.json`.
 }
 ```
 
-Action types: `registry`, `service`, `task`, `appx`, `command`. Commands are limited to whitelisted Windows tools (`reg.exe`, `sc.exe`, `schtasks.exe`, `powercfg.exe`, …). The catalog is validated on load; an invalid entry stops the app instead of half-applying.
+Action types: `registry`, `registry-delete`, `service`, `task`, `appx`, `command`. Commands are limited to whitelisted Windows tools (`reg.exe`, `sc.exe`, `schtasks.exe`, `powercfg.exe`, …). The catalog is validated on load; an invalid entry stops the app instead of half-applying.
 
 ## 🌍 Languages
 
@@ -146,7 +148,7 @@ src/ErogzDebloater.Core/        engine: model, detection, apply/revert, journal,
 src/ErogzDebloater.App/         WinUI 3 app (Mica, Fluent 2)
 src/ErogzDebloater.Cli/         terminal interface
 src/ErogzDebloater.Core.Tests/  xUnit tests
-tweaks/                         87 tweak definitions
+tweaks/                         90 tweak definitions
 locales/                        en · tr · fr · es · de
 docs/                           banners and screenshots
 ```

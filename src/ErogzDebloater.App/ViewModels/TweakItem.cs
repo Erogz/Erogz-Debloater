@@ -171,6 +171,15 @@ public sealed class TweakItem : Observable
 
     public bool IsApplied => _state == TweakState.Applied;
 
+    /// <summary>Update profiles are modes: one radio group, one active choice.</summary>
+    public bool IsUpdateProfile => Id.StartsWith("updates.", StringComparison.OrdinalIgnoreCase);
+
+    public Visibility CheckVisibility => IsUpdateProfile ? Visibility.Collapsed : Visibility.Visible;
+
+    public Visibility RadioVisibility => IsUpdateProfile ? Visibility.Visible : Visibility.Collapsed;
+
+    public string SelectionGroup => IsUpdateProfile ? "UpdateProfiles" : "";
+
     public bool WeApplied
     {
         get => _weApplied;

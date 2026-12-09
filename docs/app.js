@@ -14,6 +14,129 @@ if (mock && !reduced && 'animate' in mock) {
   );
 }
 
+// ---------- language ----------
+
+const I18N = window.ErogzI18n;
+const SUPPORTED = I18N ? I18N.languages : ['en'];
+const LANG_KEY = 'erogz.lang';
+const params = new URLSearchParams(location.search);
+
+const textMaps = { en: {} };
+const htmlMaps = { en: {} };
+let current = 'en';
+
+if (I18N) {
+  textMaps.en = Object.fromEntries(Object.keys(I18N.text).map((key) => [key, key]));
+
+  I18N.order.forEach((code, index) => {
+    const map = {};
+    for (const [key, values] of Object.entries(I18N.text)) {
+      map[key] = values[index];
+    }
+    textMaps[code] = map;
+
+    const html = {};
+    for (const [key, values] of Object.entries(I18N.html)) {
+      html[key] = values[index];
+    }
+    htmlMaps[code] = html;
+  });
+}
+
+const EN_KEYS = new Set(I18N ? Object.keys(I18N.text) : []);
+const textNodes = [];
+const htmlNodes = [...document.querySelectorAll('[data-i18n-html]')];
+
+for (const el of htmlNodes) {
+  const key = el.dataset.i18nHtml;
+  el.dataset.enHtml = el.innerHTML;
+  htmlMaps.en[key] = el.innerHTML;
+}
+
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let node;
+while ((node = walker.nextNode())) {
+  const parent = node.parentElement;
+  if (!parent) continue;
+  if (parent.closest('code, pre, script, style, svg, [data-i18n-html], #lang-switch, [data-no-i18n]')) continue;
+  const en = node.nodeValue;
+  const key = en.trim();
+  if (key && EN_KEYS.has(key)) {
+    textNodes.push({ node, en, key });
+  }
+}
+
+function setMeta(attribute, name, value) {
+  const el = document.querySelector(`meta[${attribute}="${name}"]`);
+  if (el) el.setAttribute('content', value);
+}
+
+function translate(key) {
+  return (textMaps[current] && textMaps[current][key]) || key;
+}
+
+function applyLanguage(code, fromUser) {
+  if (!SUPPORTED.includes(code)) code = 'en';
+  current = code;
+  document.documentElement.lang = code;
+
+  const meta = I18N && I18N.meta ? I18N.meta[code] : null;
+  if (meta) {
+    document.title = meta.title;
+    setMeta('name', 'description', meta.description);
+    setMeta('property', 'og:description', meta.og);
+    setMeta('property', 'og:locale', meta.locale);
+  }
+
+  const map = textMaps[code] || {};
+  for (const entry of textNodes) {
+    const value = map[entry.key];
+    entry.node.nodeValue = value !== undefined ? entry.en.replace(entry.key, value) : entry.en;
+  }
+
+  for (const el of htmlNodes) {
+    const key = el.dataset.i18nHtml;
+    el.innerHTML = htmlMaps[code][key] || el.dataset.enHtml;
+  }
+
+  for (const el of document.querySelectorAll('[data-i18n-aria]')) {
+    const key = el.dataset.i18nAria;
+    el.setAttribute('aria-label', map[key] || key);
+  }
+
+  const select = document.getElementById('lang-switch');
+  if (select) select.value = code;
+  try {
+    localStorage.setItem(LANG_KEY, code);
+  } catch {
+    // Storage can be disabled; the language still applies for this visit.
+  }
+
+  if (fromUser && location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.set('lang', code);
+    history.replaceState(null, '', url);
+  }
+}
+
+const fromUrl = (params.get('lang') || '').toLowerCase().slice(0, 2);
+let saved = '';
+try {
+  saved = (localStorage.getItem(LANG_KEY) || '').toLowerCase().slice(0, 2);
+} catch {
+  // Ignore blocked storage.
+}
+const browser = (navigator.languages || [navigator.language || 'en'])
+  .map((value) => String(value).toLowerCase().slice(0, 2));
+const initial = [fromUrl, saved, ...browser].find((code) => SUPPORTED.includes(code)) || 'en';
+
+applyLanguage(initial, false);
+
+const langSelect = document.getElementById('lang-switch');
+if (langSelect) {
+  langSelect.addEventListener('change', () => applyLanguage(langSelect.value, true));
+}
+
 // Copy the published checksum, with a short confirmation.
 const hashButton = document.querySelector('[data-copy-hash]');
 const hash = document.getElementById('sha');
@@ -23,15 +146,15 @@ if (hashButton && hash) {
   hashButton.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(hash.textContent.trim());
-      hashButton.textContent = 'Copied';
+      hashButton.textContent = translate('Copied');
       hashButton.dataset.done = '1';
       clearTimeout(timer);
       timer = setTimeout(() => {
-        hashButton.textContent = 'Copy';
+        hashButton.textContent = translate('Copy');
         delete hashButton.dataset.done;
       }, 1800);
     } catch {
-      hashButton.textContent = 'Select it';
+      hashButton.textContent = translate('Select it');
     }
   });
 }

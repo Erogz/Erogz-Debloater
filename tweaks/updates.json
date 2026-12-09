@@ -1,0 +1,356 @@
+{
+  "tweaks": [
+    {
+      "id": "updates.balanced",
+      "name": "Defer updates (balanced)",
+      "description": "Defers feature updates 365 days, quality updates 4 days, excludes drivers, and keeps update notifications.",
+      "finding": "A new Windows version can break drivers and workflows; this waits for the first fixes while monthly security updates still arrive.",
+      "note": "Quality updates arrive 4 days late. Feature updates wait a year. Windows Pro, Enterprise and Education. Scheduled tasks are not changed.",
+      "category": "Updates",
+      "risk": "Caution",
+      "evidence": "Doc",
+      "recommended": false,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdates",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdatesPeriodInDays",
+          "kind": "DWord",
+          "value": "365"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdates",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdatesPeriodInDays",
+          "kind": "DWord",
+          "value": "4"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AUOptions",
+          "kind": "DWord",
+          "value": "3"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AUPowerManagement",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontPromptForWindowsUpdate",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontSearchWindowsUpdate",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DriverUpdateWizardWuSearchEnabled",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoRebootWithLoggedOnUsers"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+          "name": "DODownloadMode"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DisableWindowsUpdateAccess"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "BranchReadinessLevel"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "DeferFeatureUpdatesPeriodInDays"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "DeferQualityUpdatesPeriodInDays"
+        },
+        {
+          "type": "service",
+          "service": "BITS",
+          "startType": "Manual"
+        },
+        {
+          "type": "service",
+          "service": "wuauserv",
+          "startType": "Manual"
+        },
+        {
+          "type": "service",
+          "service": "UsoSvc",
+          "startType": "Automatic"
+        }
+      ]
+    },
+    {
+      "id": "updates.default",
+      "name": "Restore Windows Update defaults",
+      "description": "Removes the update policies this app sets and restores the update service start types.",
+      "finding": "Returns update management to Windows after trying a profile.",
+      "note": "Only the values managed here are removed. Other policies are left alone. Scheduled tasks are not changed.",
+      "category": "Updates",
+      "risk": "Safe",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdates"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferFeatureUpdatesPeriodInDays"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdates"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DeferQualityUpdatesPeriodInDays"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "ExcludeWUDriversInQualityUpdate"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+          "name": "DisableWindowsUpdateAccess"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AUOptions"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoRebootWithLoggedOnUsers"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AUPowerManagement"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "BranchReadinessLevel"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "DeferFeatureUpdatesPeriodInDays"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\WindowsUpdate\\UX\\Settings",
+          "name": "DeferQualityUpdatesPeriodInDays"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+          "name": "PreventDeviceMetadataFromNetwork"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontPromptForWindowsUpdate"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DontSearchWindowsUpdate"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\DriverSearching",
+          "name": "DriverUpdateWizardWuSearchEnabled"
+        },
+        {
+          "type": "registry-delete",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+          "name": "DODownloadMode"
+        },
+        {
+          "type": "service",
+          "service": "BITS",
+          "startType": "Automatic"
+        },
+        {
+          "type": "service",
+          "service": "wuauserv",
+          "startType": "Manual"
+        },
+        {
+          "type": "service",
+          "service": "UsoSvc",
+          "startType": "Automatic"
+        }
+      ]
+    },
+    {
+      "id": "updates.disable",
+      "name": "Disable Windows Update",
+      "description": "Stops the update services and sets the no-auto-update policy.",
+      "finding": "Stops Windows from installing updates; security patches stop arriving.",
+      "note": "SECURITY RISK: no security updates while this is active. Advanced use only. Restore defaults to undo. Scheduled tasks are not changed.",
+      "category": "Advanced",
+      "risk": "Risky",
+      "evidence": "Mechanism",
+      "recommended": false,
+      "preference": false,
+      "experimental": false,
+      "actions": [
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "NoAutoUpdate",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "name": "AUOptions",
+          "kind": "DWord",
+          "value": "1"
+        },
+        {
+          "type": "registry",
+          "hive": "HKLM",
+          "path": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+          "name": "DODownloadMode",
+          "kind": "DWord",
+          "value": "0"
+        },
+        {
+          "type": "service",
+          "service": "BITS",
+          "startType": "Disabled"
+        },
+        {
+          "type": "service",
+          "service": "wuauserv",
+          "startType": "Disabled"
+        },
+        {
+          "type": "service",
+          "service": "UsoSvc",
+          "startType": "Disabled"
+        }
+      ]
+    }
+  ]
+}

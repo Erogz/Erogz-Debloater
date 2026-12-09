@@ -29,6 +29,7 @@ public sealed class MainViewModel : Observable
     [
         new("Privacy", "\uE72E"),
         new("System", "\uE770"),
+        new("Updates", "\uE895"),
         new("Apps", "\uE8F1"),
         new("Forced", "\uE733"),
         new("Explorer", "\uE8B7"),
@@ -59,6 +60,7 @@ public sealed class MainViewModel : Observable
     private readonly HashSet<string> _driftIds = new(StringComparer.OrdinalIgnoreCase);
     private bool _showDriftOnly;
     private bool _driftDismissed;
+    private bool _normalizingProfiles;
 
     public MainViewModel()
     {
@@ -74,6 +76,7 @@ public sealed class MainViewModel : Observable
                 {
                     if (e.PropertyName == nameof(TweakItem.IsSelected))
                     {
+                        NormalizeUpdateProfiles(item);
                         SyncSelection();
                     }
                 };
@@ -606,7 +609,7 @@ public sealed class MainViewModel : Observable
     {
         foreach (var item in PendingTweaks)
         {
-            item.IsSelected = item.Definition.Risk != TweakRisk.Risky;
+            item.IsSelected = item.Definition.Risk != TweakRisk.Risky && !IsUpdateProfile(item.Definition);
         }
 
         SyncSelection();
@@ -620,6 +623,34 @@ public sealed class MainViewModel : Observable
         }
 
         SyncSelection();
+    }
+
+    // The three update profiles are modes, not independent tweaks.
+    private static bool IsUpdateProfile(TweakDefinition definition) =>
+        definition.Id.StartsWith("updates.", StringComparison.OrdinalIgnoreCase);
+
+    private void NormalizeUpdateProfiles(TweakItem selected)
+    {
+        if (_normalizingProfiles || !selected.IsSelected || !IsUpdateProfile(selected.Definition))
+        {
+            return;
+        }
+
+        _normalizingProfiles = true;
+        try
+        {
+            foreach (var item in _all)
+            {
+                if (!ReferenceEquals(item, selected) && IsUpdateProfile(item.Definition))
+                {
+                    item.IsSelected = false;
+                }
+            }
+        }
+        finally
+        {
+            _normalizingProfiles = false;
+        }
     }
 
     private void ApplyFilter()
@@ -640,8 +671,9 @@ public sealed class MainViewModel : Observable
         items = _listFilter switch
         {
             "pending" => items.Where(i => !i.IsApplied),
-            "recommended" => items.Where(i => i.Definition.Recommended),
-            "risky" => items.Where(i => i.Definition.Risk != TweakRisk.Safe),
+            "essentials" => items.Where(i => i.Definition.Recommended),
+            "preferences" => items.Where(i => i.Definition.Preference),
+            "advanced" => items.Where(i => i.Definition.Category == TweakCategory.Advanced || i.Definition.Risk == TweakRisk.Risky),
             _ => items,
         };
 
@@ -931,19 +963,17 @@ public sealed class MainViewModel : Observable
 
     public string BackupsDirectory => _engine?.BackupsDirectory ?? "";
 
-    public Task<SecurityStatus?> GetSecurityStatusAsync(CancellationToken ct = default) =>
-        _engine is null ? Task.FromResult<SecurityStatus?>(null) : _engine.GetSecurityStatusAsync(ct);
-
     private static int CategoryIndex(TweakCategory category) => category switch
     {
         TweakCategory.Privacy => 0,
         TweakCategory.System => 1,
-        TweakCategory.Apps => 2,
-        TweakCategory.Forced => 3,
-        TweakCategory.Explorer => 4,
-        TweakCategory.Search => 5,
-        TweakCategory.Gaming => 6,
-        TweakCategory.Advanced => 7,
-        _ => 8,
+        TweakCategory.Updates => 2,
+        TweakCategory.Apps => 3,
+        TweakCategory.Forced => 4,
+        TweakCategory.Explorer => 5,
+        TweakCategory.Search => 6,
+        TweakCategory.Gaming => 7,
+        TweakCategory.Advanced => 8,
+        _ => 9,
     };
 }

@@ -111,6 +111,18 @@ a { color: inherit; text-decoration: none; }
 .bar nav a.nav-dl:hover { background: #1d4ed8; color: var(--on-cta); }
 .bar nav a.nav-dl .icon { color: currentColor; }
 
+.lang { display: inline-flex; align-items: center; gap: 4px; margin-left: 4px; color: var(--dim); }
+.lang .icon { width: 13px; height: 13px; color: #dbe4f0; pointer-events: none; }
+.lang select {
+  appearance: auto; color-scheme: dark;
+  background: transparent; border: 1px solid transparent; border-radius: 6px;
+  color: var(--dim); font: 500 12px var(--sans);
+  padding: 6px 4px; cursor: pointer; max-width: 96px;
+}
+.lang select:hover { background: rgba(255, 255, 255, 0.055); color: var(--head); }
+.lang select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.lang option { background: #1a212f; color: #e8eef8; }
+
 /* ---------- hero ---------- */
 
 .hero {
@@ -179,7 +191,6 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-shot { margin: 0; min-width: 0; }
-.hero-shot figcaption { margin-top: 14px; font-size: 12px; line-height: 1.55; color: var(--faint); max-width: 58ch; }
 
 /* ---------- app window ---------- */
 
@@ -190,6 +201,8 @@ a { color: inherit; text-decoration: none; }
   overflow: hidden;
   box-shadow: 0 30px 70px rgba(2, 5, 12, 0.55), 0 2px 6px rgba(2, 5, 12, 0.4);
   font-size: 12px;
+  max-width: 100%;
+  width: 100%;
 }
 .mock svg {
   fill: none;
@@ -257,6 +270,7 @@ a { color: inherit; text-decoration: none; }
 .mock-btn svg { width: 10px; height: 10px; }
 .mock-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 .mock-btn-primary svg { color: currentColor; }
+.mock-btn-on { border-color: rgba(47, 123, 246, 0.55); background: rgba(47, 123, 246, 0.18); color: #cfe0ff; }
 
 .mock-legend { font-size: 9.5px; line-height: 1.5; color: #6f7c90; }
 
@@ -287,6 +301,7 @@ a { color: inherit; text-decoration: none; }
 .badge.rec, .badge.ok { color: #66d296; background: rgba(63, 185, 122, 0.14); border: 1px solid rgba(63, 185, 122, 0.26); }
 .badge.cau { color: #f0a06e; background: rgba(232, 149, 93, 0.14); border: 1px solid rgba(232, 149, 93, 0.26); }
 .badge.pref { color: var(--dim); background: rgba(154, 165, 182, 0.12); border: 1px solid rgba(154, 165, 182, 0.2); }
+.badge.risk { color: #f08a8a; background: rgba(232, 106, 106, 0.14); border: 1px solid rgba(232, 106, 106, 0.28); }
 
 .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); display: inline-block; }
 .dot.off { background: #74829a; }
@@ -404,6 +419,31 @@ code {
 .scan li span:last-child { color: var(--text); text-align: right; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .scan li .mono { font-size: 11px; color: var(--faint); }
 
+/* update profiles */
+
+.profiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.profile {
+  padding: 18px 18px 14px;
+  border: 1px solid var(--edge); border-radius: var(--radius);
+  background: var(--surface);
+}
+.profile header {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--faint);
+}
+.profile h3 { margin: 12px 0 8px; font-size: 16px; line-height: 1.25; letter-spacing: -0.01em; font-weight: 600; color: var(--head); }
+.profile p { font-size: 12.5px; line-height: 1.62; color: var(--dim); }
+.profile ul { list-style: none; margin-top: 14px; border-top: 1px solid var(--edge); }
+.profile li {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 7px 0; border-bottom: 1px solid rgba(42, 49, 64, 0.7);
+  font-size: 12px; color: var(--dim);
+}
+.profile li:last-child { border-bottom: 0; }
+.profile li b { color: var(--text); font-weight: 600; text-align: right; }
+.profile-note { margin-top: 16px; font-size: 12px; color: var(--faint); }
+
 /* faq */
 
 .faq { margin-top: 32px; border-top: 1px solid var(--edge); }
@@ -502,6 +542,7 @@ code {
   .steps li:nth-child(2n) { border-right: 0; }
   .steps li:nth-child(-n+2) { padding-bottom: 18px; }
   .panels { grid-template-columns: 1fr; }
+  .profiles { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: 1fr; gap: 34px; }
   .install { margin-top: 72px; padding: 30px; }
   .install-grid { grid-template-columns: 1fr; gap: 30px; }
@@ -512,6 +553,10 @@ code {
   .bar-in { gap: 12px; }
   .brand span { font-size: 12.5px; }
   .nav-text { display: none; }
+  .bar nav a[href="https://github.com/Erogz/Erogz-Debloater"] { display: none; }
+  .lang .icon { display: none; }
+  .lang { margin-left: 0; }
+  .lang select { max-width: 84px; }
   .bar nav a { padding: 7px 8px; }
   .hero { padding-top: 34px; gap: 30px; }
   .hero h1 { font-size: clamp(34px, 10vw, 42px); max-width: none; }
@@ -554,6 +599,11 @@ code {
   .foot-in { gap: 8px 14px; }
   .foot-in .spacer, .foot-in .sep { display: none; }
   .foot-in .mono { flex-basis: 100%; margin-top: 4px; }
+}
+
+@media (max-width: 620px) {
+  .bar nav a.nav-dl { width: 34px; padding: 0; justify-content: center; gap: 0; font-size: 0; }
+  .bar nav a.nav-dl .icon { width: 14px; height: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

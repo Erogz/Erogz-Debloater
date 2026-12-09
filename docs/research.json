@@ -436,6 +436,21 @@
       "source": "docs/RESEARCH.md#system",
       "verified": "2026-12-09",
       "measurement": ""
+    },
+    "updates.balanced": {
+      "source": "https://learn.microsoft.com/en-us/windows/deployment/update/waas-configure-wufb",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "updates.default": {
+      "source": "https://learn.microsoft.com/en-us/windows/deployment/update/waas-configure-wufb",
+      "verified": "2026-12-09",
+      "measurement": ""
+    },
+    "updates.disable": {
+      "source": "https://learn.microsoft.com/en-us/windows/deployment/update/waas-configure-wufb",
+      "verified": "2026-12-09",
+      "measurement": ""
     }
   }
 }

@@ -23,6 +23,7 @@ internal sealed class ActionInspector(IRegistryProvider registry, IProcessRunner
     public async Task<bool?> DetectAsync(TweakAction action, CancellationToken ct) => action.Type.ToLowerInvariant() switch
     {
         "registry" => RegValueEquals(action, registry.Read(action.Hive!, action.Path!, action.Name)),
+        "registry-delete" => !registry.Read(action.Hive!, action.Path!, action.Name).Exists,
         "service" => ReadStartValue(action.Service!) == StartNumber(action.StartType!),
         "task" => await IsTaskDisabledAsync(action.Task!, ct).ConfigureAwait(false),
         "appx" => await IsAppxRemovedAsync(action.Package!, ct).ConfigureAwait(false),
@@ -39,6 +40,14 @@ internal sealed class ActionInspector(IRegistryProvider registry, IProcessRunner
                 var current = registry.Read(action.Hive!, action.Path!, action.Name);
                 var before = current.Exists ? current.Data : "(yok)";
                 return $"{action.Hive}\\{action.Path}\\{action.Name ?? "(varsayılan)"}: {before} → {action.Value}";
+            }
+
+            case "registry-delete":
+            {
+                var current = registry.Read(action.Hive!, action.Path!, action.Name);
+                return current.Exists
+                    ? $"{action.Hive}\\{action.Path}\\{action.Name ?? "(varsayılan)"}: {current.Data} → (silinir)"
+                    : $"{action.Hive}\\{action.Path}\\{action.Name ?? "(varsayılan)"}: zaten yok";
             }
 
             case "service":
@@ -77,6 +86,7 @@ internal sealed class ActionInspector(IRegistryProvider registry, IProcessRunner
         switch (action.Type.ToLowerInvariant())
         {
             case "registry":
+            case "registry-delete":
             {
                 var current = registry.Read(action.Hive!, action.Path!, action.Name);
                 return current.Exists ? $"exists|{current.Kind}|{current.Data}" : "missing";
@@ -114,6 +124,10 @@ internal sealed class ActionInspector(IRegistryProvider registry, IProcessRunner
         {
             case "registry":
                 registry.Write(action.Hive!, action.Path!, action.Name, action.Kind ?? "DWord", action.Value!);
+                return null;
+
+            case "registry-delete":
+                registry.DeleteValue(action.Hive!, action.Path!, action.Name);
                 return null;
 
             case "service":
@@ -165,6 +179,7 @@ internal sealed class ActionInspector(IRegistryProvider registry, IProcessRunner
         switch (action.Type.ToLowerInvariant())
         {
             case "registry":
+            case "registry-delete":
             {
                 if (string.IsNullOrEmpty(before) || before == "missing")
                 {

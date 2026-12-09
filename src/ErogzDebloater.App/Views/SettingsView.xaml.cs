@@ -12,7 +12,6 @@ public sealed partial class SettingsView : UserControl
     private readonly int _tweakCount;
     private readonly MainViewModel _vm;
     private bool _loading;
-    private SecurityStatus? _security;
 
     public SettingsView(MainViewModel vm)
     {
@@ -46,11 +45,7 @@ public sealed partial class SettingsView : UserControl
         _loading = false;
 
         ApplyLocalization();
-        Loaded += async (_, _) =>
-        {
-            await RefreshBackupsAsync();
-            await RefreshSecurityAsync();
-        };
+        Loaded += async (_, _) => await RefreshBackupsAsync();
     }
 
     public event EventHandler<string>? LanguageChanged;
@@ -85,15 +80,6 @@ public sealed partial class SettingsView : UserControl
         RegBackupHint.Text = L["settings.registryHint"];
         RestoreBackupButton.Content = L["settings.restoreBackup"];
         OpenBackupFolderButton.Content = L["settings.openBackups"];
-        SecurityHeader.Text = L["settings.security"];
-        SecurityHint.Text = L["settings.securityHint"];
-        DefenderLabel.Text = L["settings.defender"];
-        RealTimeLabel.Text = L["settings.realTime"];
-        TamperLabel.Text = L["settings.tamper"];
-        ThirdPartyLabel.Text = L["settings.thirdParty"];
-        SecurityNote.Text = L["settings.securityNote"];
-        OpenSecurityButton.Content = L["settings.openSecurity"];
-        SetSecurityValues(_security);
         HistoryHeader.Text = L["settings.history"];
         HistoryHint.Text = L["settings.historyHint"];
         UndoRunButton.Content = L["settings.undoSelected"];
@@ -213,69 +199,6 @@ public sealed partial class SettingsView : UserControl
         if (RegBackupList.Items.Count == 0 && showEmpty)
         {
             ShowStatus(RegBackupStatus, Localizer.Instance["settings.noBackups"]);
-        }
-    }
-
-    public async Task RefreshSecurityAsync()
-    {
-        _security = await _vm.GetSecurityStatusAsync();
-        SetSecurityValues(_security);
-    }
-
-    private void SetSecurityValues(SecurityStatus? status)
-    {
-        var L = Localizer.Instance;
-        if (status is null)
-        {
-            DefenderValue.Text = L["security.unknown"];
-            RealTimeValue.Text = L["security.unknown"];
-            TamperValue.Text = L["security.unknown"];
-            ThirdPartyValue.Text = L["security.unknown"];
-            return;
-        }
-
-        DefenderValue.Text = status.DefenderEnabled switch
-        {
-            true => L["security.active"],
-            false => status.ThirdPartyAntivirus.Count > 0 ? L["security.passive"] : L["security.off"],
-            _ => L["security.unknown"],
-        };
-
-        RealTimeValue.Text = status.RealTimeProtection switch
-        {
-            true => L["toggle.on"],
-            false => L["toggle.off"],
-            _ => L["security.unknown"],
-        };
-
-        TamperValue.Text = status.TamperProtection switch
-        {
-            true => L["toggle.on"],
-            false => L["toggle.off"],
-            _ => L["security.unknown"],
-        };
-
-        ThirdPartyValue.Text = status.ThirdPartyAntivirus.Count > 0
-            ? string.Join(", ", status.ThirdPartyAntivirus)
-            : L["security.none"];
-    }
-
-    private void OnOpenWindowsSecurity(object sender, RoutedEventArgs e)
-    {
-        try
-        {
-            Process.Start(new ProcessStartInfo("windowsdefender://") { UseShellExecute = true });
-        }
-        catch (Exception)
-        {
-            try
-            {
-                Process.Start(new ProcessStartInfo("ms-settings:windowsdefender") { UseShellExecute = true });
-            }
-            catch (Exception)
-            {
-                // Opening Windows Security is a convenience.
-            }
         }
     }
 

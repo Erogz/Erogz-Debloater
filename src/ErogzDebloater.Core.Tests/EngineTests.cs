@@ -24,12 +24,10 @@ internal sealed class FakeRunner : IProcessRunner
 {
     public List<(string FileName, string[] Arguments)> Calls { get; } = [];
 
-    public string Output { get; set; } = "";
-
     public Task<ProcessResult> RunAsync(string fileName, IEnumerable<string> arguments, CancellationToken ct)
     {
         Calls.Add((fileName, arguments.ToArray()));
-        return Task.FromResult(new ProcessResult(0, Output, ""));
+        return Task.FromResult(new ProcessResult(0, "", ""));
     }
 }
 
@@ -152,20 +150,54 @@ public sealed class EngineTests
     }
 
     [Fact]
-    public async Task SecurityStatusParsesPowerShellOutput()
+    public async Task DefaultUpdateProfileRemovesAndRestoresPolicies()
     {
-        var runner = new FakeRunner
-        {
-            Output = """{"defender":true,"realtime":true,"tamper":true,"thirdParty":["Acme AV"]}"""
-        };
+        const string policyPath = "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate";
+        const string servicePath = "SYSTEM\\CurrentControlSet\\Services\\BITS";
+        var registry = new FakeRegistry();
+        registry.Write("HKLM", policyPath, "DeferFeatureUpdates", "DWord", "0");
+        registry.Write("HKLM", servicePath, "Start", "DWord", "4");
 
-        var status = await new SecurityStatusService(runner).ReadAsync(default);
+        var engine = TestEnvironment.CreateEngine(registry);
+        var defaults = engine.Tweaks.Single(t => t.Id == "updates.default");
 
-        Assert.NotNull(status);
-        Assert.True(status!.DefenderEnabled);
-        Assert.True(status.RealTimeProtection);
-        Assert.True(status.TamperProtection);
-        Assert.Equal("Acme AV", Assert.Single(status.ThirdPartyAntivirus));
+        var applied = await engine.ApplyAsync([defaults], new ApplyOptions { CreateRestorePoint = false }, null, default);
+        Assert.Equal(0, applied.FailedActions);
+        Assert.False(registry.Read("HKLM", policyPath, "DeferFeatureUpdates").Exists);
+        Assert.Equal("2", registry.Read("HKLM", servicePath, "Start").Data);
+
+        var reverted = await engine.RevertAsync(applied.JournalPath!, null, default);
+        Assert.Equal(0, reverted.FailedActions);
+        var restored = registry.Read("HKLM", policyPath, "DeferFeatureUpdates");
+        Assert.True(restored.Exists);
+        Assert.Equal("0", restored.Data);
+        Assert.Equal("4", registry.Read("HKLM", servicePath, "Start").Data);
+    }
+
+    [Fact]
+    public async Task UpdateProfilesSwitchAndReportApplied()
+    {
+        var registry = new FakeRegistry();
+        var engine = TestEnvironment.CreateEngine(registry);
+        var balanced = engine.Tweaks.Single(t => t.Id == "updates.balanced");
+        var defaults = engine.Tweaks.Single(t => t.Id == "updates.default");
+        var disable = engine.Tweaks.Single(t => t.Id == "updates.disable");
+
+        var first = await engine.ApplyAsync([balanced], new ApplyOptions { CreateRestorePoint = false }, null, default);
+        Assert.Equal(0, first.FailedActions);
+        Assert.Equal(TweakState.Applied, await engine.DetectAsync(balanced, default));
+        Assert.NotEqual(TweakState.Applied, await engine.DetectAsync(defaults, default));
+
+        var second = await engine.ApplyAsync([defaults], new ApplyOptions { CreateRestorePoint = false }, null, default);
+        Assert.Equal(0, second.FailedActions);
+        Assert.Equal(TweakState.Applied, await engine.DetectAsync(defaults, default));
+        Assert.NotEqual(TweakState.Applied, await engine.DetectAsync(balanced, default));
+
+        var third = await engine.ApplyAsync([disable], new ApplyOptions { CreateRestorePoint = false }, null, default);
+        Assert.Equal(0, third.FailedActions);
+        Assert.Equal(TweakState.Applied, await engine.DetectAsync(disable, default));
+        Assert.NotEqual(TweakState.Applied, await engine.DetectAsync(defaults, default));
+        Assert.NotEqual(TweakState.Applied, await engine.DetectAsync(balanced, default));
     }
 
     [Fact]

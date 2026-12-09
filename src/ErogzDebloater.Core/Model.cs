@@ -4,6 +4,7 @@ public enum TweakCategory
 {
     Privacy,
     System,
+    Updates,
     Apps,
     Forced,
     Explorer,
