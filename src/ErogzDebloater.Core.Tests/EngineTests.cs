@@ -24,10 +24,12 @@ internal sealed class FakeRunner : IProcessRunner
 {
     public List<(string FileName, string[] Arguments)> Calls { get; } = [];
 
+    public string Output { get; set; } = "";
+
     public Task<ProcessResult> RunAsync(string fileName, IEnumerable<string> arguments, CancellationToken ct)
     {
         Calls.Add((fileName, arguments.ToArray()));
-        return Task.FromResult(new ProcessResult(0, "", ""));
+        return Task.FromResult(new ProcessResult(0, Output, ""));
     }
 }
 
@@ -147,6 +149,23 @@ public sealed class EngineTests
 
         registry.Write("HKLM", @"SYSTEM\CurrentControlSet\Control\Power", "HibernateEnabled", "DWord", "0");
         Assert.Equal(TweakState.Applied, await engine.DetectAsync(tweak, default));
+    }
+
+    [Fact]
+    public async Task SecurityStatusParsesPowerShellOutput()
+    {
+        var runner = new FakeRunner
+        {
+            Output = """{"defender":true,"realtime":true,"tamper":true,"thirdParty":["Acme AV"]}"""
+        };
+
+        var status = await new SecurityStatusService(runner).ReadAsync(default);
+
+        Assert.NotNull(status);
+        Assert.True(status!.DefenderEnabled);
+        Assert.True(status.RealTimeProtection);
+        Assert.True(status.TamperProtection);
+        Assert.Equal("Acme AV", Assert.Single(status.ThirdPartyAntivirus));
     }
 
     [Fact]

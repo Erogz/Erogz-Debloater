@@ -931,6 +931,9 @@ public sealed class MainViewModel : Observable
 
     public string BackupsDirectory => _engine?.BackupsDirectory ?? "";
 
+    public Task<SecurityStatus?> GetSecurityStatusAsync(CancellationToken ct = default) =>
+        _engine is null ? Task.FromResult<SecurityStatus?>(null) : _engine.GetSecurityStatusAsync(ct);
+
     private static int CategoryIndex(TweakCategory category) => category switch
     {
         TweakCategory.Privacy => 0,

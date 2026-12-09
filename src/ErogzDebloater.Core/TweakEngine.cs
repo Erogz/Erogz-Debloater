@@ -533,6 +533,9 @@ public sealed class TweakEngine
         }
     }
 
+    public Task<SecurityStatus?> GetSecurityStatusAsync(CancellationToken ct = default) =>
+        new SecurityStatusService(_process).ReadAsync(ct);
+
     private async Task<string> SafeDescribeAsync(TweakAction action, CancellationToken ct)
     {
         try

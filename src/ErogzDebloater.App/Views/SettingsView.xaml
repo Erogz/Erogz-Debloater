@@ -118,6 +118,31 @@
             </Border>
 
             <Border Style="{StaticResource TweakCard}">
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE72E;" FontSize="14"
+                                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                        <TextBlock x:Name="SecurityHeader" Style="{StaticResource CardTitle}" />
+                    </StackPanel>
+                    <TextBlock x:Name="SecurityHint" Style="{StaticResource CardBody}" />
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                          ColumnSpacing="20" RowSpacing="4">
+                        <TextBlock x:Name="DefenderLabel" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="DefenderValue" Grid.Column="1" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="RealTimeLabel" Grid.Row="1" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="RealTimeValue" Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="TamperLabel" Grid.Row="2" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="TamperValue" Grid.Row="2" Grid.Column="1" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="ThirdPartyLabel" Grid.Row="3" Style="{StaticResource CardBody}" />
+                        <TextBlock x:Name="ThirdPartyValue" Grid.Row="3" Grid.Column="1" Style="{StaticResource CardBody}"
+                                   TextWrapping="Wrap" />
+                    </Grid>
+                    <TextBlock x:Name="SecurityNote" Style="{StaticResource CardBody}" TextWrapping="Wrap" />
+                    <Button x:Name="OpenSecurityButton" Click="OnOpenWindowsSecurity" />
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource TweakCard}">
                 <StackPanel Spacing="6">
                     <StackPanel Orientation="Horizontal" Spacing="8">
                         <FontIcon Glyph="&#xE946;" FontSize="14"
