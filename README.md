@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/platform-Windows%2011-0078D4?style=flat-square" alt="Windows 11">
   <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square" alt=".NET 11">
   <img src="https://img.shields.io/badge/WinUI%203-2.7-0067C0?style=flat-square" alt="WinUI 3">
-  <img src="https://img.shields.io/badge/tweaks-90-2EA043?style=flat-square" alt="90 tweaks">
+  <img src="https://img.shields.io/badge/tweaks-89-2EA043?style=flat-square" alt="89 tweaks">
   <img src="https://img.shields.io/badge/languages-5-2EA043?style=flat-square" alt="5 languages">
   <img src="https://img.shields.io/badge/undo-journal-8B5CF6?style=flat-square" alt="Undo journal">
 </p>
@@ -25,7 +25,7 @@
 <p align="center"><img src="docs/virustotal.png" alt="VirusTotal: 0 of 93 vendors flagged the release" width="100%"></p>
 
 The 1.3.0 release asset was scanned on VirusTotal: **0 detections out of 93**.
-The 1.3.1 build is new and has not been scanned yet.
+The 1.3.2 build is new and has not been scanned yet.
 Every engine that returned a verdict says clean.
 
 [Open the report](https://www.virustotal.com/gui/url/1c344e616eb4702ca3025bd41c8097f780a94eb5b123c47996b6120305455710)
@@ -146,7 +146,7 @@ src/ErogzDebloater.Core/        engine: model, detection, apply/revert, journal,
 src/ErogzDebloater.App/         WinUI 3 app (Mica, Fluent 2)
 src/ErogzDebloater.Cli/         terminal interface
 src/ErogzDebloater.Core.Tests/  xUnit tests
-tweaks/                         90 tweak definitions
+tweaks/                         89 tweak definitions
 locales/                        en · tr · fr · es · de
 docs/                           banners and screenshots
 ```
