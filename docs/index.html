@@ -14,7 +14,8 @@
 <link rel="canonical" href="https://erogz.github.io/Erogz-Debloater/">
 <meta name="theme-color" content="#14161b">
 <link rel="icon" href="assets/logo.png">
-<link rel="stylesheet" href="styles.css?v=9">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -178,27 +179,27 @@
   </section>
 
   <section class="section wrap" id="how">
-    <div class="sec-head">
+    <div class="sec-head" data-reveal>
       <h2>Nothing happens silently.</h2>
       <p>The same four steps run on every change, from a single registry value to a package removal.</p>
     </div>
-    <ol class="steps">
-      <li>
+    <ol class="steps" data-inview>
+      <li data-reveal>
         <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-eye"/></svg><span class="n">01</span></span>
         <h3>Preview</h3>
         <p>Current value and target sit side by side, before anything is written.</p>
       </li>
-      <li>
+      <li data-reveal>
         <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-save"/></svg><span class="n">02</span></span>
         <h3>Back up</h3>
         <p>A restore point is requested and the affected registry keys are exported.</p>
       </li>
-      <li>
+      <li data-reveal>
         <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"/></svg><span class="n">03</span></span>
         <h3>Apply</h3>
         <p>One action at a time, with the result written to the journal as it finishes.</p>
       </li>
-      <li>
+      <li data-reveal>
         <span class="step-top"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-undo"/></svg><span class="n">04</span></span>
         <h3>Undo</h3>
         <p>Revert one tweak or the whole run. The journal keeps the before state.</p>
@@ -207,12 +208,12 @@
   </section>
 
   <section class="section wrap" id="updates">
-    <div class="sec-head">
+    <div class="sec-head" data-reveal>
       <h2>Updates, three ways.</h2>
       <p>The same catalog and the same undo. Pick the pace, switch profiles later, and every value stays in the journal.</p>
     </div>
     <div class="profiles">
-      <article class="profile">
+      <article class="profile" data-reveal>
         <header><span>Balanced</span><i class="badge cau">Caution</i></header>
         <h3>Wait for the first fixes</h3>
         <p>Feature updates wait 365 days and quality updates wait 4 days. Monthly security patches still arrive.</p>
@@ -222,7 +223,7 @@
           <li><span>Driver offers</span><b>Off</b></li>
         </ul>
       </article>
-      <article class="profile">
+      <article class="profile" data-reveal>
         <header><span>Windows default</span><i class="badge ok">Safe</i></header>
         <h3>Hand it back to Windows</h3>
         <p>Removes the values this app sets and puts the update service start types back.</p>
@@ -232,7 +233,7 @@
           <li><span>Scheduled tasks</span><b>Untouched</b></li>
         </ul>
       </article>
-      <article class="profile">
+      <article class="profile" data-reveal>
         <header><span>Disabled</span><i class="badge risk">Risky</i></header>
         <h3>Only when you mean it</h3>
         <p>Stops the update services and the automatic update policy. Security patches stop until you restore defaults.</p>
@@ -247,23 +248,23 @@
   </section>
 
   <section class="section wrap" id="journal">
-    <div class="sec-head">
+    <div class="sec-head" data-reveal>
       <h2>Two records, one for each direction.</h2>
       <p>The plan is what will happen. The journal is what did. Both are plain data you can read.</p>
     </div>
     <div class="panels">
-      <article class="panel" role="img" aria-label="Plan preview: TaskbarAl changes from 1 to 0, DiagTrack from Automatic to Disabled.">
+      <article class="panel" role="img" data-inview aria-label="Plan preview: TaskbarAl changes from 1 to 0, DiagTrack from Automatic to Disabled.">
         <header><span><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg>Plan</span><span class="badge rec">2 changes</span></header>
-        <div class="row"><code>TaskbarAl</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
-        <div class="row"><code>DiagTrack</code><span class="from">Automatic</span><span class="arrow">→</span><span class="to">Disabled</span></div>
+        <div class="row" data-reveal><code>TaskbarAl</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
+        <div class="row" data-reveal><code>DiagTrack</code><span class="from">Automatic</span><span class="arrow">→</span><span class="to">Disabled</span></div>
         <footer>Shown before anything is touched.</footer>
       </article>
 
-      <article class="panel" role="img" aria-label="Journal line: privacy.copilot, before 1, after 0, status applied.">
+      <article class="panel" role="img" data-inview aria-label="Journal line: privacy.copilot, before 1, after 0, status applied.">
         <header><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Journal</span><span class="badge ok">applied</span></header>
-        <div class="line"><span class="time">15:30:12</span><code>privacy.copilot</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
-        <div class="line"><span class="time">15:30:12</span><code>search.web-results</code><span class="from">0</span><span class="arrow">→</span><span class="to">1</span></div>
-        <div class="line"><span class="time">15:30:13</span><code>apps.clipchamp</code><span class="from">present</span><span class="arrow">→</span><span class="to">removed</span></div>
+        <div class="line" data-reveal><span class="time">15:30:12</span><code>privacy.copilot</code><span class="from">1</span><span class="arrow">→</span><span class="to">0</span></div>
+        <div class="line" data-reveal><span class="time">15:30:12</span><code>search.web-results</code><span class="from">0</span><span class="arrow">→</span><span class="to">1</span></div>
+        <div class="line" data-reveal><span class="time">15:30:13</span><code>apps.clipchamp</code><span class="from">present</span><span class="arrow">→</span><span class="to">removed</span></div>
         <footer>Flushed line by line. A crash still leaves usable undo data.</footer>
       </article>
     </div>
@@ -272,19 +273,19 @@
   <section class="section wrap" id="trust">
     <div class="trust-grid">
       <div>
-        <div class="sec-head">
+        <div class="sec-head" data-reveal>
           <h2>Scanned, unsigned, and honest about it.</h2>
           <p>The 1.5.0 release asset has been through VirusTotal. The binary is not code signed, so SmartScreen may still ask once. Both facts are written down instead of hidden.</p>
         </div>
-        <ul class="facts-list">
+        <ul class="facts-list" data-reveal>
           <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-shield"/></svg><span>VirusTotal reports no detections for the 1.5.0 asset.</span></li>
           <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-lock"/></svg><span>One GitHub request a day checks for a new version. Nothing else leaves the machine.</span></li>
           <li><svg class="icon icon-sm" aria-hidden="true"><use href="#i-window"/></svg><span data-i18n-html="trust.journal">Every applied change lands in <code>%LOCALAPPDATA%\ErogzDebloater\journals</code>.</span></li>
         </ul>
-        <a class="text-link" href="https://www.virustotal.com/gui/url/c07512332779194d0276731af298ea9e5039e305ae161f7a44fe35e696b70903">Read the VirusTotal report<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="text-link" data-reveal href="https://www.virustotal.com/gui/url/c07512332779194d0276731af298ea9e5039e305ae161f7a44fe35e696b70903">Read the VirusTotal report<svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
 
-      <div class="scan">
+      <div class="scan" data-reveal>
         <div class="scan-head"><span>Last scanned release</span><img src="assets/vt-logo.png" alt="VirusTotal" width="26" height="24"></div>
         <p class="scan-score"><b>0</b><span>detections reported for the 1.5.0 asset</span></p>
         <ul>
@@ -300,40 +301,40 @@
   </section>
 
   <section class="section wrap" id="faq">
-    <div class="sec-head">
+    <div class="sec-head" data-reveal>
       <h2>Questions that decide an install.</h2>
       <p>Kept short. The full detail lives in the repository.</p>
     </div>
     <div class="faq">
-      <article class="faq-item">
+      <article class="faq-item" data-reveal>
         <span class="mono faq-n">01</span>
         <div>
           <h3>Can I undo a change?</h3>
           <p>Yes. Every tweak has a revert path, and each applied change is written to the journal with its before and after value. Undo one tweak or the whole last run from Settings. Before the first change, the app also asks Windows for a restore point and exports the registry keys it will touch.</p>
         </div>
       </article>
-      <article class="faq-item">
+      <article class="faq-item" data-reveal>
         <span class="mono faq-n">02</span>
         <div>
           <h3>What happens to tweaks that weaken security?</h3>
           <p>They stay in the Advanced category, off by default, never part of Select recommended, and each one carries a warning. Windows Update, Defender, SmartScreen and UAC are not weakened by any recommended tweak.</p>
         </div>
       </article>
-      <article class="faq-item">
+      <article class="faq-item" data-reveal>
         <span class="mono faq-n">03</span>
         <div>
           <h3>Does it send anything anywhere?</h3>
           <p>No telemetry and no account. The app makes one request a day to the public GitHub API to see whether a newer release exists, then caches the answer for 24 hours. It stays silent when the request fails.</p>
         </div>
       </article>
-      <article class="faq-item">
+      <article class="faq-item" data-reveal>
         <span class="mono faq-n">04</span>
         <div>
           <h3>Which Windows versions work?</h3>
           <p>Windows 11 x64. The app asks for administrator rights at launch, because package removal, services and machine registry keys need them. There is no installer and nothing is written to Program Files.</p>
         </div>
       </article>
-      <article class="faq-item">
+      <article class="faq-item" data-reveal>
         <span class="mono faq-n">05</span>
         <div>
           <h3>Where do settings and journals live?</h3>
@@ -343,7 +344,7 @@
     </div>
   </section>
 
-  <section class="install wrap" id="download">
+  <section class="install wrap" id="download" data-reveal>
     <div class="install-grid">
       <div class="install-copy">
         <img class="install-logo" src="assets/logo.png" alt="" width="44" height="44">

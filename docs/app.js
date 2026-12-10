@@ -1,5 +1,5 @@
-// One authored moment: the mock window settles in on first paint.
-// Everything else stays still on purpose.
+// The window settles in on first paint, then follows the pointer.
+// Sections, the step rail and the journal lines each enter once, on arrival.
 
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mock = document.querySelector('.mock');
@@ -10,9 +10,83 @@ if (mock && !reduced && 'animate' in mock) {
       { opacity: 0, transform: 'translateY(14px) scale(0.985)', filter: 'blur(6px)' },
       { opacity: 1, transform: 'translateY(0) scale(1)', filter: 'blur(0)' }
     ],
-    { duration: 620, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'both' }
+    { duration: 620, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' }
   );
 }
+
+const hero = document.querySelector('.hero');
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+if (mock && hero && !reduced && finePointer.matches) {
+  let box = null;
+  let last = null;
+  let frame = 0;
+
+  const measure = () => {
+    box = mock.getBoundingClientRect();
+  };
+
+  const render = () => {
+    frame = 0;
+    if (!box || !last) return;
+    const x = (last.clientX - box.left - box.width / 2) / box.width;
+    const y = (last.clientY - box.top - box.height / 2) / box.height;
+    mock.style.transform =
+      `translate3d(${(x * 8).toFixed(2)}px, ${(y * 8).toFixed(2)}px, 0)` +
+      ` rotateX(${(-y * 1.2).toFixed(2)}deg) rotateY(${(x * 1.6).toFixed(2)}deg)`;
+  };
+
+  hero.addEventListener('pointerenter', measure);
+  hero.addEventListener('pointermove', (event) => {
+    if (!box) measure();
+    last = event;
+    if (!frame) frame = requestAnimationFrame(render);
+  });
+  hero.addEventListener('pointerleave', () => {
+    last = null;
+    mock.style.transform = '';
+  });
+  window.addEventListener('resize', measure);
+}
+
+// Enter once, then stay. Nothing re-animates on the way back up.
+const reveals = document.querySelectorAll('[data-reveal], [data-inview]');
+const seen = !reduced && 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-in');
+        seen.unobserve(entry.target);
+      }
+    }, { rootMargin: '0px 0px -10% 0px' })
+  : null;
+
+if (seen) reveals.forEach((el) => seen.observe(el));
+else reveals.forEach((el) => el.classList.add('is-in'));
+
+// The bar marks the section the reader is in.
+const navLinks = [...document.querySelectorAll('.bar nav a[href^="#"]')];
+const navTargets = navLinks.map((link) => document.querySelector(link.hash)).filter(Boolean);
+const inBand = new Set();
+
+const navSpy = navTargets.length && 'IntersectionObserver' in window
+  ? new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inBand.add(entry.target.id);
+        else inBand.delete(entry.target.id);
+      }
+      const target = navTargets.filter((item) => inBand.has(item.id)).pop();
+      const id = target ? target.id : null;
+      for (const link of navLinks) {
+        const current = id !== null && link.hash === `#${id}`;
+        link.classList.toggle('is-current', current);
+        if (current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-8% 0px -84% 0px' })
+  : null;
+
+if (navSpy) navTargets.forEach((target) => navSpy.observe(target));
 
 // ---------- language ----------
 
