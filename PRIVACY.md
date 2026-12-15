@@ -2,8 +2,11 @@
 
 ## Short version
 
-Erogz Debloater collects nothing and sends nothing. There is no account, no
-telemetry, no analytics and no network call at runtime.
+Erogz Debloater collects nothing and sends no usage data. There is no account,
+no telemetry, no analytics and no ads. Settings, journals and backups stay on
+your PC. The portable build asks the public GitHub API once a day whether a newer
+release exists; the Microsoft Store build skips that check and updates through
+the Store.
 
 ## What is stored on your PC
 
@@ -15,7 +18,10 @@ telemetry, no analytics and no network call at runtime.
 | Registry backups | `%LOCALAPPDATA%\ErogzDebloater\backups\<time>\*.reg` | exported registry keys |
 | Crash log | `%LOCALAPPDATA%\ErogzDebloater\crash.log` | exception text, written only when the app crashes |
 
-No file is uploaded anywhere. Nothing leaves the machine.
+No file is uploaded anywhere, and no account, device or usage data is sent. The
+portable build's daily release check is one HTTPS request to the public GitHub
+API. Like any HTTPS request, GitHub sees the connection's IP address; the app
+sends no account, device or usage data with it.
 
 ## Why the journal holds a machine and user name
 
@@ -35,7 +41,7 @@ paths a tweak declares.
 
 ## Third parties
 
-None. No crash reporting service, no update server, no ads.
-
-If a future version adds an update check, it will contact the public GitHub API
-for this repository only, and this file will be updated first.
+The portable build uses the public GitHub API for its daily release check. There
+is no crash reporting service, no analytics service, no ads and no account. The
+Microsoft Store build makes no update request; Store delivery is handled by
+Microsoft.
