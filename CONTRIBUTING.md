@@ -1,9 +1,9 @@
-# Contributing to Erogz Debloater
+# <img src="docs/icons/heart.png" width="22" height="22" alt=""> Contributing to Erogz Debloater
 
 Thanks for taking the time to improve the tool. This project changes a real
 Windows machine, so the safety rules below matter more than speed.
 
-## Before you start
+## <img src="docs/icons/info.png" width="22" height="22" alt=""> Before you start
 
 - For a new tweak, a new screen, or anything that changes behaviour, open a
   Discussion or an issue first. It saves you from building something that does
@@ -12,14 +12,14 @@ Windows machine, so the safety rules below matter more than speed.
   request.
 - Read [ACCESSIBILITY.md](ACCESSIBILITY.md) if your change touches the UI.
 
-## Requirements
+## <img src="docs/icons/list.png" width="22" height="22" alt=""> Requirements
 
 - Windows 11 x64, version 24H2 or newer for a clean test.
 - .NET 11 SDK.
 - The Windows App SDK comes through NuGet; no separate installer is needed.
 - Visual Studio is optional. The `dotnet` CLI is enough.
 
-## Build and test
+## <img src="docs/icons/hammer.png" width="22" height="22" alt=""> Build and test
 
 ```pwsh
 dotnet build
@@ -31,7 +31,7 @@ The app asks for administrator rights at launch. Do not test destructive tweaks
 on your main machine. Use a virtual machine, a spare PC, or a throwaway Windows
 profile. The automated tests use fakes and never touch the host.
 
-## Project layout
+## <img src="docs/icons/folder.png" width="22" height="22" alt=""> Project layout
 
 ```
 src/ErogzDebloater.Core/        engine: catalog, detection, apply, revert, backup, journal
@@ -43,7 +43,7 @@ locales/                        en, tr, fr, es, de dictionaries
 docs/                           site, research data, screenshots
 ```
 
-## Adding a tweak
+## <img src="docs/icons/plus.png" width="22" height="22" alt=""> Adding a tweak
 
 1. Add a JSON entry to the right file under `tweaks/`.
 2. Give it a stable `id`, a `name`, a `description` and a `finding`. The
@@ -68,7 +68,7 @@ docs/                           site, research data, screenshots
 10. Leave `CATALOG.md` alone. It is generated from the catalog by the maintainer
     before a release.
 
-## Research and measurement
+## <img src="docs/icons/research.png" width="22" height="22" alt=""> Research and measurement
 
 - Every tweak needs a source and a verification date. A link to Microsoft Learn,
   a vendor document or a reproducible measurement is enough.
@@ -79,7 +79,7 @@ docs/                           site, research data, screenshots
 - If there is no measurement, describe the behaviour and keep the tweak out of
   `recommended` unless the benefit is privacy or a documented setting.
 
-## Safety invariants
+## <img src="docs/icons/lock.png" width="22" height="22" alt=""> Safety invariants
 
 These are not preferences. A pull request that breaks one is closed.
 
@@ -97,7 +97,7 @@ These are not preferences. A pull request that breaks one is closed.
 - Elevation happens once at startup, not per action.
 - No new executable outside the command whitelist in the engine.
 
-## Localization
+## <img src="docs/icons/languages.png" width="22" height="22" alt=""> Localization
 
 - The five languages are English, Turkish, French, Spanish and German.
 - The UI strings live in `locales/*.json`. Do not hardcode user-facing text in
@@ -107,7 +107,7 @@ These are not preferences. A pull request that breaks one is closed.
 - Short is better than literal. A button label that fits in German fits in
   Turkish too.
 
-## Code style
+## <img src="docs/icons/code.png" width="22" height="22" alt=""> Code style
 
 - Nullable reference types are enabled and warnings are errors.
 - Identifiers, comments and documents are in English.
@@ -116,7 +116,7 @@ These are not preferences. A pull request that breaks one is closed.
 - No em dash and no en dash in public files. Use a period, a comma, a colon or
   parentheses. This applies to code, comments, docs and UI text.
 
-## Commits and pull requests
+## <img src="docs/icons/branch.png" width="22" height="22" alt=""> Commits and pull requests
 
 - Conventional Commits, English, subject at most 72 characters, one topic per
   commit.
@@ -128,14 +128,14 @@ These are not preferences. A pull request that breaks one is closed.
   change. The maintainer may adjust it before release.
 - Do not include secrets, personal paths, machine names, or a real journal.
 
-## Review and merge
+## <img src="docs/icons/eye.png" width="22" height="22" alt=""> Review and merge
 
 - Reviews are best effort. There is no response time guarantee.
 - The maintainer may ask for evidence, a virtual machine run, or a smaller
   scope.
 - Pull requests are squash merged unless there is a reason not to.
 
-## Accessibility
+## <img src="docs/icons/access.png" width="22" height="22" alt=""> Accessibility
 
 - The app is keyboard reachable, exposes names to screen readers, keeps a
   visible focus ring and respects reduced motion.
@@ -145,7 +145,7 @@ These are not preferences. A pull request that breaks one is closed.
   [ACCESSIBILITY.md](ACCESSIBILITY.md) first for the supported environments and
   known limitations.
 
-## License
+## <img src="docs/icons/document.png" width="22" height="22" alt=""> License
 
 By contributing you agree that your work is released under the MIT license used
 by this repository. See [LICENSE](LICENSE).
