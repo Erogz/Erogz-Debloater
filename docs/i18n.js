@@ -32,6 +32,32 @@ const TEXT = {
   "5 languages": ["5 dil", "5 langues", "5 idiomas", "5 Sprachen"],
   "MIT license": ["MIT lisansı", "Licence MIT", "Licencia MIT", "MIT-Lizenz"],
 
+  "See plan, backup and undo in 33 seconds.": [
+    "Plan, yedek ve geri almayı 33 saniyede gör.",
+    "Plan, sauvegarde et retour arrière en 33 secondes.",
+    "Plan, copia de seguridad y deshacer en 33 segundos.",
+    "Plan, Backup und Rückgängig in 33 Sekunden."
+  ],
+  "A 33 second walkthrough, from the plan preview to the restored state. The on-screen text is English.": [
+    "Plan önizlemesinden geri yüklenmiş duruma kadar 33 saniyelik bir tur. Görüntüdeki metinler İngilizcedir.",
+    "Un aperçu de 33 secondes, de la prévisualisation du plan à l'état restauré. Les textes à l'écran sont en anglais.",
+    "Un recorrido de 33 segundos, desde la vista previa del plan hasta el estado restaurado. Los textos en pantalla están en inglés.",
+    "Ein 33-Sekunden-Rundgang vom Plan bis zum wiederhergestellten Zustand. Die Texte im Bild sind auf Englisch."
+  ],
+  "33 seconds · 1080p · English on-screen text": [
+    "33 saniye · 1080p · İngilizce ekran metni",
+    "33 secondes · 1080p · textes à l'écran en anglais",
+    "33 segundos · 1080p · textos en pantalla en inglés",
+    "33 Sekunden · 1080p · englische Bildtexte"
+  ],
+  "Open the MP4": ["MP4'ü aç", "Ouvrir le MP4", "Abrir el MP4", "MP4 öffnen"],
+  "Overview video": [
+    "Erogz Debloater tanıtım videosu",
+    "Vidéo de présentation d'Erogz Debloater",
+    "Vídeo de presentación de Erogz Debloater",
+    "Erogz Debloater Übersichtsvideo"
+  ],
+
   "Windows 11 post-install setup": [
     "Windows 11 kurulum sonrası",
     "Configuration après installation de Windows 11",

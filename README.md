@@ -3,6 +3,10 @@
 </p>
 
 <p align="center">
+  <a href="https://erogz.github.io/Erogz-Debloater/"><img src="docs/icons/site.png" width="20" height="20" alt=""> <b>Website</b></a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/platform-Windows%2011-0078D4?style=flat-square" alt="Windows 11">
   <img src="https://img.shields.io/badge/.NET-11-512BD4?style=flat-square" alt=".NET 11">
   <img src="https://img.shields.io/badge/WinUI%203-2.7-0067C0?style=flat-square" alt="WinUI 3">
@@ -18,7 +22,9 @@
 
 ---
 
-<img src="docs/icons/site.png" width="20" height="20" alt=""> **Site:** https://erogz.github.io/Erogz-Debloater/
+## <img src="docs/icons/eye.png" width="22" height="22" alt=""> Watch the overview
+
+https://github.com/user-attachments/assets/55932bfd-65bf-4081-935f-9219e2bab806
 
 ## <img src="docs/icons/shield.png" width="22" height="22" alt=""> Scanned and clean
 
