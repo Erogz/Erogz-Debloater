@@ -91,6 +91,8 @@ __pycache__/
 *.bak
 *.tmp
 tools/
+# Local promo video project (Remotion, generated media and review reports)
+/Erogz Debloater Promo/
 # Third party logo source, only used to generate docs/virustotal.png
 docs/vt-logo.png
 
