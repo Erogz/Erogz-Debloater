@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/privacy.png" width="22" height="22" alt="" align="top"></sub> Privacy
+# <img src="docs/icons/privacy.png" width="22" height="22" alt=""> Privacy
 
 ## <sub><img src="docs/icons/info.png" width="22" height="22" alt="" align="top"></sub> Short version
 

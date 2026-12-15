@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/sections.png" width="22" height="22" alt="" align="top"></sub> What this tool changes
+# <img src="docs/icons/sections.png" width="22" height="22" alt=""> What this tool changes
 
 Every path below is written by the app. Each write is recorded in the undo journal with its previous value, so it can be reverted later.
 

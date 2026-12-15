@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/document.png" width="22" height="22" alt="" align="top"></sub> Contributor Covenant Code of Conduct
+# <img src="docs/icons/document.png" width="22" height="22" alt=""> Contributor Covenant Code of Conduct
 
 ## <sub><img src="docs/icons/heart.png" width="22" height="22" alt="" align="top"></sub> Our Pledge
 

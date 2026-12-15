@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/download.png" width="22" height="22" alt="" align="top"></sub> Verifying a download
+# <img src="docs/icons/download.png" width="22" height="22" alt=""> Verifying a download
 
 The release zip is not code signed, so Windows cannot tell you where it came
 from. You can still check that the file you downloaded is the file that was

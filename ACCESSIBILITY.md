@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/access.png" width="22" height="22" alt="" align="top"></sub> Accessibility statement
+# <img src="docs/icons/access.png" width="22" height="22" alt=""> Accessibility statement
 
 Erogz Debloater is a tool for cleaning up Windows 11. It should be usable by
 people who navigate with a keyboard, a screen reader, a magnifier or a high

@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/heart.png" width="22" height="22" alt="" align="top"></sub> Contributing to Erogz Debloater
+# <img src="docs/icons/heart.png" width="22" height="22" alt=""> Contributing to Erogz Debloater
 
 Thanks for taking the time to improve the tool. This project changes a real
 Windows machine, so the safety rules below matter more than speed.

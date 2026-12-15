@@ -1,4 +1,4 @@
-# <sub><img src="docs/icons/shield.png" width="22" height="22" alt="" align="top"></sub> Security policy
+# <img src="docs/icons/shield.png" width="22" height="22" alt=""> Security policy
 
 ## <sub><img src="docs/icons/refresh.png" width="22" height="22" alt="" align="top"></sub> Supported versions
 
