@@ -298,7 +298,7 @@ const TEXT = {
     "Una carpeta, un exe. El primer inicio pide derechos de administrador y ofrece un punto de restauración antes de cambiar nada.",
     "Ein Ordner, eine Exe. Der erste Start fordert Administratorrechte an und bietet einen Wiederherstellungspunkt, bevor etwas geändert wird."
   ],
-  "Download 1.5.0 for Windows": ["Windows için 1.5.0 indir", "Télécharger 1.5.0 pour Windows", "Descargar 1.5.0 para Windows", "1.5.0 für Windows herunterladen"],
+  "Download 1.6.0 for Windows": ["Windows için 1.6.0 indir", "Télécharger 1.6.0 pour Windows", "Descargar 1.6.0 para Windows", "1.6.0 für Windows herunterladen"],
   "Portable zip, 145 MB. The binary is unsigned, so SmartScreen may ask once.": [
     "Taşınabilir zip, 145 MB. İkili imzasız, SmartScreen bir kez sorabilir.",
     "Zip portable, 145 Mo. Le binaire n'est pas signé, SmartScreen peut demander une fois.",
