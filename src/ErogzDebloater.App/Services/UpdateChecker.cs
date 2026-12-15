@@ -1,4 +1,6 @@
 using System.Net.Http;
+using System.Runtime.InteropServices;
+using System.Text;
 using System.Text.Json;
 
 namespace ErogzDebloater.App.Services;
@@ -10,6 +12,16 @@ public static class UpdateChecker
 {
     private const string LatestRelease = "https://api.github.com/repos/Erogz/Erogz-Debloater/releases/latest";
 
+    [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+    private static extern int GetCurrentPackageFullName(ref uint packageFullNameLength, StringBuilder? packageFullName);
+
+    /// <summary>Store builds update through the Store, so the GitHub check is skipped.</summary>
+    private static bool IsPackaged()
+    {
+        uint length = 0;
+        return GetCurrentPackageFullName(ref length, null) == 122;
+    }
+
     /// <summary>The public site, opened in the language the app is using.</summary>
     public const string SiteUrl = "https://erogz.github.io/Erogz-Debloater/";
 
@@ -18,6 +30,11 @@ public static class UpdateChecker
 
     public static async Task<UpdateInfo?> CheckAsync(CancellationToken ct = default)
     {
+        if (IsPackaged())
+        {
+            return null;
+        }
+
         var settings = AppSettings.Current;
         var current = typeof(UpdateChecker).Assembly.GetName().Version ?? new Version(1, 0, 0);
 

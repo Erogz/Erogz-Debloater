@@ -22,6 +22,44 @@ public partial class App : Application
         UnhandledException += OnUnhandledException;
     }
 
+    /// <summary>Lets the elevated relaunch take the single-instance mutex before this copy exits.</summary>
+    internal static void ReleaseSingleInstance()
+    {
+        if (_singleInstance is null)
+        {
+            return;
+        }
+
+        try
+        {
+            _singleInstance.ReleaseMutex();
+        }
+        catch
+        {
+            // Not owned on this thread; dispose still releases the handle.
+        }
+
+        _singleInstance.Dispose();
+        _singleInstance = null;
+    }
+
+    /// <summary>Re-takes the mutex when the elevation request was declined or failed.</summary>
+    internal static void AcquireSingleInstance()
+    {
+        if (_singleInstance is not null)
+        {
+            return;
+        }
+
+        _singleInstance = new Mutex(initiallyOwned: true, @"Local\ErogzDebloater.SingleInstance", out var createdNew);
+        if (!createdNew)
+        {
+            _singleInstance.Dispose();
+            _singleInstance = null;
+            Environment.Exit(0);
+        }
+    }
+
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         _window = new MainWindow();

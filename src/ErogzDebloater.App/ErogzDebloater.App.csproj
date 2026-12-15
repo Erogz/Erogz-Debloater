@@ -20,6 +20,11 @@
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
 
+  <!-- Packaged MSIX build: the Store launch is mediumIL (asInvoker). -->
+  <PropertyGroup Condition="'$(WindowsPackageType)' == 'MSIX'">
+    <ApplicationManifest>..\..\msix\app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
@@ -36,6 +41,12 @@
     <Content Include="Assets\logo.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="Assets\Apps\*.png" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\docs\research.json" Link="research.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(EnableMsixTooling)' == 'true'">
+    <AppxManifest Include="$(AppxManifestFile)" Condition="'$(AppxManifestFile)' != ''" />
+    <AppxManifest Include="..\..\msix\Package.appxmanifest" Condition="'$(AppxManifestFile)' == ''" />
+    <Content Include="..\..\msix\Assets\*.png" Link="Assets\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <!-- WinUI 3 unpackaged: dotnet publish drops the app resource index, XAML then fails to load. -->

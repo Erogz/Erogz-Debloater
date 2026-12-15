@@ -532,23 +532,28 @@ public sealed partial class MainWindow : Window
 
     private void OnElevateClick(object sender, RoutedEventArgs e)
     {
+        var processPath = Environment.ProcessPath;
+        if (string.IsNullOrEmpty(processPath))
+        {
+            return;
+        }
+
+        // Release the single-instance mutex first so the elevated copy can acquire it
+        // while this window is still tearing down.
+        App.ReleaseSingleInstance();
         try
         {
-            var processPath = Environment.ProcessPath;
-            if (string.IsNullOrEmpty(processPath))
-            {
-                return;
-            }
-
             Process.Start(new ProcessStartInfo(processPath) { UseShellExecute = true, Verb = "runas" });
             Application.Current.Exit();
         }
         catch (Win32Exception)
         {
             // User declined the elevation request.
+            App.AcquireSingleInstance();
         }
         catch (Exception ex)
         {
+            App.AcquireSingleInstance();
             _ = ShowDialogAsync(L["admin.title"], ex.Message);
         }
     }

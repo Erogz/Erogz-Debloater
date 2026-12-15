@@ -8,6 +8,10 @@ docs/RESEARCH.md
 docs/MEASUREMENTS.md
 docs/VM-MATRIX.md
 docs/measurements/
+docs/store-listing.md
+
+# Raw window captures behind the store screenshots (intermediate, not committed)
+docs/assets/store-screenshots/raw/
 
 # --- .NET / Visual Studio build output ---
 [Bb]in/
