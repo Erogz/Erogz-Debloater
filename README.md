@@ -18,9 +18,9 @@
 
 ---
 
-🌐 **Site:** https://erogz.github.io/Erogz-Debloater/
+<img src="docs/icons/site.png" width="20" height="20" alt=""> **Site:** https://erogz.github.io/Erogz-Debloater/
 
-## 🛡️ Scanned and clean
+## <img src="docs/icons/shield.png" width="22" height="22" alt=""> Scanned and clean
 
 <p align="center"><img src="docs/virustotal.png" alt="VirusTotal: no detections reported for the 1.5.0 release" width="100%"></p>
 
@@ -33,17 +33,17 @@ The report is a URL scan of the release asset. The binary is unsigned, so
 SmartScreen may still show a warning. Check the SHA-256 from the release page if
 you want to compare the file you downloaded.
 
-## ✨ What it does
+## <img src="docs/icons/sparkles.png" width="22" height="22" alt=""> What it does
 
 | | |
 |---|---|
-| 👀 **Plan first** | Every action shows its current value and its target (`TaskbarAl: 1 → 0`) before anything is touched. |
-| 💾 **Back up** | A restore point is requested, and the registry keys you are about to change are exported. |
-| 📓 **Journal** | Each change writes a line with its before/after state. A crash still leaves usable undo data. |
-| ↩️ **Undo** | One click replays the journal in reverse. Removed apps are re-registered from their original folder. |
-| 🔒 **No silent security changes** | UAC, SmartScreen, and the update-disable profile live in Advanced, warn explicitly, and are never preselected. |
-| 🔄 **Update profiles** | Balanced, Windows default, or disabled. Only one can be active, and each one has a revert path. |
-| 🎛️ **Intent filters** | Essentials, Preferences, and Advanced turn the catalog into a short list. |
+| <img src="docs/icons/eye.png" width="18" height="18" alt=""> **Plan first** | Every action shows its current value and its target (`TaskbarAl: 1 → 0`) before anything is touched. |
+| <img src="docs/icons/floppy.png" width="18" height="18" alt=""> **Back up** | A restore point is requested, and the registry keys you are about to change are exported. |
+| <img src="docs/icons/journal.png" width="18" height="18" alt=""> **Journal** | Each change writes a line with its before/after state. A crash still leaves usable undo data. |
+| <img src="docs/icons/undo.png" width="18" height="18" alt=""> **Undo** | One click replays the journal in reverse. Removed apps are re-registered from their original folder. |
+| <img src="docs/icons/lock.png" width="18" height="18" alt=""> **No silent security changes** | UAC, SmartScreen, and the update-disable profile live in Advanced, warn explicitly, and are never preselected. |
+| <img src="docs/icons/refresh.png" width="18" height="18" alt=""> **Update profiles** | Balanced, Windows default, or disabled. Only one can be active, and each one has a revert path. |
+| <img src="docs/icons/sliders.png" width="18" height="18" alt=""> **Intent filters** | Essentials, Preferences, and Advanced turn the catalog into a short list. |
 
 <p align="center">
   <img src="docs/screenshot.png" alt="Erogz Debloater: search, sections, recommended badges, risk labels" width="100%">
@@ -53,18 +53,18 @@ you want to compare the file you downloaded.
 
 <p align="center"><img src="docs/feature-plan.png" alt="Dry-run plan: current value to target" width="100%"></p>
 
-## 🗂️ Sections, not one long list
+## <img src="docs/icons/sections.png" width="22" height="22" alt=""> Sections, not one long list
 
-- ✅ **Changes to apply**: evidence-backed, safe by default.
-- 🎛️ **Personal choices**: taskbar alignment, hidden files, context menu. Marked *personal choice*, never recommended.
-- 🧪 **Experimental**: tweaks with no solid public measurement (menu delay, GPU scheduling). Hidden from the default flow.
-- 🟢 **Already applied**: detected at startup, not selectable.
+- <img src="docs/icons/check.png" width="18" height="18" alt=""> **Changes to apply**: evidence-backed, safe by default.
+- <img src="docs/icons/sliders.png" width="18" height="18" alt=""> **Personal choices**: taskbar alignment, hidden files, context menu. Marked *personal choice*, never recommended.
+- <img src="docs/icons/flask.png" width="18" height="18" alt=""> **Experimental**: tweaks with no solid public measurement (menu delay, GPU scheduling). Hidden from the default flow.
+- <img src="docs/icons/check.png" width="18" height="18" alt=""> **Already applied**: detected at startup, not selectable.
 
 Each card explains **why** in plain language, what it costs, and: if it is not recommended: **why it is not**.
 
 <p align="center"><img src="docs/feature-sections.png" alt="Sections: apply, personal choices, experimental" width="100%"></p>
 
-## 🔬 Research, not folklore
+## <img src="docs/icons/research.png" width="22" height="22" alt=""> Research, not folklore
 
 Every tweak carries an evidence level: **documented**, **mechanism**, **community** or **unverified**. A tweak only gets the green *Recommended* badge when the evidence supports it and the risk is low. Unproven "optimizations" (TCP tweaks, service stripping) are not in the catalog.
 
@@ -74,7 +74,7 @@ Preference is not evidence: moving the taskbar icons left does not make Windows 
 
 <p align="center"><img src="docs/feature-safety.png" alt="Restore point and registry backups" width="100%"></p>
 
-## 📦 The catalog
+## <img src="docs/icons/package.png" width="22" height="22" alt=""> The catalog
 
 Tweaks are data, not code: `tweaks/*.json`.
 
@@ -95,7 +95,7 @@ Tweaks are data, not code: `tweaks/*.json`.
 
 Action types: `registry`, `registry-delete`, `service`, `task`, `appx`, `command`. Commands are limited to whitelisted Windows tools (`reg.exe`, `sc.exe`, `schtasks.exe`, `powercfg.exe`, …). The catalog is validated on load; an invalid entry stops the app instead of half-applying.
 
-## 🌍 Languages
+## <img src="docs/icons/languages.png" width="22" height="22" alt=""> Languages
 
 <p>
   <kbd>English</kbd> <kbd>Türkçe</kbd> <kbd>Français</kbd> <kbd>Español</kbd> <kbd>Deutsch</kbd>
@@ -105,13 +105,13 @@ The first launch follows your Windows display language; unsupported languages fa
 
 <p align="center"><img src="docs/feature-languages.png" alt="Five languages" width="100%"></p>
 
-## ⚙️ Settings
+## <img src="docs/icons/gear.png" width="22" height="22" alt=""> Settings
 
 <p align="center">
   <img src="docs/screenshot-settings.png" alt="Settings: language, theme, restore point and registry backup defaults" width="100%">
 </p>
 
-## 🔨 Build
+## <img src="docs/icons/hammer.png" width="22" height="22" alt=""> Build
 
 ```pwsh
 dotnet build
@@ -130,7 +130,7 @@ The app requests administrator rights at launch: registry, services, scheduled t
 
 <p align="center"><img src="docs/feature-cli.png" alt="Command line interface" width="100%"></p>
 
-## ⌨️ CLI
+## <img src="docs/icons/terminal.png" width="22" height="22" alt=""> CLI
 
 ```pwsh
 erogz list
@@ -140,7 +140,7 @@ erogz apply --safe --yes          # elevated terminal
 erogz revert --latest
 ```
 
-## 📁 Repository
+## <img src="docs/icons/folder.png" width="22" height="22" alt=""> Repository
 
 ```
 src/ErogzDebloater.Core/        engine: model, detection, apply/revert, journal, backup
@@ -152,7 +152,7 @@ locales/                        en · tr · fr · es · de
 docs/                           banners and screenshots
 ```
 
-## 🎒 Portable release
+## <img src="docs/icons/download.png" width="22" height="22" alt=""> Portable release
 
 There is no installer. Download `ErogzDebloater-win-x64.zip`, unpack it
 anywhere, and run `ErogzDebloater.exe`. Nothing is written to Program Files, no
@@ -185,15 +185,15 @@ Every registry path, Appx package, service and scheduled task the app can touch
 is listed in [CATALOG.md](CATALOG.md). It is generated from the catalog, so the
 list cannot drift from what the app actually does.
 
-## 📄 License, security, privacy
+## <img src="docs/icons/document.png" width="22" height="22" alt=""> License, security, privacy
 
-- 📜 License: [MIT](LICENSE).
-- 🔐 Vulnerability reports: [SECURITY.md](SECURITY.md).
-- 🕵️ What is stored on your PC: [PRIVACY.md](PRIVACY.md).
-- 📄 Every path it writes: [CATALOG.md](CATALOG.md).
-- ✅ Verify a download: [VERIFYING.md](VERIFYING.md).
+- <img src="docs/icons/document.png" width="18" height="18" alt=""> License: [MIT](LICENSE).
+- <img src="docs/icons/key.png" width="18" height="18" alt=""> Vulnerability reports: [SECURITY.md](SECURITY.md).
+- <img src="docs/icons/privacy.png" width="18" height="18" alt=""> What is stored on your PC: [PRIVACY.md](PRIVACY.md).
+- <img src="docs/icons/document.png" width="18" height="18" alt=""> Every path it writes: [CATALOG.md](CATALOG.md).
+- <img src="docs/icons/check.png" width="18" height="18" alt=""> Verify a download: [VERIFYING.md](VERIFYING.md).
 
-## 🤝 Contributing
+## <img src="docs/icons/heart.png" width="22" height="22" alt=""> Contributing
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start. It covers the build, the catalog rules, the research entry and the revert requirement.
 
