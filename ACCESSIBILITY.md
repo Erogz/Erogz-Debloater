@@ -1,4 +1,4 @@
-# <img src="docs/icons/access.png" width="22" height="22" alt=""> Accessibility statement
+# <img src="docs/icons/access.svg" width="22" height="22" alt=""> Accessibility statement
 
 Erogz Debloater is a tool for cleaning up Windows 11. It should be usable by
 people who navigate with a keyboard, a screen reader, a magnifier or a high
@@ -7,7 +7,7 @@ and how to report a barrier.
 
 Last reviewed: 2026-12-09.
 
-## <sub><img src="docs/icons/heart.png" width="22" height="22" alt="" align="top"></sub> Commitment
+## <sub><img src="docs/icons/heart.svg" width="22" height="22" alt="" align="top"></sub> Commitment
 
 - Every action is reachable with the keyboard. No task requires a mouse.
 - Controls expose names to screen readers, and status changes are written as
@@ -18,7 +18,7 @@ Last reviewed: 2026-12-09.
 - The site and the app are available in English, Turkish, French, Spanish and
   German.
 
-## <sub><img src="docs/icons/monitor.png" width="22" height="22" alt="" align="top"></sub> Supported environments
+## <sub><img src="docs/icons/monitor.svg" width="22" height="22" alt="" align="top"></sub> Supported environments
 
 | Area | Supported |
 |---|---|
@@ -30,7 +30,7 @@ Last reviewed: 2026-12-09.
 | Magnifier | Supported through Windows Magnifier; no custom magnifier mode |
 | Languages | English, Turkish, French, Spanish, German |
 
-## <sub><img src="docs/icons/check.png" width="22" height="22" alt="" align="top"></sub> What is in place
+## <sub><img src="docs/icons/check.svg" width="22" height="22" alt="" align="top"></sub> What is in place
 
 - Buttons, checkboxes, combo boxes and the search field have accessible names.
 - The tweak list is a list of buttons, so a screen reader can move card by card
@@ -44,7 +44,7 @@ Last reviewed: 2026-12-09.
 - The SHA-256 value has a Copy button, so the string does not have to be read
   character by character.
 
-## <sub><img src="docs/icons/alert.png" width="22" height="22" alt="" align="top"></sub> Known limitations
+## <sub><img src="docs/icons/alert.svg" width="22" height="22" alt="" align="top"></sub> Known limitations
 
 - The app requires administrator rights. The Windows elevation dialog is part
   of Windows, not part of this app, and its behaviour depends on the system
@@ -67,7 +67,7 @@ Last reviewed: 2026-12-09.
 - The app cannot be used without elevation, so a standard user account cannot
   complete a run.
 
-## <sub><img src="docs/icons/flag.png" width="22" height="22" alt="" align="top"></sub> Reporting a barrier
+## <sub><img src="docs/icons/flag.svg" width="22" height="22" alt="" align="top"></sub> Reporting a barrier
 
 Open an accessibility issue:
 
@@ -88,7 +88,7 @@ user name. A cropped screenshot of the control is enough.
 
 Security problems do not belong in this form. Use [SECURITY.md](SECURITY.md).
 
-## <sub><img src="docs/icons/research.png" width="22" height="22" alt="" align="top"></sub> How accessibility is checked
+## <sub><img src="docs/icons/research.svg" width="22" height="22" alt="" align="top"></sub> How accessibility is checked
 
 - Keyboard-only pass through the main flow: list, filter, select, plan, apply,
   settings, update notice.
@@ -98,14 +98,14 @@ Security problems do not belong in this form. Use [SECURITY.md](SECURITY.md).
 - A full screen reader pass with Narrator is planned. Reports from Narrator,
   NVDA and JAWS users are welcome and take priority while that pass is pending.
 
-## <sub><img src="docs/icons/document.png" width="22" height="22" alt="" align="top"></sub> Standards
+## <sub><img src="docs/icons/document.svg" width="22" height="22" alt="" align="top"></sub> Standards
 
 The app aims to meet WCAG 2.2 level AA where the criteria apply to a Windows
 desktop application, together with the Microsoft Windows accessibility
 guidelines and Fluent 2 interaction patterns. This is a target, not a
 certification. Gaps are listed above and fixed in order of impact.
 
-## <sub><img src="docs/icons/clock.png" width="22" height="22" alt="" align="top"></sub> Response
+## <sub><img src="docs/icons/clock.svg" width="22" height="22" alt="" align="top"></sub> Response
 
 Barriers are reviewed as time allows. There is no service level agreement. A
 report that blocks a task is handled before a cosmetic one.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="lock">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.art{transform-box:fill-box;transform-origin:center;animation:breathe 4.4s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.045);opacity:0.94;}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#e8955d" stroke-width="1.2" opacity="0"/>
+<g class="art"><rect x="13.00" y="23.00" width="22.00" height="15.00" rx="5.00" fill="none" stroke="#e8955d" stroke-width="3.25"/><path d="M 17.50 21.00 L 17.54 20.32 L 17.64 19.65 L 17.82 18.99 L 18.06 18.36 L 18.37 17.75 L 18.74 17.18 L 19.17 16.65 L 19.65 16.17 L 20.18 15.74 L 20.75 15.37 L 21.36 15.06 L 21.99 14.82 L 22.65 14.64 L 23.32 14.54 L 24.00 14.50 L 24.68 14.54 L 25.35 14.64 L 26.01 14.82 L 26.64 15.06 L 27.25 15.37 L 27.82 15.74 L 28.35 16.17 L 28.83 16.65 L 29.26 17.18 L 29.63 17.75 L 29.94 18.36 L 30.18 18.99 L 30.36 19.65 L 30.46 20.32 L 30.50 21.00" fill="none" stroke="#e8955d" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 17.50 21.00 L 17.50 24.00" fill="none" stroke="#e8955d" stroke-width="3.20" stroke-linecap="butt" stroke-linejoin="round"/><path d="M 30.50 21.00 L 30.50 24.00" fill="none" stroke="#e8955d" stroke-width="3.20" stroke-linecap="butt" stroke-linejoin="round"/><ellipse cx="24.00" cy="29.00" rx="2.50" ry="2.50" fill="#e8955d"/><path d="M 24.00 30.00 L 24.00 33.50" fill="none" stroke="#e8955d" stroke-width="2.60" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

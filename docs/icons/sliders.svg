@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="sliders">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.k1{transform-box:fill-box;transform-origin:center;animation:knob-a 3.2s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.k2{transform-box:fill-box;transform-origin:center;animation:knob-b 3.6s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.k3{transform-box:fill-box;transform-origin:center;animation:knob-c 4s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes knob-a{0%,100%{transform:translateX(-1.6px);}50%{transform:translateX(1.6px);}}
+@keyframes knob-b{0%,100%{transform:translateX(1.6px);}50%{transform:translateX(-1.6px);}}
+@keyframes knob-c{0%,100%{transform:translateX(-1.2px);}50%{transform:translateX(1.2px);}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#4cc2ff" stroke-width="1.2" opacity="0"/>
+<g class="art"><path d="M 11.00 16.00 L 37.00 16.00" fill="none" stroke="#eef2f8" stroke-width="2.80" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.00 24.00 L 37.00 24.00" fill="none" stroke="#eef2f8" stroke-width="2.80" stroke-linecap="round" stroke-linejoin="round"/><path d="M 11.00 32.00 L 37.00 32.00" fill="none" stroke="#eef2f8" stroke-width="2.80" stroke-linecap="round" stroke-linejoin="round"/><g class="knob k1"><ellipse cx="19.00" cy="16.00" rx="3.60" ry="3.60" fill="#4cc2ff"/></g><g class="knob k2"><ellipse cx="30.00" cy="24.00" rx="3.60" ry="3.60" fill="#4cc2ff"/></g><g class="knob k3"><ellipse cx="22.00" cy="32.00" rx="3.60" ry="3.60" fill="#4cc2ff"/></g></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

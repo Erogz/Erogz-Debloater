@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="gear">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.art{transform-box:fill-box;transform-origin:center;animation:spin 10s linear 0s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#4cc2ff" stroke-width="1.2" opacity="0"/>
+<g class="art"><polygon points="34.40,24.00 37.52,25.49 37.06,27.79 33.61,27.98 31.35,31.35 32.50,34.61 30.55,35.92 27.98,33.61 24.00,34.40 22.51,37.52 20.21,37.06 20.02,33.61 16.65,31.35 13.39,32.50 12.08,30.55 14.39,27.98 13.60,24.00 10.48,22.51 10.94,20.21 14.39,20.02 16.65,16.65 15.50,13.39 17.45,12.08 20.02,14.39 24.00,13.60 25.49,10.48 27.79,10.94 27.98,14.39 31.35,16.65 34.61,15.50 35.92,17.45 33.61,20.02" fill="#4cc2ff"/><ellipse cx="24.00" cy="24.00" rx="4.40" ry="4.40" fill="#1a2130"/></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

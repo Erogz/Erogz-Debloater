@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="gamepad">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.art{transform-box:fill-box;transform-origin:center;animation:rock 3.2s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.btn1{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.btn2{transform-box:fill-box;transform-origin:center;animation:pulse 2.4s cubic-bezier(0.37, 0, 0.63, 1) 0.25s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes rock{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.07);opacity:0.95;}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#4cc2ff" stroke-width="1.2" opacity="0"/>
+<g class="art"><rect x="8.00" y="15.00" width="32.00" height="19.00" rx="8.00" fill="none" stroke="#eef2f8" stroke-width="3.00"/><path d="M 15.00 24.50 L 23.00 24.50" fill="none" stroke="#4cc2ff" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"/><path d="M 19.00 20.50 L 19.00 28.50" fill="none" stroke="#4cc2ff" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"/><g class="btn1"><ellipse cx="29.00" cy="22.00" rx="2.20" ry="2.20" fill="#4cc2ff"/></g><g class="btn2"><ellipse cx="34.00" cy="27.50" rx="2.20" ry="2.20" fill="#4cc2ff"/></g></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

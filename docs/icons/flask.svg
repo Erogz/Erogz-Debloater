@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="flask">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.art{transform-box:fill-box;transform-origin:center;animation:rock 3.6s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.b1{transform-box:fill-box;transform-origin:center;animation:bubble 2.6s linear 0s infinite;}
+.b2{transform-box:fill-box;transform-origin:center;animation:bubble 3s linear 0.8s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes rock{0%,100%{transform:rotate(-4deg);}50%{transform:rotate(4deg);}}
+@keyframes bubble{0%{transform:translateY(0);opacity:0;}20%{opacity:0.75;}80%{opacity:0.55;}100%{transform:translateY(-7px);opacity:0;}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#e8955d" stroke-width="1.2" opacity="0"/>
+<g class="art"><path d="M 18.00 10.00 L 30.00 10.00" fill="none" stroke="#e8955d" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 21.00 10.00 L 21.00 18.00 L 12.00 34.00 L 15.00 37.00 L 33.00 37.00 L 36.00 34.00 L 27.00 18.00 L 27.00 10.00" fill="none" stroke="#e8955d" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"/><polygon points="17.00,27.00 31.00,27.00 34.00,34.00 14.00,34.00" fill="#e8955d"/><ellipse cx="24.00" cy="31.50" rx="1.60" ry="1.60" fill="#eef2f8"/><circle class="bubble b1" cx="21" cy="30" r="1.2" fill="#eef2f8" opacity="0"/><circle class="bubble b2" cx="26" cy="31" r="1" fill="#eef2f8" opacity="0"/></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

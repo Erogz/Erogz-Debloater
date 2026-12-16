@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="site">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.art{transform-box:fill-box;transform-origin:center;animation:launch 3.6s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes launch{0%,100%{transform:translate(0,0);}50%{transform:translate(1.1px,-1.1px);}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#4cc2ff" stroke-width="1.2" opacity="0"/>
+<g class="art"><rect x="11.00" y="13.00" width="26.00" height="24.00" rx="4.00" fill="none" stroke="#eef2f8" stroke-width="3.00"/><path d="M 21.00 27.00 L 34.00 14.00" fill="none" stroke="#4cc2ff" stroke-width="3.40" stroke-linecap="round" stroke-linejoin="round"/><path d="M 26.00 14.00 L 34.00 14.00 L 34.00 22.00" fill="none" stroke="#4cc2ff" stroke-width="3.40" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500" role="img" aria-label="Erogz Debloater: Windows 11, cleaned up.">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.glow{animation:glow-drift 13s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite alternate;}
+.rise-1{animation:rise 720ms cubic-bezier(0.23, 1, 0.32, 1) 0ms both;}
+.rise-2{animation:rise 720ms cubic-bezier(0.23, 1, 0.32, 1) 70ms both;}
+.rise-3{animation:rise 720ms cubic-bezier(0.23, 1, 0.32, 1) 140ms both;}
+.logo-open{transform-box:fill-box;transform-origin:center;animation:logo-open 720ms cubic-bezier(0.23, 1, 0.32, 1) 0ms both;}
+.tile-loop{transform-box:fill-box;transform-origin:center;animation:tile-breathe 6.4s cubic-bezier(0.37, 0, 0.63, 1) 720ms infinite;}
+.tile-halo{transform-box:fill-box;transform-origin:center;animation:tile-halo 6.4s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.mote,.dust,.spark,.orbit,.sweep-band{transform-box:fill-box;transform-origin:center;}
+.sweep-band{animation:sweep-pass 7s linear 480ms infinite;}
+.o1{animation:orbit-twinkle 7.40s cubic-bezier(0.37, 0, 0.63, 1) 0.00s infinite;}
+.o2{animation:orbit-twinkle 8.20s cubic-bezier(0.37, 0, 0.63, 1) 0.45s infinite;}
+.o3{animation:orbit-twinkle 9.00s cubic-bezier(0.37, 0, 0.63, 1) 0.90s infinite;}
+.o4{animation:orbit-twinkle 9.80s cubic-bezier(0.37, 0, 0.63, 1) 1.35s infinite;}
+.o5{animation:orbit-twinkle 7.40s cubic-bezier(0.37, 0, 0.63, 1) 1.80s infinite;}
+.o6{animation:orbit-twinkle 8.20s cubic-bezier(0.37, 0, 0.63, 1) 2.25s infinite;}
+.o7{animation:orbit-twinkle 9.00s cubic-bezier(0.37, 0, 0.63, 1) 2.70s infinite;}
+.orbit-0{animation:orbit 26.0s linear 0s infinite;}
+.o8{animation:orbit-twinkle 8.20s cubic-bezier(0.37, 0, 0.63, 1) 0.70s infinite;}
+.o9{animation:orbit-twinkle 9.00s cubic-bezier(0.37, 0, 0.63, 1) 1.15s infinite;}
+.o10{animation:orbit-twinkle 9.80s cubic-bezier(0.37, 0, 0.63, 1) 1.60s infinite;}
+.o11{animation:orbit-twinkle 10.60s cubic-bezier(0.37, 0, 0.63, 1) 2.05s infinite;}
+.o12{animation:orbit-twinkle 8.20s cubic-bezier(0.37, 0, 0.63, 1) 2.50s infinite;}
+.o13{animation:orbit-twinkle 9.00s cubic-bezier(0.37, 0, 0.63, 1) 2.95s infinite;}
+.orbit-1{animation:orbit 42.0s linear 0s infinite reverse;}
+.p1{animation:mote-a 10.09s cubic-bezier(0.37, 0, 0.63, 1) 2.76s infinite;}
+.p2{animation:mote-b 12.37s cubic-bezier(0.37, 0, 0.63, 1) 5.10s infinite;}
+.p3{animation:mote-c 12.49s cubic-bezier(0.37, 0, 0.63, 1) 5.20s infinite;}
+.p4{animation:mote-d 9.14s cubic-bezier(0.37, 0, 0.63, 1) 2.44s infinite;}
+.p5{animation:mote-a 11.88s cubic-bezier(0.37, 0, 0.63, 1) 4.59s infinite;}
+.p6{animation:mote-b 11.82s cubic-bezier(0.37, 0, 0.63, 1) 5.12s infinite;}
+.p7{animation:mote-c 10.55s cubic-bezier(0.37, 0, 0.63, 1) 0.67s infinite;}
+.p8{animation:mote-d 10.82s cubic-bezier(0.37, 0, 0.63, 1) 0.92s infinite;}
+.p9{animation:mote-a 11.81s cubic-bezier(0.37, 0, 0.63, 1) 1.89s infinite;}
+.p10{animation:mote-b 11.52s cubic-bezier(0.37, 0, 0.63, 1) 1.61s infinite;}
+.p11{animation:mote-c 13.44s cubic-bezier(0.37, 0, 0.63, 1) 3.53s infinite;}
+.p12{animation:mote-d 9.60s cubic-bezier(0.37, 0, 0.63, 1) 4.90s infinite;}
+.p13{animation:mote-a 11.71s cubic-bezier(0.37, 0, 0.63, 1) 3.83s infinite;}
+.p14{animation:mote-b 12.51s cubic-bezier(0.37, 0, 0.63, 1) 0.60s infinite;}
+.p15{animation:mote-c 10.17s cubic-bezier(0.37, 0, 0.63, 1) 1.10s infinite;}
+.p16{animation:mote-d 13.07s cubic-bezier(0.37, 0, 0.63, 1) 5.80s infinite;}
+.p17{animation:mote-a 13.15s cubic-bezier(0.37, 0, 0.63, 1) 0.05s infinite;}
+.p18{animation:mote-b 12.13s cubic-bezier(0.37, 0, 0.63, 1) 4.82s infinite;}
+.p19{animation:mote-a 9.42s cubic-bezier(0.37, 0, 0.63, 1) 2.71s infinite;}
+.p20{animation:mote-b 14.29s cubic-bezier(0.37, 0, 0.63, 1) 1.22s infinite;}
+.p21{animation:mote-c 9.05s cubic-bezier(0.37, 0, 0.63, 1) 2.35s infinite;}
+.p22{animation:mote-d 14.03s cubic-bezier(0.37, 0, 0.63, 1) 0.93s infinite;}
+.p23{animation:mote-a 10.88s cubic-bezier(0.37, 0, 0.63, 1) 0.97s infinite;}
+.p24{animation:mote-b 12.00s cubic-bezier(0.37, 0, 0.63, 1) 2.10s infinite;}
+.p25{animation:mote-c 9.82s cubic-bezier(0.37, 0, 0.63, 1) 5.74s infinite;}
+.p26{animation:mote-d 11.75s cubic-bezier(0.37, 0, 0.63, 1) 3.03s infinite;}
+.p27{animation:mote-a 12.93s cubic-bezier(0.37, 0, 0.63, 1) 3.59s infinite;}
+.p28{animation:mote-b 9.68s cubic-bezier(0.37, 0, 0.63, 1) 5.56s infinite;}
+.p29{animation:mote-c 11.23s cubic-bezier(0.37, 0, 0.63, 1) 0.73s infinite;}
+.p30{animation:mote-d 11.96s cubic-bezier(0.37, 0, 0.63, 1) 4.67s infinite;}
+.p31{animation:mote-a 13.93s cubic-bezier(0.37, 0, 0.63, 1) 0.84s infinite;}
+.p32{animation:mote-b 10.21s cubic-bezier(0.37, 0, 0.63, 1) 2.93s infinite;}
+.p33{animation:mote-c 10.42s cubic-bezier(0.37, 0, 0.63, 1) 3.14s infinite;}
+.p34{animation:mote-d 9.37s cubic-bezier(0.37, 0, 0.63, 1) 2.67s infinite;}
+.p35{animation:mote-a 9.58s cubic-bezier(0.37, 0, 0.63, 1) 2.28s infinite;}
+.p36{animation:mote-b 8.93s cubic-bezier(0.37, 0, 0.63, 1) 4.25s infinite;}
+.p37{animation:mote-b 10.40s cubic-bezier(0.37, 0, 0.63, 1) 1.20s infinite;}
+.p38{animation:mote-c 11.50s cubic-bezier(0.37, 0, 0.63, 1) 2.60s infinite;}
+.p39{animation:mote-d 12.60s cubic-bezier(0.37, 0, 0.63, 1) 4.00s infinite;}
+.p40{animation:mote-c 9.40s cubic-bezier(0.37, 0, 0.63, 1) 2.10s infinite;}
+.p41{animation:mote-d 10.60s cubic-bezier(0.37, 0, 0.63, 1) 3.90s infinite;}
+.p42{animation:dust-a 16.37s cubic-bezier(0.37, 0, 0.63, 1) 5.24s infinite;}
+.p43{animation:dust-b 20.62s cubic-bezier(0.37, 0, 0.63, 1) 4.02s infinite;}
+.p44{animation:dust-a 18.22s cubic-bezier(0.37, 0, 0.63, 1) 6.55s infinite;}
+.p45{animation:dust-b 18.90s cubic-bezier(0.37, 0, 0.63, 1) 6.00s infinite;}
+.p46{animation:dust-a 15.67s cubic-bezier(0.37, 0, 0.63, 1) 4.75s infinite;}
+.p47{animation:dust-b 17.45s cubic-bezier(0.37, 0, 0.63, 1) 0.94s infinite;}
+.p48{animation:dust-a 20.56s cubic-bezier(0.37, 0, 0.63, 1) 2.74s infinite;}
+.p49{animation:dust-b 16.32s cubic-bezier(0.37, 0, 0.63, 1) 3.43s infinite;}
+.p50{animation:dust-a 14.79s cubic-bezier(0.37, 0, 0.63, 1) 3.60s infinite;}
+.p51{animation:dust-b 19.39s cubic-bezier(0.37, 0, 0.63, 1) 3.00s infinite;}
+.p52{animation:dust-a 20.12s cubic-bezier(0.37, 0, 0.63, 1) 0.33s infinite;}
+.p53{animation:dust-b 15.00s cubic-bezier(0.37, 0, 0.63, 1) 4.41s infinite;}
+.p54{animation:dust-a 18.09s cubic-bezier(0.37, 0, 0.63, 1) 0.43s infinite;}
+.p55{animation:dust-b 18.24s cubic-bezier(0.37, 0, 0.63, 1) 4.61s infinite;}
+.p56{animation:dust-a 16.30s cubic-bezier(0.37, 0, 0.63, 1) 0.23s infinite;}
+.p57{animation:dust-b 19.89s cubic-bezier(0.37, 0, 0.63, 1) 1.67s infinite;}
+.p58{animation:dust-a 20.80s cubic-bezier(0.37, 0, 0.63, 1) 4.13s infinite;}
+.p59{animation:dust-b 20.27s cubic-bezier(0.37, 0, 0.63, 1) 3.58s infinite;}
+.p60{animation:dust-a 18.36s cubic-bezier(0.37, 0, 0.63, 1) 4.48s infinite;}
+.p61{animation:dust-b 20.44s cubic-bezier(0.37, 0, 0.63, 1) 3.16s infinite;}
+.p62{animation:bokeh 17.50s cubic-bezier(0.37, 0, 0.63, 1) 0.30s infinite;}
+.p63{animation:bokeh 19.50s cubic-bezier(0.37, 0, 0.63, 1) 3.10s infinite;}
+.p64{animation:bokeh 21.00s cubic-bezier(0.37, 0, 0.63, 1) 5.20s infinite;}
+.p65{animation:bokeh 18.20s cubic-bezier(0.37, 0, 0.63, 1) 1.40s infinite;}
+.p66{animation:bokeh 20.60s cubic-bezier(0.37, 0, 0.63, 1) 4.20s infinite;}
+.p67{animation:bokeh 16.80s cubic-bezier(0.37, 0, 0.63, 1) 6.10s infinite;}
+.p68{animation:bokeh 22.00s cubic-bezier(0.37, 0, 0.63, 1) 2.20s infinite;}
+.p69{animation:bokeh 19.00s cubic-bezier(0.37, 0, 0.63, 1) 7.00s infinite;}
+.p70{animation:glow 9.40s cubic-bezier(0.37, 0, 0.63, 1) 0.00s infinite;}
+.p71{animation:glow 9.95s cubic-bezier(0.37, 0, 0.63, 1) 0.80s infinite;}
+.p72{animation:glow 10.50s cubic-bezier(0.37, 0, 0.63, 1) 1.60s infinite;}
+.p73{animation:glow 11.05s cubic-bezier(0.37, 0, 0.63, 1) 2.40s infinite;}
+.p74{animation:glow 11.60s cubic-bezier(0.37, 0, 0.63, 1) 3.20s infinite;}
+.p75{animation:glow 12.15s cubic-bezier(0.37, 0, 0.63, 1) 4.00s infinite;}
+.p76{animation:glow 12.70s cubic-bezier(0.37, 0, 0.63, 1) 4.80s infinite;}
+.p77{animation:sparkle 6.80s cubic-bezier(0.37, 0, 0.63, 1) 0.30s infinite;}
+.p78{animation:sparkle 7.60s cubic-bezier(0.37, 0, 0.63, 1) 1.90s infinite;}
+.p79{animation:sparkle 8.20s cubic-bezier(0.37, 0, 0.63, 1) 3.40s infinite;}
+.p80{animation:sparkle 9.10s cubic-bezier(0.37, 0, 0.63, 1) 5.10s infinite;}
+.p81{animation:sparkle 7.00s cubic-bezier(0.37, 0, 0.63, 1) 2.60s infinite;}
+.p82{animation:sparkle 8.40s cubic-bezier(0.37, 0, 0.63, 1) 0.80s infinite;}
+.p83{animation:sparkle 9.40s cubic-bezier(0.37, 0, 0.63, 1) 4.40s infinite;}
+.p84{animation:sparkle 7.80s cubic-bezier(0.37, 0, 0.63, 1) 3.00s infinite;}
+.p85{animation:sparkle 10.20s cubic-bezier(0.37, 0, 0.63, 1) 5.80s infinite;}
+.p86{animation:sparkle 8.80s cubic-bezier(0.37, 0, 0.63, 1) 4.80s infinite;}
+@keyframes bokeh{0%{transform:translate(0,10px);opacity:0;}25%{opacity:0.56;}75%{opacity:0.5;}100%{transform:translate(10px,-16px);opacity:0;}}
+@keyframes dust-a{0%{transform:translate(-6px,4px);opacity:0;}25%{opacity:0.42;}75%{opacity:0.34;}100%{transform:translate(8px,-8px);opacity:0;}}
+@keyframes dust-b{0%{transform:translate(5px,-4px);opacity:0;}30%{opacity:0.36;}70%{opacity:0.3;}100%{transform:translate(-7px,7px);opacity:0;}}
+@keyframes glow{0%{transform:translate(0,8px);opacity:0;}20%{opacity:0.5;}60%{transform:translate(-4px,-14px);opacity:0.46;}100%{transform:translate(3px,-30px);opacity:0;}}
+@keyframes mote-a{0%{transform:translateY(10px);opacity:0;}20%{opacity:0.55;}55%{transform:translateY(-18px);opacity:0.55;}85%{opacity:0.3;}100%{transform:translateY(-36px);opacity:0;}}
+@keyframes mote-b{0%{transform:translateY(12px);opacity:0;}18%{opacity:0.5;}60%{transform:translateY(-24px);opacity:0.5;}86%{opacity:0.28;}100%{transform:translateY(-48px);opacity:0;}}
+@keyframes mote-c{0%{transform:translateY(8px);opacity:0;}22%{opacity:0.45;}58%{transform:translateY(-14px);opacity:0.45;}88%{opacity:0.25;}100%{transform:translateY(-30px);opacity:0;}}
+@keyframes mote-d{0%{transform:translate(0,10px);opacity:0;}16%{opacity:0.52;}55%{transform:translate(-6px,-20px);opacity:0.5;}85%{opacity:0.27;}100%{transform:translate(3px,-44px);opacity:0;}}
+@keyframes sparkle{0%,100%{transform:scale(0.55) rotate(0deg);opacity:0;}50%{transform:scale(1) rotate(24deg);opacity:0.75;}}
+@keyframes rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+@keyframes logo-open{0%{opacity:0;transform:scale(0.86);}55%{opacity:1;}100%{opacity:1;transform:scale(1);}}
+@keyframes glow-drift{from{transform:translate(-10px,5px);}to{transform:translate(12px,-7px);}}
+@keyframes tile-breathe{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.018);opacity:0.94;}}
+@keyframes tile-halo{0%,100%{opacity:0;transform:scale(0.9);}50%{opacity:0.5;transform:scale(1.08);}}
+@keyframes orbit{to{transform:rotate(360deg);}}
+@keyframes orbit-twinkle{0%{opacity:0;}18%{opacity:0.62;}48%{opacity:0.36;}80%{opacity:0.58;}100%{opacity:0;}}
+@keyframes sweep-pass{0%,70%{opacity:0;transform:translateX(-420px);}72%{opacity:0.1;}88%{opacity:0.1;transform:translateX(1900px);}90%,100%{opacity:0;transform:translateX(2100px);}}
+}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f19"/><stop offset="1" stop-color="#142033"/></linearGradient><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5b9bf8" stop-opacity="0.13"/><stop offset="0.45" stop-color="#5b9bf8" stop-opacity="0.06"/><stop offset="1" stop-color="#5b9bf8" stop-opacity="0"/></radialGradient><radialGradient id="logoGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5b9bf8" stop-opacity="0.34"/><stop offset="1" stop-color="#5b9bf8" stop-opacity="0"/></radialGradient><radialGradient id="bokeh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fb4ff" stop-opacity="0.5"/><stop offset="0.55" stop-color="#7fb4ff" stop-opacity="0.14"/><stop offset="1" stop-color="#7fb4ff" stop-opacity="0"/></radialGradient><radialGradient id="bokehGreen" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3fb97a" stop-opacity="0.38"/><stop offset="0.55" stop-color="#3fb97a" stop-opacity="0.1"/><stop offset="1" stop-color="#3fb97a" stop-opacity="0"/></radialGradient><radialGradient id="bokehOrange" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e86a33" stop-opacity="0.34"/><stop offset="0.55" stop-color="#e86a33" stop-opacity="0.09"/><stop offset="1" stop-color="#e86a33" stop-opacity="0"/></radialGradient><linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><linearGradient id="tileGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c121f"/><stop offset="1" stop-color="#152239"/></linearGradient><clipPath id="canvasClip"><rect x="0" y="0" width="1600" height="500" rx="0"/></clipPath></defs><rect width="1600" height="500" fill="url(#bg)"/>
+<g class="glow"><ellipse cx="800" cy="160" rx="640" ry="330" fill="url(#glow)"/></g>
+<g class="motes" aria-hidden="true"><circle class="mote p1" cx="369.3" cy="246.6" r="1.92" fill="#7fb4ff" opacity="0"/><circle class="mote p2" cx="411.9" cy="56.3" r="1.98" fill="#4cc2ff" opacity="0"/><circle class="mote p3" cx="351.6" cy="275.7" r="2.01" fill="#eef2f8" opacity="0"/><circle class="mote p4" cx="273.8" cy="229.5" r="2.30" fill="#9cc8ff" opacity="0"/><circle class="mote p5" cx="190.9" cy="52.2" r="1.54" fill="#7fb4ff" opacity="0"/><circle class="mote p6" cx="167.4" cy="132.1" r="1.53" fill="#4cc2ff" opacity="0"/><circle class="mote p7" cx="230.5" cy="323.4" r="1.54" fill="#eef2f8" opacity="0"/><circle class="mote p8" cx="322.0" cy="384.8" r="1.75" fill="#9cc8ff" opacity="0"/><circle class="mote p9" cx="356.4" cy="411.5" r="1.84" fill="#7fb4ff" opacity="0"/><circle class="mote p10" cx="39.3" cy="340.6" r="1.46" fill="#4cc2ff" opacity="0"/><circle class="mote p11" cx="331.7" cy="435.9" r="1.93" fill="#eef2f8" opacity="0"/><circle class="mote p12" cx="238.9" cy="390.1" r="1.62" fill="#9cc8ff" opacity="0"/><circle class="mote p13" cx="129.3" cy="407.6" r="1.19" fill="#7fb4ff" opacity="0"/><circle class="mote p14" cx="213.2" cy="276.3" r="2.02" fill="#4cc2ff" opacity="0"/><circle class="mote p15" cx="144.2" cy="108.0" r="1.44" fill="#eef2f8" opacity="0"/><circle class="mote p16" cx="253.2" cy="223.2" r="1.83" fill="#9cc8ff" opacity="0"/><circle class="mote p17" cx="118.4" cy="440.1" r="1.15" fill="#7fb4ff" opacity="0"/><circle class="mote p18" cx="161.2" cy="68.1" r="1.60" fill="#4cc2ff" opacity="0"/><circle class="mote p19" cx="1422.1" cy="410.7" r="2.04" fill="#7fb4ff" opacity="0"/><circle class="mote p20" cx="1324.5" cy="310.4" r="2.14" fill="#4cc2ff" opacity="0"/><circle class="mote p21" cx="1232.5" cy="350.1" r="2.27" fill="#eef2f8" opacity="0"/><circle class="mote p22" cx="1218.8" cy="292.1" r="2.07" fill="#9cc8ff" opacity="0"/><circle class="mote p23" cx="1548.5" cy="387.0" r="1.76" fill="#7fb4ff" opacity="0"/><circle class="mote p24" cx="1207.3" cy="425.7" r="1.89" fill="#4cc2ff" opacity="0"/><circle class="mote p25" cx="1514.6" cy="314.7" r="1.37" fill="#eef2f8" opacity="0"/><circle class="mote p26" cx="1284.5" cy="85.6" r="2.15" fill="#9cc8ff" opacity="0"/><circle class="mote p27" cx="1411.3" cy="211.8" r="1.01" fill="#7fb4ff" opacity="0"/><circle class="mote p28" cx="1364.7" cy="165.1" r="1.01" fill="#4cc2ff" opacity="0"/><circle class="mote p29" cx="1522.1" cy="279.1" r="1.39" fill="#eef2f8" opacity="0"/><circle class="mote p30" cx="1480.1" cy="91.3" r="1.39" fill="#9cc8ff" opacity="0"/><circle class="mote p31" cx="1538.9" cy="105.6" r="1.44" fill="#7fb4ff" opacity="0"/><circle class="mote p32" cx="1250.4" cy="238.0" r="1.46" fill="#4cc2ff" opacity="0"/><circle class="mote p33" cx="1462.2" cy="448.5" r="1.19" fill="#eef2f8" opacity="0"/><circle class="mote p34" cx="1255.5" cy="246.3" r="0.92" fill="#9cc8ff" opacity="0"/><circle class="mote p35" cx="1316.0" cy="302.7" r="0.98" fill="#7fb4ff" opacity="0"/><circle class="mote p36" cx="1180.8" cy="206.0" r="1.14" fill="#4cc2ff" opacity="0"/><circle class="mote p37" cx="479.2" cy="102.0" r="1.46" fill="#7fb4ff" opacity="0"/><circle class="mote p38" cx="1063.0" cy="70.7" r="1.35" fill="#4cc2ff" opacity="0"/><circle class="mote p39" cx="989.9" cy="113.9" r="1.17" fill="#eef2f8" opacity="0"/><circle class="mote p40" cx="763.1" cy="446.0" r="1.05" fill="#eef2f8" opacity="0"/><circle class="mote p41" cx="759.3" cy="458.0" r="1.30" fill="#9cc8ff" opacity="0"/><circle class="dust p42" cx="431.9" cy="338.2" r="0.83" fill="#cfe6ff" opacity="0"/><circle class="dust p43" cx="177.1" cy="83.3" r="0.68" fill="#7fb4ff" opacity="0"/><circle class="dust p44" cx="370.1" cy="41.8" r="0.80" fill="#eef2f8" opacity="0"/><circle class="dust p45" cx="270.5" cy="373.2" r="0.95" fill="#cfe6ff" opacity="0"/><circle class="dust p46" cx="355.9" cy="116.1" r="0.75" fill="#7fb4ff" opacity="0"/><circle class="dust p47" cx="161.9" cy="307.2" r="0.89" fill="#eef2f8" opacity="0"/><circle class="dust p48" cx="54.2" cy="154.5" r="0.88" fill="#cfe6ff" opacity="0"/><circle class="dust p49" cx="1478.7" cy="170.0" r="0.86" fill="#7fb4ff" opacity="0"/><circle class="dust p50" cx="1485.3" cy="318.7" r="0.70" fill="#eef2f8" opacity="0"/><circle class="dust p51" cx="1254.1" cy="48.6" r="0.95" fill="#cfe6ff" opacity="0"/><circle class="dust p52" cx="1201.1" cy="427.3" r="0.56" fill="#7fb4ff" opacity="0"/><circle class="dust p53" cx="1262.8" cy="56.2" r="1.02" fill="#eef2f8" opacity="0"/><circle class="dust p54" cx="1384.6" cy="370.0" r="0.77" fill="#cfe6ff" opacity="0"/><circle class="dust p55" cx="1549.0" cy="144.7" r="0.66" fill="#7fb4ff" opacity="0"/><circle class="dust p56" cx="614.6" cy="49.7" r="0.82" fill="#eef2f8" opacity="0"/><circle class="dust p57" cx="1100.9" cy="76.4" r="0.52" fill="#cfe6ff" opacity="0"/><circle class="dust p58" cx="1080.4" cy="25.6" r="1.02" fill="#7fb4ff" opacity="0"/><circle class="dust p59" cx="954.9" cy="453.8" r="0.62" fill="#eef2f8" opacity="0"/><circle class="dust p60" cx="910.3" cy="451.2" r="0.71" fill="#cfe6ff" opacity="0"/><circle class="dust p61" cx="791.7" cy="451.7" r="0.79" fill="#7fb4ff" opacity="0"/><circle class="mote p62" cx="135.0" cy="190.0" r="48.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p63" cx="300.0" cy="410.0" r="36.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p64" cx="95.0" cy="420.0" r="30.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p65" cx="1445.0" cy="125.0" r="54.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p66" cx="1515.0" cy="325.0" r="42.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p67" cx="1325.0" cy="415.0" r="34.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p68" cx="250.0" cy="75.0" r="26.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p69" cx="1390.0" cy="60.0" r="28.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p70" cx="225.0" cy="141.0" r="10.3" fill="url(#bokeh)" opacity="0"/><circle class="mote p71" cx="231.5" cy="92.6" r="9.2" fill="url(#bokeh)" opacity="0"/><circle class="mote p72" cx="169.3" cy="410.6" r="12.0" fill="url(#bokeh)" opacity="0"/><circle class="mote p73" cx="150.2" cy="396.5" r="15.6" fill="url(#bokeh)" opacity="0"/><circle class="mote p74" cx="1464.4" cy="360.5" r="11.7" fill="url(#bokeh)" opacity="0"/><circle class="mote p75" cx="1386.1" cy="126.3" r="11.6" fill="url(#bokeh)" opacity="0"/><circle class="mote p76" cx="1243.2" cy="143.8" r="15.6" fill="url(#bokeh)" opacity="0"/><polygon class="spark p77" points="120.00,90.00 120.99,94.01 125.00,95.00 120.99,95.99 120.00,100.00 119.01,95.99 115.00,95.00 119.01,94.01" fill="#eef2f8" opacity="0"/><polygon class="spark p78" points="190.00,326.20 190.75,329.25 193.80,330.00 190.75,330.75 190.00,333.80 189.25,330.75 186.20,330.00 189.25,329.25" fill="#cfe8ff" opacity="0"/><polygon class="spark p79" points="390.00,250.60 390.87,254.13 394.40,255.00 390.87,255.87 390.00,259.40 389.13,255.87 385.60,255.00 389.13,254.13" fill="#9cc8ff" opacity="0"/><polygon class="spark p80" points="440.00,146.80 440.63,149.37 443.20,150.00 440.63,150.63 440.00,153.20 439.37,150.63 436.80,150.00 439.37,149.37" fill="#eef2f8" opacity="0"/><polygon class="spark p81" points="1165.00,96.00 1165.79,99.21 1169.00,100.00 1165.79,100.79 1165.00,104.00 1164.21,100.79 1161.00,100.00 1164.21,99.21" fill="#eef2f8" opacity="0"/><polygon class="spark p82" points="1370.00,214.60 1371.07,218.93 1375.40,220.00 1371.07,221.07 1370.00,225.40 1368.93,221.07 1364.60,220.00 1368.93,218.93" fill="#cfe8ff" opacity="0"/><polygon class="spark p83" points="1510.00,166.40 1510.71,169.29 1513.60,170.00 1510.71,170.71 1510.00,173.60 1509.29,170.71 1506.40,170.00 1509.29,169.29" fill="#eef2f8" opacity="0"/><polygon class="spark p84" points="1470.00,400.80 1470.83,404.17 1474.20,405.00 1470.83,405.83 1470.00,409.20 1469.17,405.83 1465.80,405.00 1469.17,404.17" fill="#9cc8ff" opacity="0"/><polygon class="spark p85" points="1110.00,416.60 1110.67,419.33 1113.40,420.00 1110.67,420.67 1110.00,423.40 1109.33,420.67 1106.60,420.00 1109.33,419.33" fill="#eef2f8" opacity="0"/><polygon class="spark p86" points="320.00,451.20 320.75,454.25 323.80,455.00 320.75,455.75 320.00,458.80 319.25,455.75 316.20,455.00 319.25,454.25" fill="#cfe8ff" opacity="0"/></g>
+<g class="orbits" aria-hidden="true"><g class="orbit orbit-0"><circle cx="800.0" cy="112.0" r="104.0" fill="#0b1220" opacity="0"/><circle class="orbit-dot o1" cx="800.0" cy="20.0" r="1.58" fill="#7fb4ff" opacity="0"/><circle class="orbit-dot o2" cx="871.9" cy="54.6" r="2.06" fill="#4cc2ff" opacity="0"/><circle class="orbit-dot o3" cx="889.7" cy="132.5" r="1.34" fill="#eef2f8" opacity="0"/><circle class="orbit-dot o4" cx="839.9" cy="194.9" r="1.82" fill="#9cc8ff" opacity="0"/><circle class="orbit-dot o5" cx="760.1" cy="194.9" r="1.10" fill="#7fb4ff" opacity="0"/><circle class="orbit-dot o6" cx="710.3" cy="132.5" r="1.58" fill="#4cc2ff" opacity="0"/><circle class="orbit-dot o7" cx="728.1" cy="54.6" r="2.06" fill="#eef2f8" opacity="0"/></g><g class="orbit orbit-1"><circle cx="800.0" cy="112.0" r="120.0" fill="#0b1220" opacity="0"/><circle class="orbit-dot o8" cx="845.6" cy="14.1" r="1.10" fill="#4cc2ff" opacity="0"/><circle class="orbit-dot o9" cx="907.6" cy="102.6" r="1.58" fill="#eef2f8" opacity="0"/><circle class="orbit-dot o10" cx="861.9" cy="200.5" r="2.06" fill="#9cc8ff" opacity="0"/><circle class="orbit-dot o11" cx="754.4" cy="209.9" r="1.34" fill="#7fb4ff" opacity="0"/><circle class="orbit-dot o12" cx="692.4" cy="121.4" r="1.82" fill="#4cc2ff" opacity="0"/><circle class="orbit-dot o13" cx="738.1" cy="23.5" r="1.10" fill="#eef2f8" opacity="0"/></g></g>
+<ellipse class="tile-halo" cx="800" cy="112" rx="122" ry="108" fill="url(#logoGlow)" opacity="0"/>
+<g class="hero-content">
+  <g class="rise-1"><g class="logo-open"><g class="tile-loop"><rect x="725.00" y="37.00" width="150.00" height="150.00" fill="url(#tileGrad)"/><rect x="755.60" y="73.09" width="16.65" height="68.27" fill="#eef2f8"/><rect x="765.59" y="73.09" width="78.81" height="17.20" fill="#eef2f8"/><rect x="765.59" y="98.62" width="53.28" height="17.20" fill="#eef2f8"/><rect x="765.59" y="124.15" width="28.86" height="17.20" fill="#eef2f8"/><polygon points="806.29,128.56 832.97,120.91 837.71,137.44 811.03,145.09" fill="#4cc2ff"/></g></g></g>
+  <g class="rise-2"><text x="800" y="276" text-anchor="middle" font-size="84" font-family="'Segoe UI', system-ui, sans-serif"><tspan font-family="'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif" font-weight="600" fill="#f2f6ff">Erogz</tspan><tspan dx="14" font-weight="300" fill="#96a6be">Debloater</tspan></text></g>
+  <g class="rise-3"><rect x="635" y="338" width="330" height="2" rx="1" fill="#5b9bf8" opacity="0.47"/><text x="800" y="386" text-anchor="middle" font-size="29" fill="#e2eaf7" font-family="'Segoe UI', system-ui, sans-serif">Windows 11, cleaned up.</text><text x="800" y="421" text-anchor="middle" font-size="17" fill="#7888a0" font-family="'Segoe UI', system-ui, sans-serif" xml:space="preserve">90 reversible tweaks   ·   dry-run plan   ·   undo journal   ·   5 languages</text></g>
+</g>
+<g clip-path="url(#canvasClip)"><polygon class="sweep-band" points="-170,-20 -40,-20 190,520 60,520" fill="url(#sweepGrad)" opacity="0"/></g>
+</svg>

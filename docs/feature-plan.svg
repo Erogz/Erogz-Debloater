@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="360" viewBox="0 0 1600 360" role="img" aria-label="Look before you touch">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.glow{animation:glow-drift 14s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite alternate;}
+.tile-loop{transform-box:fill-box;transform-origin:center;animation:tile-breathe 6.4s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.tile-halo{transform-box:fill-box;transform-origin:center;animation:tile-halo 6.4s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.mote,.dust,.spark,.orbit{transform-box:fill-box;transform-origin:center;}
+.card-sweep{animation:card-sweep 7.4s linear 1.1s infinite;}
+.o1{animation:orbit-twinkle 6.80s cubic-bezier(0.37, 0, 0.63, 1) 0.00s infinite;}
+.o2{animation:orbit-twinkle 7.60s cubic-bezier(0.37, 0, 0.63, 1) 0.45s infinite;}
+.o3{animation:orbit-twinkle 8.40s cubic-bezier(0.37, 0, 0.63, 1) 0.90s infinite;}
+.o4{animation:orbit-twinkle 9.20s cubic-bezier(0.37, 0, 0.63, 1) 1.35s infinite;}
+.o5{animation:orbit-twinkle 6.80s cubic-bezier(0.37, 0, 0.63, 1) 1.80s infinite;}
+.orbit-0{animation:orbit 24.0s linear 0s infinite;}
+.o6{animation:orbit-twinkle 7.60s cubic-bezier(0.37, 0, 0.63, 1) 0.70s infinite;}
+.o7{animation:orbit-twinkle 8.40s cubic-bezier(0.37, 0, 0.63, 1) 1.15s infinite;}
+.o8{animation:orbit-twinkle 9.20s cubic-bezier(0.37, 0, 0.63, 1) 1.60s infinite;}
+.o9{animation:orbit-twinkle 10.00s cubic-bezier(0.37, 0, 0.63, 1) 2.05s infinite;}
+.orbit-1{animation:orbit 38.0s linear 0s infinite reverse;}
+.p1{animation:mote-a 11.60s cubic-bezier(0.37, 0, 0.63, 1) 1.95s infinite;}
+.p2{animation:mote-b 13.70s cubic-bezier(0.37, 0, 0.63, 1) 1.08s infinite;}
+.p3{animation:mote-c 9.29s cubic-bezier(0.37, 0, 0.63, 1) 1.01s infinite;}
+.p4{animation:mote-d 10.27s cubic-bezier(0.37, 0, 0.63, 1) 1.86s infinite;}
+.p5{animation:mote-a 9.71s cubic-bezier(0.37, 0, 0.63, 1) 1.36s infinite;}
+.p6{animation:mote-b 12.77s cubic-bezier(0.37, 0, 0.63, 1) 3.49s infinite;}
+.p7{animation:mote-c 9.70s cubic-bezier(0.37, 0, 0.63, 1) 3.24s infinite;}
+.p8{animation:mote-d 12.18s cubic-bezier(0.37, 0, 0.63, 1) 2.44s infinite;}
+.p9{animation:mote-a 9.52s cubic-bezier(0.37, 0, 0.63, 1) 0.10s infinite;}
+.p10{animation:mote-b 12.42s cubic-bezier(0.37, 0, 0.63, 1) 1.55s infinite;}
+.p11{animation:mote-c 9.49s cubic-bezier(0.37, 0, 0.63, 1) 3.94s infinite;}
+.p12{animation:mote-d 10.95s cubic-bezier(0.37, 0, 0.63, 1) 2.49s infinite;}
+.p13{animation:mote-a 11.00s cubic-bezier(0.37, 0, 0.63, 1) 1.41s infinite;}
+.p14{animation:mote-b 9.48s cubic-bezier(0.37, 0, 0.63, 1) 2.29s infinite;}
+.p15{animation:mote-c 13.43s cubic-bezier(0.37, 0, 0.63, 1) 1.31s infinite;}
+.p16{animation:mote-d 13.85s cubic-bezier(0.37, 0, 0.63, 1) 0.06s infinite;}
+.p17{animation:mote-a 13.83s cubic-bezier(0.37, 0, 0.63, 1) 0.04s infinite;}
+.p18{animation:mote-b 12.38s cubic-bezier(0.37, 0, 0.63, 1) 3.75s infinite;}
+.p19{animation:dust-b 16.25s cubic-bezier(0.37, 0, 0.63, 1) 2.15s infinite;}
+.p20{animation:dust-a 14.64s cubic-bezier(0.37, 0, 0.63, 1) 0.72s infinite;}
+.p21{animation:dust-b 14.80s cubic-bezier(0.37, 0, 0.63, 1) 2.10s infinite;}
+.p22{animation:dust-a 20.20s cubic-bezier(0.37, 0, 0.63, 1) 1.41s infinite;}
+.p23{animation:dust-b 19.64s cubic-bezier(0.37, 0, 0.63, 1) 3.87s infinite;}
+.p24{animation:dust-a 20.22s cubic-bezier(0.37, 0, 0.63, 1) 0.20s infinite;}
+.p25{animation:dust-b 18.13s cubic-bezier(0.37, 0, 0.63, 1) 5.34s infinite;}
+.p26{animation:bokeh 16.50s cubic-bezier(0.37, 0, 0.63, 1) 0.30s infinite;}
+.p27{animation:bokeh 17.80s cubic-bezier(0.37, 0, 0.63, 1) 2.30s infinite;}
+.p28{animation:bokeh 19.10s cubic-bezier(0.37, 0, 0.63, 1) 4.30s infinite;}
+.p29{animation:bokeh 20.40s cubic-bezier(0.37, 0, 0.63, 1) 6.30s infinite;}
+.p30{animation:bokeh 21.70s cubic-bezier(0.37, 0, 0.63, 1) 8.30s infinite;}
+.p31{animation:glow 9.20s cubic-bezier(0.37, 0, 0.63, 1) 0.40s infinite;}
+.p32{animation:glow 9.90s cubic-bezier(0.37, 0, 0.63, 1) 1.50s infinite;}
+.p33{animation:glow 10.60s cubic-bezier(0.37, 0, 0.63, 1) 2.60s infinite;}
+.p34{animation:sparkle 7.77s cubic-bezier(0.37, 0, 0.63, 1) 0.35s infinite;}
+.p35{animation:sparkle 9.14s cubic-bezier(0.37, 0, 0.63, 1) 1.95s infinite;}
+.p36{animation:sparkle 9.42s cubic-bezier(0.37, 0, 0.63, 1) 3.55s infinite;}
+.p37{animation:sparkle 8.17s cubic-bezier(0.37, 0, 0.63, 1) 5.15s infinite;}
+@keyframes bokeh{0%{transform:translate(0,10px);opacity:0;}25%{opacity:0.56;}75%{opacity:0.5;}100%{transform:translate(10px,-16px);opacity:0;}}
+@keyframes dust-a{0%{transform:translate(-6px,4px);opacity:0;}25%{opacity:0.42;}75%{opacity:0.34;}100%{transform:translate(8px,-8px);opacity:0;}}
+@keyframes dust-b{0%{transform:translate(5px,-4px);opacity:0;}30%{opacity:0.36;}70%{opacity:0.3;}100%{transform:translate(-7px,7px);opacity:0;}}
+@keyframes glow{0%{transform:translate(0,8px);opacity:0;}20%{opacity:0.5;}60%{transform:translate(-4px,-14px);opacity:0.46;}100%{transform:translate(3px,-30px);opacity:0;}}
+@keyframes mote-a{0%{transform:translateY(10px);opacity:0;}20%{opacity:0.55;}55%{transform:translateY(-18px);opacity:0.55;}85%{opacity:0.3;}100%{transform:translateY(-36px);opacity:0;}}
+@keyframes mote-b{0%{transform:translateY(12px);opacity:0;}18%{opacity:0.5;}60%{transform:translateY(-24px);opacity:0.5;}86%{opacity:0.28;}100%{transform:translateY(-48px);opacity:0;}}
+@keyframes mote-c{0%{transform:translateY(8px);opacity:0;}22%{opacity:0.45;}58%{transform:translateY(-14px);opacity:0.45;}88%{opacity:0.25;}100%{transform:translateY(-30px);opacity:0;}}
+@keyframes mote-d{0%{transform:translate(0,10px);opacity:0;}16%{opacity:0.52;}55%{transform:translate(-6px,-20px);opacity:0.5;}85%{opacity:0.27;}100%{transform:translate(3px,-44px);opacity:0;}}
+@keyframes sparkle{0%,100%{transform:scale(0.55) rotate(0deg);opacity:0;}50%{transform:scale(1) rotate(24deg);opacity:0.75;}}
+@keyframes glow-drift{from{transform:translate(-10px,5px);}to{transform:translate(12px,-7px);}}
+@keyframes tile-breathe{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.018);opacity:0.94;}}
+@keyframes tile-halo{0%,100%{opacity:0;transform:scale(0.9);}50%{opacity:0.5;transform:scale(1.08);}}
+@keyframes orbit{to{transform:rotate(360deg);}}
+@keyframes orbit-twinkle{0%{opacity:0;}18%{opacity:0.62;}48%{opacity:0.36;}80%{opacity:0.58;}100%{opacity:0;}}
+@keyframes card-sweep{0%,55%{opacity:0;transform:translateX(-220px);}58%{opacity:0.12;}83%{opacity:0.12;transform:translateX(880px);}86%,100%{opacity:0;transform:translateX(980px);}}
+}
+</style>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a0f19"/><stop offset="1" stop-color="#142033"/></linearGradient><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5b9bf8" stop-opacity="0.13"/><stop offset="0.45" stop-color="#5b9bf8" stop-opacity="0.06"/><stop offset="1" stop-color="#5b9bf8" stop-opacity="0"/></radialGradient><radialGradient id="logoGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#5b9bf8" stop-opacity="0.34"/><stop offset="1" stop-color="#5b9bf8" stop-opacity="0"/></radialGradient><radialGradient id="bokeh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fb4ff" stop-opacity="0.5"/><stop offset="0.55" stop-color="#7fb4ff" stop-opacity="0.14"/><stop offset="1" stop-color="#7fb4ff" stop-opacity="0"/></radialGradient><radialGradient id="bokehGreen" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3fb97a" stop-opacity="0.38"/><stop offset="0.55" stop-color="#3fb97a" stop-opacity="0.1"/><stop offset="1" stop-color="#3fb97a" stop-opacity="0"/></radialGradient><radialGradient id="bokehOrange" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e86a33" stop-opacity="0.34"/><stop offset="0.55" stop-color="#e86a33" stop-opacity="0.09"/><stop offset="1" stop-color="#e86a33" stop-opacity="0"/></radialGradient><linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset="0.5" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient><linearGradient id="tileGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c121f"/><stop offset="1" stop-color="#152239"/></linearGradient><clipPath id="canvasClip"><rect x="0" y="0" width="1600" height="360" rx="0"/></clipPath><clipPath id="cardClip"><rect x="45" y="28" width="515" height="304" rx="13"/></clipPath></defs><rect width="1600" height="360" fill="url(#bg)"/>
+<g class="glow"><ellipse cx="1450" cy="180" rx="520" ry="300" fill="url(#glow)"/></g>
+<g class="motes" aria-hidden="true"><circle class="mote p1" cx="1199.1" cy="314.9" r="1.27" fill="#5b9bf8" opacity="0"/><circle class="mote p2" cx="1548.3" cy="231.3" r="1.64" fill="#7fb4ff" opacity="0"/><circle class="mote p3" cx="764.4" cy="258.0" r="2.06" fill="#4cc2ff" opacity="0"/><circle class="mote p4" cx="614.5" cy="279.6" r="0.95" fill="#eef2f8" opacity="0"/><circle class="mote p5" cx="756.3" cy="278.9" r="2.16" fill="#5b9bf8" opacity="0"/><circle class="mote p6" cx="1374.2" cy="39.9" r="2.16" fill="#7fb4ff" opacity="0"/><circle class="mote p7" cx="739.4" cy="180.0" r="1.43" fill="#4cc2ff" opacity="0"/><circle class="mote p8" cx="1481.5" cy="38.9" r="2.15" fill="#eef2f8" opacity="0"/><circle class="mote p9" cx="1408.1" cy="107.4" r="1.10" fill="#5b9bf8" opacity="0"/><circle class="mote p10" cx="895.2" cy="229.2" r="1.94" fill="#7fb4ff" opacity="0"/><circle class="mote p11" cx="1384.3" cy="40.3" r="1.11" fill="#4cc2ff" opacity="0"/><circle class="mote p12" cx="1387.6" cy="41.6" r="1.72" fill="#eef2f8" opacity="0"/><circle class="mote p13" cx="1195.2" cy="313.6" r="1.13" fill="#5b9bf8" opacity="0"/><circle class="mote p14" cx="742.3" cy="29.3" r="2.11" fill="#7fb4ff" opacity="0"/><circle class="mote p15" cx="879.9" cy="245.6" r="1.71" fill="#4cc2ff" opacity="0"/><circle class="mote p16" cx="1339.7" cy="198.3" r="1.81" fill="#eef2f8" opacity="0"/><circle class="mote p17" cx="1350.7" cy="167.4" r="1.67" fill="#5b9bf8" opacity="0"/><circle class="mote p18" cx="1223.8" cy="118.1" r="1.46" fill="#7fb4ff" opacity="0"/><circle class="dust p19" cx="744.0" cy="108.2" r="0.92" fill="#7fb4ff" opacity="0"/><circle class="dust p20" cx="1279.1" cy="275.2" r="0.84" fill="#eef2f8" opacity="0"/><circle class="dust p21" cx="756.9" cy="215.2" r="0.92" fill="#cfe6ff" opacity="0"/><circle class="dust p22" cx="1019.8" cy="206.2" r="0.91" fill="#7fb4ff" opacity="0"/><circle class="dust p23" cx="638.3" cy="318.7" r="0.58" fill="#eef2f8" opacity="0"/><circle class="dust p24" cx="833.8" cy="136.2" r="0.79" fill="#cfe6ff" opacity="0"/><circle class="dust p25" cx="1396.4" cy="311.7" r="0.62" fill="#7fb4ff" opacity="0"/><circle class="mote p26" cx="1447.5" cy="201.8" r="38.9" fill="url(#bokeh)" opacity="0"/><circle class="mote p27" cx="1209.3" cy="52.4" r="28.6" fill="url(#bokeh)" opacity="0"/><circle class="mote p28" cx="696.7" cy="127.8" r="25.7" fill="url(#bokeh)" opacity="0"/><circle class="mote p29" cx="1288.5" cy="51.5" r="24.4" fill="url(#bokeh)" opacity="0"/><circle class="mote p30" cx="1257.4" cy="299.5" r="23.7" fill="url(#bokeh)" opacity="0"/><circle class="mote p31" cx="829.7" cy="221.0" r="9.9" fill="url(#bokeh)" opacity="0"/><circle class="mote p32" cx="1349.9" cy="104.0" r="14.3" fill="url(#bokeh)" opacity="0"/><circle class="mote p33" cx="627.4" cy="134.7" r="13.1" fill="url(#bokeh)" opacity="0"/><polygon class="spark p34" points="768.27,263.46 769.03,266.53 772.09,267.29 769.03,268.04 768.27,271.11 767.51,268.04 764.45,267.29 767.51,266.53" fill="#eef2f8" opacity="0"/><polygon class="spark p35" points="1043.02,75.24 1043.94,78.96 1047.66,79.88 1043.94,80.80 1043.02,84.52 1042.10,80.80 1038.38,79.88 1042.10,78.96" fill="#cfe8ff" opacity="0"/><polygon class="spark p36" points="1207.40,304.94 1208.26,308.42 1211.75,309.29 1208.26,310.15 1207.40,313.64 1206.54,310.15 1203.05,309.29 1206.54,308.42" fill="#5b9bf8" opacity="0"/><polygon class="spark p37" points="785.93,208.99 786.65,211.89 789.56,212.61 786.65,213.33 785.93,216.24 785.21,213.33 782.31,212.61 785.21,211.89" fill="#9cc8ff" opacity="0"/></g>
+<g class="orbits" aria-hidden="true"><g class="orbit orbit-0"><circle cx="1465.0" cy="180.0" r="90.0" fill="#0b1220" opacity="0"/><circle class="orbit-dot o1" cx="1487.8" cy="105.4" r="1.10" fill="#5b9bf8" opacity="0"/><circle class="orbit-dot o2" cx="1543.0" cy="178.6" r="1.58" fill="#7fb4ff" opacity="0"/><circle class="orbit-dot o3" cx="1490.4" cy="253.8" r="2.06" fill="#4cc2ff" opacity="0"/><circle class="orbit-dot o4" cx="1402.7" cy="226.9" r="1.34" fill="#eef2f8" opacity="0"/><circle class="orbit-dot o5" cx="1401.1" cy="135.3" r="1.82" fill="#5b9bf8" opacity="0"/></g><g class="orbit orbit-1"><circle cx="1465.0" cy="180.0" r="108.0" fill="#0b1220" opacity="0"/><circle class="orbit-dot o6" cx="1544.6" cy="126.3" r="1.82" fill="#7fb4ff" opacity="0"/><circle class="orbit-dot o7" cx="1518.7" cy="259.6" r="1.10" fill="#4cc2ff" opacity="0"/><circle class="orbit-dot o8" cx="1385.4" cy="233.7" r="1.58" fill="#eef2f8" opacity="0"/><circle class="orbit-dot o9" cx="1411.3" cy="100.4" r="2.06" fill="#5b9bf8" opacity="0"/></g></g>
+<rect x="45" y="28" width="515" height="304" rx="13" fill="#1a2436" stroke="#2b3a52" stroke-width="1"/>
+<g clip-path="url(#cardClip)"><polygon class="card-sweep" points="-60,-40 40,-40 220,400 120,400" fill="url(#sweepGrad)" opacity="0"/></g>
+<rect x="70" y="54" width="50" height="30" rx="5" fill="#5b9bf8" fill-opacity="0.16"/><text x="95" y="74" text-anchor="middle" font-size="17" font-weight="600" fill="#f2f6ff" font-family="'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif">01</text>
+<text x="70" y="126" font-size="31" font-weight="600" fill="#f2f6ff" font-family="'Segoe UI Semibold', 'Segoe UI', system-ui, sans-serif">Look before you touch</text>
+<text x="70" y="161" font-size="17" fill="#96a6be" font-family="'Segoe UI', system-ui, sans-serif">Every action shows the current value and the target.</text>
+<circle cx="76.5" cy="199" r="3.5" fill="#5b9bf8"/><text x="93" y="203" font-size="16" fill="#c4d0e2" font-family="'Segoe UI', system-ui, sans-serif">TaskbarAl: 1 &gt; 0</text><circle cx="76.5" cy="230" r="3.5" fill="#5b9bf8"/><text x="93" y="234" font-size="16" fill="#c4d0e2" font-family="'Segoe UI', system-ui, sans-serif">DiagTrack: Automatic &gt; Disabled</text><circle cx="76.5" cy="261" r="3.5" fill="#5b9bf8"/><text x="93" y="265" font-size="16" fill="#c4d0e2" font-family="'Segoe UI', system-ui, sans-serif">Microsoft.XboxApp: removed</text>
+<ellipse class="tile-halo" cx="1465" cy="180" rx="102" ry="92" fill="url(#logoGlow)" opacity="0"/>
+<g class="tile-loop"><rect x="1410.00" y="125.00" width="110.00" height="110.00" fill="url(#tileGrad)"/><rect x="1432.44" y="151.47" width="12.21" height="50.06" fill="#eef2f8"/><rect x="1439.77" y="151.47" width="57.79" height="12.62" fill="#eef2f8"/><rect x="1439.77" y="170.19" width="39.07" height="12.62" fill="#eef2f8"/><rect x="1439.77" y="188.91" width="21.16" height="12.62" fill="#eef2f8"/><polygon points="1469.61,192.14 1489.18,186.53 1492.65,198.66 1473.09,204.27" fill="#4cc2ff"/></g>
+</svg>

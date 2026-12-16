@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="undo">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.art{transform-box:fill-box;transform-origin:center;animation:rewind 3.2s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes rewind{0%,100%{transform:rotate(-7deg);}50%{transform:rotate(7deg);}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#8b5cf6" stroke-width="1.2" opacity="0"/>
+<g class="art"><path d="M 32.00 16.00 L 20.00 16.00" fill="none" stroke="#8b5cf6" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 32.00 24.00 L 31.96 24.84 L 31.83 25.66 L 31.61 26.47 L 31.31 27.25 L 30.93 28.00 L 30.47 28.70 L 29.95 29.35 L 29.35 29.95 L 28.70 30.47 L 28.00 30.93 L 27.25 31.31 L 26.47 31.61 L 25.66 31.83 L 24.84 31.96 L 24.00 32.00 L 23.16 31.96 L 22.34 31.83 L 21.53 31.61 L 20.75 31.31 L 20.00 30.93 L 19.30 30.47 L 18.65 29.95 L 18.05 29.35 L 17.53 28.70 L 17.07 28.00 L 16.69 27.25 L 16.39 26.47 L 16.17 25.66 L 16.04 24.84 L 16.00 24.00" fill="none" stroke="#8b5cf6" stroke-width="3.20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 32.00 16.00 L 32.00 24.00" fill="none" stroke="#8b5cf6" stroke-width="3.20" stroke-linecap="butt" stroke-linejoin="round"/><polygon points="13.00,16.00 20.00,11.50 20.00,20.50" fill="#8b5cf6"/></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

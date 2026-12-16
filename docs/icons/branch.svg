@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="branch">
+<style>
+@media (prefers-reduced-motion: no-preference){
+.halo,.glint{transform-box:fill-box;transform-origin:center;}
+.halo{animation:halo 4.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.glint{animation:glint 6s linear 1.2s infinite;}
+.n1{transform-box:fill-box;transform-origin:center;animation:node 2.8s cubic-bezier(0.37, 0, 0.63, 1) 0s infinite;}
+.n2{transform-box:fill-box;transform-origin:center;animation:node 2.8s cubic-bezier(0.37, 0, 0.63, 1) 0.28s infinite;}
+.n3{transform-box:fill-box;transform-origin:center;animation:node 2.8s cubic-bezier(0.37, 0, 0.63, 1) 0.56s infinite;}
+@keyframes halo{0%,100%{opacity:0;transform:scale(0.86);}50%{opacity:0.24;transform:scale(1.12);}}
+@keyframes glint{0%,64%{opacity:0;transform:translateX(-30px);}68%{opacity:0.32;transform:translateX(-10px);}80%{opacity:0.32;transform:translateX(38px);}84%,100%{opacity:0;transform:translateX(60px);}}
+@keyframes node{0%,100%{opacity:1;}50%{opacity:0.45;}}
+}
+</style>
+<defs><clipPath id="tile"><rect x="0" y="0" width="48" height="48" rx="11"/></clipPath></defs>
+<rect x="0.75" y="0.75" width="46.5" height="46.5" rx="10.25" fill="#1a2130" stroke="#2a3140" stroke-width="1.5"/>
+<circle class="halo" cx="24" cy="24" r="15" fill="none" stroke="#4cc2ff" stroke-width="1.2" opacity="0"/>
+<g class="art"><path d="M 15.00 14.00 L 15.00 34.00" fill="none" stroke="#eef2f8" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"/><path d="M 15.00 25.00 L 16.12 24.73 L 17.23 24.42 L 18.34 24.07 L 19.44 23.69 L 20.53 23.26 L 21.61 22.80 L 22.68 22.29 L 23.75 21.75 L 24.81 21.17 L 25.86 20.55 L 26.90 19.89 L 27.94 19.19 L 28.96 18.45 L 29.98 17.67 L 31.00 16.86 L 32.00 16.00" fill="none" stroke="#eef2f8" stroke-width="3.00" stroke-linecap="round" stroke-linejoin="round"/><g class="node n1"><ellipse cx="15.00" cy="12.50" rx="3.60" ry="3.60" fill="#4cc2ff"/></g><g class="node n2"><ellipse cx="15.00" cy="35.00" rx="3.60" ry="3.60" fill="#4cc2ff"/></g><g class="node n3"><ellipse cx="32.00" cy="15.00" rx="3.60" ry="3.60" fill="#4cc2ff"/></g></g>
+<g clip-path="url(#tile)"><polygon class="glint" points="10,0 22,0 36,48 24,48" fill="#ffffff" opacity="0"/></g>
+</svg>

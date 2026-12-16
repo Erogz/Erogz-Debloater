@@ -1,11 +1,11 @@
-# <img src="docs/icons/download.png" width="22" height="22" alt=""> Verifying a download
+# <img src="docs/icons/download.svg" width="22" height="22" alt=""> Verifying a download
 
 The release zip is not code signed, so Windows cannot tell you where it came
 from. You can still check that the file you downloaded is the file that was
 published. This page shows how, and says plainly what the check proves and what
 it does not.
 
-## <sub><img src="docs/icons/hash.png" width="22" height="22" alt="" align="top"></sub> 1. Get the checksum
+## <sub><img src="docs/icons/hash.svg" width="22" height="22" alt="" align="top"></sub> 1. Get the checksum
 
 Every release has two assets:
 
@@ -16,7 +16,7 @@ Open the [latest release](https://github.com/Erogz/Erogz-Debloater/releases/late
 and download both. The same hash is also printed in the release notes and on the
 [project site](https://erogz.github.io/Erogz-Debloater/).
 
-## <sub><img src="docs/icons/check.png" width="22" height="22" alt="" align="top"></sub> 2. Compare it
+## <sub><img src="docs/icons/check.svg" width="22" height="22" alt="" align="top"></sub> 2. Compare it
 
 In PowerShell, on the folder that holds both files:
 
@@ -43,7 +43,7 @@ if ($actual -eq $expect) { "OK  $actual" } else { "MISMATCH  expected $expect go
 `OK` means the file matches. `MISMATCH` means do not run it. Delete the file and
 download it again.
 
-## <sub><img src="docs/icons/hammer.png" width="22" height="22" alt="" align="top"></sub> 3. Build it yourself
+## <sub><img src="docs/icons/hammer.svg" width="22" height="22" alt="" align="top"></sub> 3. Build it yourself
 
 The strongest check does not use a hash at all: build the app from the source at
 the same tag and run your own copy.
@@ -58,7 +58,7 @@ dotnet publish src/ErogzDebloater.App -c Release -o dist -p:PublishReadyToRun=tr
 You need Windows 11, the .NET 11 SDK, and an internet connection for NuGet. The
 build asks for nothing else.
 
-## <sub><img src="docs/icons/research.png" width="22" height="22" alt="" align="top"></sub> What the hash proves, and what it does not
+## <sub><img src="docs/icons/research.svg" width="22" height="22" alt="" align="top"></sub> What the hash proves, and what it does not
 
 It proves that the file you have is the file that was published. It does not
 prove that the published file came from this source code. Both the zip and the
@@ -79,7 +79,7 @@ ReadyToRun compilation and the Windows App SDK, and those do not produce
 identical binaries on every machine. A rebuild gives you a working app from the
 same tag, not a file with the same hash.
 
-## <sub><img src="docs/icons/alert.png" width="22" height="22" alt="" align="top"></sub> If Windows still warns
+## <sub><img src="docs/icons/alert.svg" width="22" height="22" alt="" align="top"></sub> If Windows still warns
 
 SmartScreen warns about any unsigned binary that few people have downloaded yet
 and that changes system settings. The project publishes a VirusTotal report for
