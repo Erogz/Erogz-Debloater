@@ -28,7 +28,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 
 body {
   background: var(--bg);
@@ -36,6 +36,7 @@ body {
   font: 15px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body::before {
@@ -47,7 +48,6 @@ body::before {
     radial-gradient(900px 480px at 22% -6%, rgba(47, 123, 246, 0.1), transparent 70%),
     radial-gradient(700px 420px at 86% 14%, rgba(31, 111, 235, 0.05), transparent 72%);
   z-index: 0;
-  animation: drift 38s var(--ease-in-out) infinite alternate;
 }
 
 @keyframes drift {
@@ -141,6 +141,7 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   padding: 66px 0 34px;
 }
+.hero-copy { position: relative; z-index: 1; }
 .hero h1 {
   font-family: var(--display);
   font-size: clamp(40px, 5vw, 64px);
@@ -199,7 +200,7 @@ a { color: inherit; text-decoration: none; }
   background: #4a5768; margin: 0 14px;
 }
 
-.hero-shot { margin: 0; min-width: 0; perspective: 1400px; position: relative; }
+.hero-shot { margin: 0; min-width: 0; perspective: 1400px; position: relative; z-index: 1; }
 .hero-shot::before {
   content: "";
   position: absolute;
@@ -207,11 +208,14 @@ a { color: inherit; text-decoration: none; }
   z-index: -1;
   background: radial-gradient(58% 54% at 50% 46%, rgba(37, 99, 235, 0.24), transparent 72%);
   filter: blur(6px);
+  transform-origin: center;
 }
 
 /* ---------- app window ---------- */
 
 .mock {
+  position: relative;
+  z-index: 1;
   border: 1px solid var(--edge-2);
   border-radius: var(--radius);
   background: var(--bg);
@@ -543,6 +547,7 @@ code {
 /* install */
 
 .install {
+  position: relative;
   margin-top: 88px; padding: 40px;
   border: 1px solid var(--edge-2); border-radius: 14px;
   background:
@@ -551,6 +556,7 @@ code {
   box-shadow: 0 30px 70px rgba(2, 5, 12, 0.35);
   overflow: hidden;
 }
+.install-grid, .install-foot { position: relative; z-index: 1; }
 .install-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 .install-logo { border-radius: 10px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
 .install h2 {
@@ -599,6 +605,17 @@ code {
 .copy:hover { background: var(--surface-2); border-color: #4a5872; }
 .copy[data-done="1"] { color: var(--green); border-color: rgba(63, 185, 122, 0.45); }
 
+.motion-toggle {
+  display: inline-flex; align-items: center; gap: 6px;
+  border: 1px solid var(--edge); border-radius: 6px;
+  background: transparent; color: var(--dim);
+  font: 500 11px var(--sans); padding: 5px 9px; cursor: pointer;
+  transition: background 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out;
+}
+.motion-toggle[hidden] { display: none; }
+.motion-toggle:hover { background: var(--surface); border-color: var(--edge-2); color: var(--head); }
+.motion-toggle .icon { width: 12px; height: 12px; }
+
 /* footer */
 
 .foot { padding: 56px 0 46px; }
@@ -610,6 +627,45 @@ code {
 .foot-in .sep { color: #485466; }
 .foot-in .spacer { flex: 1; }
 .foot .fine { margin-top: 14px; font-size: 11px; }
+
+/* ---------- ambient particles ---------- */
+
+.fx {
+  position: absolute; inset: 0; z-index: 0;
+  pointer-events: none; overflow: hidden;
+}
+.hero-fx { inset: -36px 0 -28px; }
+.fx-p {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  opacity: 0; border-radius: 50%;
+}
+.fx-mote, .fx-dust { background: var(--c); }
+.fx-bokeh, .fx-glow { background: radial-gradient(circle, var(--c) 0%, transparent 68%); }
+.fx-spark {
+  border-radius: 0; background: var(--c);
+  transform-origin: center;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.logo-orbit { position: relative; display: inline-grid; place-items: center; flex: none; }
+.logo-orbit > img { position: relative; z-index: 1; }
+.logo-orbit-ring {
+  position: absolute; left: 50%; top: 50%;
+  width: var(--size); height: var(--size);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.logo-orbit-spin { position: absolute; inset: 0; transform-origin: center; }
+.logo-orbit-dot {
+  position: absolute; left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--c); opacity: 0;
+}
+.mock-bar .logo-orbit { width: 16px; height: 16px; }
+.install-copy .logo-orbit { display: block; width: 44px; height: 44px; margin-bottom: 16px; }
+.install-copy .logo-orbit .install-logo { margin-bottom: 0; }
 
 /* ---------- motion ---------- */
 
@@ -630,6 +686,119 @@ code {
   .btn:hover .btn-icon .icon { transform: translateY(1px); }
   .text-link .icon { transition: transform 220ms var(--ease-out); }
   .text-link:hover .icon { transform: translate(1px, -1px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before { animation: drift 38s var(--ease-in-out) infinite alternate; }
+  .hero-shot::before { animation: fx-halo 8.6s var(--ease-in-out) infinite alternate; }
+
+  .fx-p {
+    animation-duration: var(--dur);
+    animation-delay: var(--delay);
+    animation-timing-function: var(--ease-in-out);
+    animation-iteration-count: infinite;
+  }
+  .fx-k-mote-a { animation-name: fx-mote-a; }
+  .fx-k-mote-b { animation-name: fx-mote-b; }
+  .fx-k-mote-c { animation-name: fx-mote-c; }
+  .fx-k-mote-d { animation-name: fx-mote-d; }
+  .fx-k-dust-a { animation-name: fx-dust-a; }
+  .fx-k-dust-b { animation-name: fx-dust-b; }
+  .fx-k-bokeh { animation-name: fx-bokeh; }
+  .fx-k-glow { animation-name: fx-glow; }
+  .fx-k-spark { animation-name: fx-spark; }
+
+  .logo-orbit-spin { animation: fx-orbit var(--dur) linear var(--delay, 0s) infinite; }
+  .logo-orbit-ring.is-reverse .logo-orbit-spin { animation-direction: reverse; }
+  .logo-orbit-dot {
+    animation: fx-orbit-twinkle var(--dur) var(--ease-in-out) var(--delay) infinite;
+  }
+}
+
+@keyframes fx-mote-a {
+  0% { transform: translateY(10px); opacity: 0; }
+  20% { opacity: 0.5; }
+  55% { transform: translateY(-18px); opacity: 0.46; }
+  85% { opacity: 0.26; }
+  100% { transform: translateY(-36px); opacity: 0; }
+}
+@keyframes fx-mote-b {
+  0% { transform: translateY(12px); opacity: 0; }
+  18% { opacity: 0.46; }
+  60% { transform: translateY(-24px); opacity: 0.44; }
+  86% { opacity: 0.24; }
+  100% { transform: translateY(-48px); opacity: 0; }
+}
+@keyframes fx-mote-c {
+  0% { transform: translateY(8px); opacity: 0; }
+  22% { opacity: 0.42; }
+  58% { transform: translateY(-14px); opacity: 0.4; }
+  88% { opacity: 0.22; }
+  100% { transform: translateY(-30px); opacity: 0; }
+}
+@keyframes fx-mote-d {
+  0% { transform: translate(0, 10px); opacity: 0; }
+  16% { opacity: 0.48; }
+  55% { transform: translate(-6px, -20px); opacity: 0.44; }
+  85% { opacity: 0.24; }
+  100% { transform: translate(3px, -44px); opacity: 0; }
+}
+@keyframes fx-dust-a {
+  0% { transform: translate(-6px, 4px); opacity: 0; }
+  25% { opacity: 0.38; }
+  75% { opacity: 0.3; }
+  100% { transform: translate(8px, -8px); opacity: 0; }
+}
+@keyframes fx-dust-b {
+  0% { transform: translate(5px, -4px); opacity: 0; }
+  30% { opacity: 0.32; }
+  70% { opacity: 0.26; }
+  100% { transform: translate(-7px, 7px); opacity: 0; }
+}
+@keyframes fx-bokeh {
+  0% { transform: translate(0, 10px); opacity: 0; }
+  25% { opacity: 0.55; }
+  75% { opacity: 0.48; }
+  100% { transform: translate(10px, -16px); opacity: 0; }
+}
+@keyframes fx-glow {
+  0% { transform: translate(0, 8px); opacity: 0; }
+  20% { opacity: 0.46; }
+  60% { transform: translate(-4px, -14px); opacity: 0.42; }
+  100% { transform: translate(3px, -30px); opacity: 0; }
+}
+@keyframes fx-spark {
+  0%, 100% { transform: scale(0.55) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(24deg); opacity: 0.78; }
+}
+@keyframes fx-orbit { to { transform: rotate(360deg); } }
+@keyframes fx-orbit-twinkle {
+  0% { opacity: 0; }
+  18% { opacity: 0.62; }
+  48% { opacity: 0.36; }
+  80% { opacity: 0.58; }
+  100% { opacity: 0; }
+}
+@keyframes fx-halo {
+  from { opacity: 0.78; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1.03); }
+}
+
+.motion-paused body::before,
+.motion-paused .hero-shot::before,
+.motion-paused .fx-p,
+.motion-paused .logo-orbit-spin,
+.motion-paused .logo-orbit-dot,
+.page-hidden body::before,
+.page-hidden .hero-shot::before,
+.page-hidden .fx-p,
+.page-hidden .logo-orbit-spin,
+.page-hidden .logo-orbit-dot,
+.fx-idle .fx-p,
+.fx-idle .hero-shot::before,
+.fx-idle .logo-orbit-spin,
+.fx-idle .logo-orbit-dot {
+  animation-play-state: paused;
 }
 
 @media (min-width: 981px) {
@@ -729,14 +898,12 @@ code {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.001ms !important;
-  }
-  .js [data-reveal] { opacity: 1; transform: none; }
-  body::before { animation: none; }
-  .steps::before { transform: scaleX(1); }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .steps::before { transform: scaleX(1); transition: none; }
+  .panel.is-in .to { animation: none; }
+  .fx, .logo-orbit-ring, .motion-toggle { display: none; }
+  .hero-shot::before { animation: none; }
+  .btn:active, .btn:hover .btn-icon .icon, .text-link:hover .icon { transform: none; }
 }
 
 /* honest scan note under the last scanned release */

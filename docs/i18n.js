@@ -358,7 +358,9 @@ const TEXT = {
     "Windows est une marque de Microsoft. Ce projet n'est pas affilié à Microsoft.",
     "Windows es una marca de Microsoft. Este proyecto no está afiliado a Microsoft.",
     "Windows ist eine Marke von Microsoft. Dieses Projekt ist nicht mit Microsoft verbunden."
-  ]
+  ],
+  "Pause motion": ["Hareketi duraklat", "Mettre l'animation en pause", "Pausar animación", "Bewegung pausieren"],
+  "Play motion": ["Hareketi oynat", "Reprendre l'animation", "Reanudar animación", "Bewegung fortsetzen"]
 };
 
 const HTML = {
