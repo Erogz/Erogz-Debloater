@@ -360,7 +360,45 @@ const TEXT = {
     "Windows ist eine Marke von Microsoft. Dieses Projekt ist nicht mit Microsoft verbunden."
   ],
   "Pause motion": ["Hareketi duraklat", "Mettre l'animation en pause", "Pausar animación", "Bewegung pausieren"],
-  "Play motion": ["Hareketi oynat", "Reprendre l'animation", "Reanudar animación", "Bewegung fortsetzen"]
+  "Play motion": ["Hareketi oynat", "Reprendre l'animation", "Reanudar animación", "Bewegung fortsetzen"],
+
+  "Available from the Microsoft Store. This version installs and updates through Microsoft Store.": [
+    "Microsoft Store'da edinilebilir. Bu sürüm Microsoft Store üzerinden kurulur ve güncellenir.",
+    "Disponible sur le Microsoft Store. Cette version s'installe et se met à jour via le Microsoft Store.",
+    "Disponible en Microsoft Store. Esta versión se instala y se actualiza a través de Microsoft Store.",
+    "Im Microsoft Store verfügbar. Diese Version wird über den Microsoft Store installiert und aktualisiert."
+  ],
+  "At a glance": ["Bir bakışta", "En bref", "De un vistazo", "Auf einen Blick"],
+  "App": ["Uygulama", "Application", "Aplicación", "App"],
+  "Account": ["Hesap", "Compte", "Cuenta", "Konto"],
+  "Not required": ["Gerekmez", "Non requis", "No requerido", "Nicht erforderlich"],
+  "Telemetry": ["Telemetri", "Télémétrie", "Telemetría", "Telemetrie"],
+  "Languages": ["Diller", "Langues", "Idiomas", "Sprachen"],
+  "Your settings, your data.": [
+    "Ayarların sende kalır.",
+    "Vos paramètres, vos données.",
+    "Tus ajustes, tus datos.",
+    "Deine Einstellungen, deine Daten."
+  ],
+  "Everything the app stores stays on your PC, and the tweaks that weaken security are never selected for you.": [
+    "Uygulamanın sakladığı her şey bilgisayarında kalır ve güvenliği zayıflatan tweak'ler senin için asla seçilmez.",
+    "Tout ce que l'app enregistre reste sur votre PC, et les tweaks qui affaiblissent la sécurité ne sont jamais sélectionnés à votre place.",
+    "Todo lo que guarda la app se queda en tu PC, y los tweaks que debilitan la seguridad nunca se seleccionan por ti.",
+    "Alles, was die App speichert, bleibt auf deinem PC, und Tweaks, die die Sicherheit schwächen, werden nie für dich ausgewählt."
+  ],
+  "No telemetry, no account and no ads. Settings and journals stay on your PC.": [
+    "Telemetri, hesap ve reklam yok. Ayarlar ve günlükler bilgisayarında kalır.",
+    "Aucune télémétrie, aucun compte et aucune publicité. Les paramètres et journaux restent sur votre PC.",
+    "Sin telemetría, sin cuenta y sin anuncios. Los ajustes y registros se quedan en tu PC.",
+    "Keine Telemetrie, kein Konto und keine Werbung. Einstellungen und Journale bleiben auf deinem PC."
+  ],
+  "Tweaks that weaken security stay in Advanced, off by default, with a warning.": [
+    "Güvenliği zayıflatan tweak'ler Gelişmiş bölümünde kalır, varsayılan olarak kapalıdır ve uyarı taşır.",
+    "Les tweaks qui affaiblissent la sécurité restent dans Avancé, désactivés par défaut, avec un avertissement.",
+    "Los tweaks que debilitan la seguridad permanecen en Avanzado, desactivados por defecto y con un aviso.",
+    "Tweaks, die die Sicherheit schwächen, bleiben unter Erweitert, standardmäßig aus und mit einer Warnung."
+  ],
+  "Support": ["Destek", "Assistance", "Soporte", "Support"]
 };
 
 const HTML = {
@@ -382,6 +420,39 @@ const HTML = {
     "En <code>%LOCALAPPDATA%\\ErogzDebloater</code>, uno junto al otro. Reemplazar la carpeta de la app por una versión más nueva conserva ambos. Si borras la carpeta, la app empieza limpia.",
     "In <code>%LOCALAPPDATA%\\ErogzDebloater</code>, nebeneinander. Ein neuerer Build im App-Ordner behält beides. Ordner löschen, und die App startet sauber."
   ]
+};
+
+const STORE_META = {
+  en: {
+    title: "Erogz Debloater: Windows 11 debloater from Microsoft Store",
+    description: "Erogz Debloater for Windows 11, available from Microsoft Store. A reversible debloater with a dry-run plan, a restore point and an undo journal.",
+    og: "Erogz Debloater for Windows 11, available from Microsoft Store. A reversible debloater with a dry-run plan, a restore point and an undo journal.",
+    locale: "en_US"
+  },
+  tr: {
+    title: "Erogz Debloater: Microsoft Store'dan Windows 11 debloater",
+    description: "Microsoft Store'da sunulan Windows 11 için Erogz Debloater. Deneme planı, geri yükleme noktası ve geri alma günlüğü olan geri alınabilir bir debloater.",
+    og: "Microsoft Store'da sunulan Windows 11 için Erogz Debloater. Deneme planı, geri yükleme noktası ve geri alma günlüğü olan geri alınabilir bir debloater.",
+    locale: "tr_TR"
+  },
+  fr: {
+    title: "Erogz Debloater : debloater Windows 11 sur le Microsoft Store",
+    description: "Erogz Debloater pour Windows 11, disponible sur le Microsoft Store. Un debloater réversible avec plan à blanc, point de restauration et journal de retour arrière.",
+    og: "Erogz Debloater pour Windows 11, disponible sur le Microsoft Store. Un debloater réversible avec plan à blanc, point de restauration et journal de retour arrière.",
+    locale: "fr_FR"
+  },
+  es: {
+    title: "Erogz Debloater: debloater de Windows 11 en Microsoft Store",
+    description: "Erogz Debloater para Windows 11, disponible en Microsoft Store. Un debloater reversible con plan de prueba, punto de restauración y registro de deshacer.",
+    og: "Erogz Debloater para Windows 11, disponible en Microsoft Store. Un debloater reversible con plan de prueba, punto de restauración y registro de deshacer.",
+    locale: "es_ES"
+  },
+  de: {
+    title: "Erogz Debloater: Windows 11 Debloater im Microsoft Store",
+    description: "Erogz Debloater für Windows 11, verfügbar im Microsoft Store. Ein umkehrbarer Debloater mit Testplan, Wiederherstellungspunkt und Rückgängig-Journal.",
+    og: "Erogz Debloater für Windows 11, verfügbar im Microsoft Store. Ein umkehrbarer Debloater mit Testplan, Wiederherstellungspunkt und Rückgängig-Journal.",
+    locale: "de_DE"
+  }
 };
 
 const META = {
@@ -422,5 +493,6 @@ window.ErogzI18n = {
   order: ORDER,
   text: TEXT,
   html: HTML,
-  meta: META
+  meta: META,
+  storeMeta: STORE_META
 };

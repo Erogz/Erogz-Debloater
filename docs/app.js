@@ -154,7 +154,8 @@ function applyLanguage(code, fromUser) {
   current = code;
   document.documentElement.lang = code;
 
-  const meta = I18N && I18N.meta ? I18N.meta[code] : null;
+  const metas = I18N ? (document.documentElement.dataset.page === 'store' ? I18N.storeMeta : I18N.meta) : null;
+  const meta = metas ? metas[code] : null;
   if (meta) {
     document.title = meta.title;
     setMeta('name', 'description', meta.description);

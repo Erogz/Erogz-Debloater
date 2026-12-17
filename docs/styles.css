@@ -908,3 +908,16 @@ code {
 
 /* honest scan note under the last scanned release */
 .scan-note { padding: 12px 16px; border-top: 1px solid rgba(42, 49, 64, 0.7); font-size: 12px; line-height: 1.55; color: var(--faint); }
+
+/* store page */
+
+.bar-end { margin-left: auto; display: flex; align-items: center; }
+.store-logo { width: 52px; height: 52px; border-radius: 12px; margin-bottom: 18px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45); }
+.store-hero h1 { max-width: none; }
+.store-hero > * { min-width: 0; }
+.store-note { margin-top: 20px; max-width: 46ch; font-size: 13px; line-height: 1.55; color: var(--dim); }
+.store-card { align-self: center; max-width: 100%; }
+@media (max-width: 980px) { .store-hero { grid-template-columns: minmax(0, 1fr); } }
+.store-facts { max-width: 760px; }
+.store-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 22px; }
+.store-links .text-link { margin-top: 0; }
